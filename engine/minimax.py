@@ -1,10 +1,15 @@
 """Level 2 (Medium): minimax (owner: Tuấn)."""
 
 import chess
-from game.interface import Limits, new_stats, is_terminal, terminal_score, SearchTimeout
+from game.interface import (
+    INF,
+    Limits,
+    SearchTimeout,
+    is_terminal,
+    new_stats,
+    terminal_score,
+)
 from engine.evaluation.simplified import evaluate
-
-INF = 10**9
 
 
 def search(
@@ -14,8 +19,12 @@ def search(
     node_limit: int | None = None,
 ) -> tuple[chess.Move | None, dict]:
     """Hàm tìm kiếm sử dụng Plain Minimax (cố định độ sâu mặc định là 3)."""
+    board = board.copy()
     stats = new_stats()
     limits = Limits(time_limit, node_limit)
+
+    if board.is_game_over():
+        return None, stats
 
     target_depth = depth if depth is not None else 3
     stats["depth"] = target_depth
@@ -27,6 +36,8 @@ def search(
     best_move = legal_moves[0]
     is_maximizing = board.turn == chess.WHITE
     best_score = -INF if is_maximizing else INF
+
+    stats["nodes"] += 1
 
     try:
         for move in legal_moves:
