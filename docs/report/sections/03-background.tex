@@ -1,0 +1,25 @@
+% Owners: Tuấn (minimax), Harry (alpha-beta), Hưng (related work)
+\section{Background}
+\label{sec:background}
+
+\subsection{Minimax and negamax}
+\todo{Tuấn}{Minimax as in the slides \cite{slides} and AIMA \cite{aima}: MAX picks the
+highest value, MIN the lowest. Then negamax, the shorter form we use in the code:
+$\text{value}(s) = \max_a -\text{value}(\textsc{Result}(s,a))$ \cite{cpw-negamax}.
+Cost: $O(b^d)$ positions. A small example tree in a figure would help.}
+
+\subsection{Alpha-beta pruning}
+\todo{Harry}{The meaning of $\alpha$ and $\beta$, when a branch is cut, and why the result is
+the same as minimax. Best case $O(b^{d/2})$ with perfect move ordering, worst case $O(b^d)$
+(Knuth and Moore \cite{knuth}). Use the same example tree as above and mark the cut branches.}
+
+\subsection{Effective branching factor}
+\todo{Harry}{Definition from the slides: $N + 1 = 1 + b^* + (b^*)^2 + \dots + (b^*)^d$, where
+$N$ is the number of positions searched and $d$ the depth. We solve it for $b^*$ by bisection
+(\code{benchmark/analyze.py}). A smaller $b^*$ means a more efficient search.}
+
+\subsection{Related work}
+\todo{Hưng}{Short history: Shannon \cite{shannon}, Chess 4.5 and iterative deepening
+\cite{slate}, the history of search enhancements \cite{schaeffer}, modern engines such as
+Stockfish. One paragraph on why we do not use Monte Carlo tree search or neural networks
+(course topic, no training data, time). We compare only with baselines (Section~\ref{sec:setup}).}

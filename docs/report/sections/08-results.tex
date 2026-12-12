@@ -1,0 +1,71 @@
+% Owner: Hưng (tables and charts). Each experiment's runner checks the text of their part.
+% Every table and chart here is made by:  python -m benchmark.analyze
+% They appear by themselves once results/<name>.csv exists and analyze.py has run.
+% Table labels are tab:<csv name>:<table>, figure labels fig:<csv name>:<chart>.
+\section{Results}
+\label{sec:results}
+
+\todo{Hưng}{Start with a short summary of the main findings (3--4 sentences, with numbers),
+then one subsection per experiment: the table or chart, then what it shows, then the answer
+to the research question.}
+
+% ---------------------------------------------------------------------
+\subsection{Experiment 1: alpha-beta gives the same result as minimax}
+\label{sec:exp1}
+\resulttable{exp12_nodes}{exp1_same_score}
+\todo{Harry}{The share of positions where both give the same score must be 100\%. If a move
+differs, explain that two moves had the same score.}
+
+\FloatBarrier   % keep the tables of the experiment above in its own subsection
+% ---------------------------------------------------------------------
+\subsection{Experiment 2: search efficiency}
+\label{sec:exp2}
+\resulttable{exp12_nodes}{exp2_nodes}
+\resultfig{exp12_nodes}{nodes_vs_depth}{Positions searched per depth (log scale). Lower is better.}
+\resultfig{exp12_nodes}{branching_factor}{Effective branching factor $b^*$ at the deepest
+depth. Lower means a more efficient search.}
+\todo{Harry}{How many times fewer positions alpha-beta searches, and how much move ordering adds.
+Compare $b^*$ with the theory: about 35 for minimax and close to $\sqrt{35} \approx 6$ for
+perfect ordering \cite{knuth}.}
+
+\FloatBarrier   % keep the tables of the experiment above in its own subsection
+% ---------------------------------------------------------------------
+\subsection{Experiment 3: the effect of the evaluation function}
+\label{sec:exp3}
+\resulttable{exp3_evaluation}{pairs}
+\resultfig{exp3_evaluation}{elo}{Experiment 3: Elo of each evaluation (same Level 3 search,
+same node budget), with 95\% intervals.}
+\todo{Hưng}{Which evaluation wins, and by how much. Since the search is the same, the
+difference comes only from the evaluation (Section~\ref{sec:heuristic}).}
+
+\FloatBarrier   % keep the tables of the experiment above in its own subsection
+% ---------------------------------------------------------------------
+\subsection{Experiment 4: playing strength of the levels}
+\label{sec:exp4}
+\resulttable{exp4_levels}{pairs}
+\resulttable{exp4_levels}{engines}
+\resultfig{exp4_levels}{elo}{Experiment 4: Elo difference of each level, with 95\% intervals.}
+\resultfig{exp4_levels}{depth}{Experiment 4: average depth reached per move.}
+\todo{Hưng}{Is each level stronger than the one below and than the baselines? Give the Elo
+gaps with their intervals. Link the depth chart to Experiment~2.}
+
+\FloatBarrier   % keep the tables of the experiment above in its own subsection
+% ---------------------------------------------------------------------
+\subsection{Experiment 5: tactical puzzles}
+\label{sec:exp5}
+\resulttable{exp5_puzzles}{puzzles}
+\resultfig{exp5_puzzles}{solve_rate}{Experiment 5: share of the 50 WAC puzzles solved, with 95\%
+Wilson intervals.}
+\todo{Harry}{Solve rate per level. Show one puzzle that Level 4 solves and Level 3 misses,
+and explain why (often quiescence).}
+
+\FloatBarrier   % keep the tables of the experiment above in its own subsection
+% ---------------------------------------------------------------------
+\subsection{Experiment 6: which part of Level 4 helps}
+\label{sec:exp6}
+\resulttable{exp6_level4_parts}{pairs}
+\resultfig{exp6_level4_parts}{elo}{Experiment 6: score of each Level 4 version against
+Level 3, as an Elo difference with 95\% intervals.}
+\resulttable{exp6_level4_puzzles}{puzzles}
+\todo{Harry}{The jump from Level 3 to Level 4: how much comes from quiescence search and how much
+from PeSTO. The versions are written by Hưng; name them here.}

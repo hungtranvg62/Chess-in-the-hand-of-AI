@@ -1,0 +1,29 @@
+\begin{table}[ht]
+\centering
+\caption{Experiment 2: nodes searched, time and effective branching factor b*}
+\label{tab:exp12_nodes:exp2_nodes}
+\begin{adjustbox}{max width=\linewidth}
+\begin{tabular}{l r r r r r}
+\toprule
+Algorithm & Depth & Positions & Nodes (geo. mean) & Time s (mean) & b* (mean) \\
+\midrule
+Minimax & 1 & 50 & 25 & 0.00 & 27.56 \\
+Minimax & 2 & 50 & 667 & 0.07 & 26.66 \\
+Minimax & 3 & 50 & 18459 & 1.98 & 27.12 \\
+Minimax & 4 & 50 & 504916 & 59.31 & 27.18 \\
+Alpha-beta (no ordering) & 1 & 50 & 25 & 0.00 & 27.56 \\
+Alpha-beta (no ordering) & 2 & 50 & 212 & 0.02 & 14.83 \\
+Alpha-beta (no ordering) & 3 & 50 & 2440 & 0.30 & 13.78 \\
+Alpha-beta (no ordering) & 4 & 50 & 18289 & 2.86 & 11.87 \\
+Alpha-beta + ordering & 1 & 50 & 25 & 0.00 & 27.56 \\
+Alpha-beta + ordering & 2 & 50 & 123 & 0.01 & 11.05 \\
+Alpha-beta + ordering & 3 & 50 & 1118 & 0.13 & 10.36 \\
+Alpha-beta + ordering & 4 & 50 & 5408 & 0.68 & 8.51 \\
+Alpha-beta + ordering + TT & 1 & 50 & 25 & 0.00 & 27.56 \\
+Alpha-beta + ordering + TT & 2 & 50 & 123 & 0.01 & 11.05 \\
+Alpha-beta + ordering + TT & 3 & 50 & 1116 & 0.13 & 10.35 \\
+Alpha-beta + ordering + TT & 4 & 50 & 5034 & 0.61 & 8.35 \\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\end{table}

@@ -1,0 +1,16 @@
+# LaTeX build files (the PDF is shared by hand, not stored in git)
+*.aux
+*.log
+*.out
+*.toc
+*.lof
+*.lot
+*.fls
+*.fdb_latexmk
+*.synctex.gz
+*.xdv
+*.bbl
+*.blg
+*.listing
+*.pdf
+!figures/*.pdf

@@ -1,0 +1,57 @@
+% Owner: Hưng
+\section{System Architecture}
+\label{sec:architecture}
+
+\subsection{Overview}
+\todo{Hưng}{Export \code{docs/proposal/system\_design.mmd} as a PDF (for example with
+\code{mmdc -i system\_design.mmd -o system\_design.pdf}) and save it as
+\code{figures/architecture.pdf}. Then explain each box in one or two sentences.}
+
+\begin{figure}[ht]
+\centering
+\IfFileExists{figures/architecture.pdf}{\includegraphics[width=0.9\linewidth]{figures/architecture.pdf}}{%
+\IfFileExists{figures/architecture.png}{\includegraphics[width=0.9\linewidth]{figures/architecture.png}}{%
+\missing{figures/architecture.pdf}{export it from \code{docs/proposal/system\_design.mmd}}}}
+\caption{Architecture: the user interface and the test tools use the same game logic and the
+same engine interface.}
+\label{fig:architecture}
+\end{figure}
+
+\subsection{Modules}
+\begin{table}[ht]
+\centering
+\caption{Main modules of the code}
+\label{tab:modules}
+\begin{tabularx}{\linewidth}{l X l}
+\toprule
+\textbf{Module} & \textbf{Role} & \textbf{Owner} \\
+\midrule
+\code{game/interface.py} & Shared \code{search()} rules, limits, statistics, mate scores & Hưng \\
+\code{game/game.py} & Game state, undo, draw rules, PGN, games without a screen & Hưng \\
+\code{engine/greedy.py} & Level 1 (Easy) & Jacques \\
+\code{engine/minimax.py} & Level 2 (Medium) & Tuấn \\
+\code{engine/alphabeta.py}, \code{ordering.py} & Level 3 (Hard) & Harry \\
+\code{engine/master.py} & Level 4 (Master) & Hưng \\
+\code{engine/evaluation/} & Material, Simplified, PeSTO evaluation & Jacques, Tuấn, Hưng \\
+\code{ui/} & Pygame user interface & Yanis \\
+\code{benchmark/} & Matches, tournaments, node counts, puzzles, analysis & Hưng, Harry, Jacques \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\todo{Hưng}{Check the owner column against the final code before submitting.}
+
+\subsection{Shared engine interface}
+\todo{Hưng}{Why one interface: every level can be swapped in the UI and in the experiments.
+Describe the limits (time, depth, node budget), the statistics each engine returns, and the
+shared helpers (\code{is\_terminal}, \code{terminal\_score}).}
+
+\subsection{Game logic and draw rules}
+\todo{Hưng}{How \code{Game} wraps python-chess: legal-move check (\code{board.push()} alone does
+not check it), undo, threefold repetition and the 50-move rule checked by our own code, PGN
+export.}
+
+\subsection{User interface}
+\todo{Yanis}{Screens and features: choosing the level and colour, move highlighting,
+promotion menu, evaluation bar, the panel with depth and positions searched. Add one screenshot
+(\code{figures/ui.png}).}

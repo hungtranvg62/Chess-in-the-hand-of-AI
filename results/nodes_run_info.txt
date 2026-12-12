@@ -1,0 +1,18 @@
+Experiments 1 and 2: final run (results/exp12_nodes.csv)
+
+run_nodes.py writes results/nodes.csv; the final file was renamed to exp12_nodes.csv,
+the name the report expects (docs/report/report.tex, top comment).
+
+Date:      2026-12-12, 18:16-18:25 (+0700), 552 s wall time
+Code:      main, commit 69c9c65d8c203404c7ab18fb225fb7ebde01abe1
+Command:   python -m benchmark.run_nodes --workers 6
+           (results/nodes.csv deleted first, so all 800 searches were recomputed)
+Machine:   Intel Core i5-11400H @ 2.70 GHz (6 cores, 12 threads), 16 GB RAM, Windows 11
+Software:  Python 3.13.1, python-chess 1.11.2
+Workers:   6 (one per physical core), so times are measured with 6 searches in parallel
+
+Check:     scores, moves and node counts are identical to Harry's earlier run
+           (800/800 rows); only the time column differs (about 2.9x slower here,
+           the same ratio for every algorithm and depth).
+Tables and charts: python -m benchmark.analyze results/exp12_nodes.csv
+           -> results/analysis/exp12_nodes/

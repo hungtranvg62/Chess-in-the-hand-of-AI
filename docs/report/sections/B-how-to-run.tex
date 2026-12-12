@@ -1,0 +1,30 @@
+% Owner: Hưng. Check every command once more before submitting.
+\section{How to Run the Code}
+\label{app:run}
+
+\noindent Repository: \url{https://github.com/hungtranvg62/Chess-in-the-hand-of-AI}
+
+% literate={} stops the pseudocode style from turning "alphabeta" into Greek letters.
+\begin{lstlisting}[language={},literate={},numbers=none,basicstyle=\ttfamily\small]
+# Install (Python 3, from the repository folder)
+python -m venv .venv
+pip install -r requirements.txt
+
+# Play against the AI
+python -m ui.app
+
+# One match between two engines
+python -m benchmark.run_match alphabeta master --games 2 --nodes 26000
+
+# A tournament: every pair, every opening, both colours (CSV + PGN in results/)
+python -m benchmark.run_tournament greedy minimax alphabeta master --workers 8
+
+# Tables and charts for the report (from the CSV files in results/)
+python -m benchmark.analyze
+
+# Tests
+pytest -v
+\end{lstlisting}
+
+\todo{Hưng}{Add the commands for \code{run\_nodes} and \code{run\_puzzles} once they are
+merged, and the \code{--fen} option of the app (issue \#23) for the demo positions.}
