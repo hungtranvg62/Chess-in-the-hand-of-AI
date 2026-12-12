@@ -84,12 +84,14 @@ class SoundPlayer:
 
     def __init__(self, folder: Path = ASSETS):
         self.enabled = True
-        self.sounds: dict[str, pygame.mixer.Sound] = {}
+        self.sounds: dict = {}
         try:
             if not pygame.mixer.get_init():
                 pygame.mixer.init(44100, -16, 2, 512)
             rate, size, channels = pygame.mixer.get_init()
-        except pygame.error:                     # no audio device: stay silent
+        except (pygame.error, NotImplementedError):
+            # pygame.error: no audio device. NotImplementedError: pygame was built without
+            # its mixer module, so any use of pygame.mixer raises it (issue #23). Stay silent.
             return
         for name, segments in TONES.items():
             try:
@@ -100,7 +102,7 @@ class SoundPlayer:
                 elif size == -16:
                     self.sounds[name] = pygame.mixer.Sound(
                         buffer=make_tone(segments, rate, channels))
-            except pygame.error:
+            except (pygame.error, NotImplementedError):
                 continue                         # a broken file: skip only that sound
 
     @property
