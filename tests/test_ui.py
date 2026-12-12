@@ -6,10 +6,11 @@ import pygame
 import pytest
 
 from game.interface import MATE
-from ui.app import (THEMES, captured_pieces, end_text, eval_fraction, find_engines,
-                    material_balance, score_text)
+from ui.app import (HUMAN, THEMES, App, captured_pieces, display_name, end_text, eval_fraction,
+                    find_engines, material_balance, menu_choices, parse_args, score_after_move,
+                    score_text)
 from ui.effects import Burst, Confetti, Slide
-from ui.sounds import SOUND_NAMES, TONES, make_tone, sound_for
+from ui.sounds import SOUND_NAMES, TONES, SoundPlayer, make_tone, sound_for
 from game.game import Game
 
 
@@ -89,6 +90,17 @@ def test_score_text():
     assert score_text(-200) == "-2.0"
     assert score_text(MATE - 3) == "+M2"                          # mate in 3 plies = 2 moves
     assert score_text(-(MATE - 2)) == "-M1"
+    assert score_text(MATE) == "1-0" and score_text(-MATE) == "0-1"   # mate on the board
+
+
+def test_mate_score_is_one_ply_closer_after_the_engine_move():
+    # Issue #23: the engine finds "mate in 2" (3 plies) before its move; after the move
+    # only 2 plies are left, so the bar must say M1, not M2.
+    assert score_after_move(MATE - 3) == MATE - 2
+    assert score_text(score_after_move(MATE - 3)) == "+M1"
+    assert score_after_move(-(MATE - 3)) == -(MATE - 2)
+    assert score_text(score_after_move(MATE - 1)) == "1-0"          # the move itself mates
+    assert score_after_move(35) == 35 and score_after_move(None) is None
 
 
 # --- captured pieces and material ---
@@ -99,11 +111,26 @@ def test_captured_pieces_after_a_pawn_trade():
     assert material_balance(board) == 1
 
 
-def test_promotion_is_not_counted_as_a_captured_pawn():
-    # White has 7 pawns and 2 queens (one pawn promoted), and has lost a rook.
-    board = chess.Board("rnbqkbnr/pppppppp/8/8/8/8/1PPPPPPP/RNBQKBNQ w - - 0 1")
-    assert captured_pieces(board)[chess.BLACK] == [chess.ROOK]
-    assert captured_pieces(board)[chess.WHITE] == []
+def test_promotion_to_a_piece_type_that_was_taken():
+    # Issue #23: both queens are traded, then White promotes to a new queen. Counting the
+    # pieces on the board saw one white queen and showed nothing for Black.
+    board = chess.Board("4k3/1P6/8/8/8/8/6K1/q6Q b - - 0 1")
+    for san in ("Qxh1+", "Kxh1", "Kd7", "b8=Q"):
+        board.push_san(san)
+    assert captured_pieces(board) == {chess.WHITE: [chess.QUEEN], chess.BLACK: [chess.QUEEN]}
+
+
+def test_promotion_with_capture_and_en_passant():
+    board = chess.Board("r3k3/1P6/8/8/8/8/8/4K3 w - - 0 1")
+    board.push_san("bxa8=Q+")
+    assert captured_pieces(board) == {chess.WHITE: [chess.ROOK], chess.BLACK: []}
+    board = Game("e4 a6 e5 d5 exd6").board
+    assert captured_pieces(board) == {chess.WHITE: [chess.PAWN], chess.BLACK: []}
+
+
+def test_a_fen_start_has_nothing_captured_yet():
+    board = chess.Board("6k1/5ppp/8/8/8/8/8/R3K3 w - - 0 1")
+    assert captured_pieces(board) == {chess.WHITE: [], chess.BLACK: []}
 
 
 def test_end_text():
@@ -155,3 +182,69 @@ def test_engine_menu_lists_every_level_with_search():
     engines = find_engines()
     assert "random_player" in engines and "alphabeta" in engines
     assert all(callable(search) for search in engines.values())
+
+
+# --- level names and --fen (issue #26) ---
+
+def test_level_names():
+    assert display_name("greedy") == "Level 1 - Easy"
+    assert display_name("minimax") == "Level 2 - Medium"
+    assert display_name("alphabeta") == "Level 3 - Hard"
+    assert display_name("master") == "Level 4 - Master"
+    assert display_name(HUMAN) == HUMAN
+    assert display_name("my_engine") == "my_engine"                 # unknown: file name
+
+
+def test_menu_lists_levels_in_order_and_hides_random_player():
+    engines = dict.fromkeys(["random_player", "master", "my_engine", "alphabeta", "greedy"])
+    assert menu_choices(engines) == [HUMAN, "greedy", "alphabeta", "master", "my_engine"]
+    engines["minimax"] = None                                       # Level 2 appears when ready
+    assert menu_choices(engines)[:5] == [HUMAN, "greedy", "minimax", "alphabeta", "master"]
+    real = menu_choices(find_engines())
+    assert real[0] == HUMAN and "random_player" not in real
+
+
+FEN = "6k1/5ppp/8/8/8/8/8/R3K3 w - - 0 1"
+
+
+def test_fen_option():
+    assert parse_args([]).fen is None
+    assert parse_args(["--fen", FEN]).fen == FEN
+    for bad in ("not a fen", "8/8/8/8/8/8/8/K6K w - - 0 1"):        # unreadable / no black king
+        with pytest.raises(SystemExit):
+            parse_args(["--fen", bad])
+
+
+@pytest.fixture
+def headless(monkeypatch):
+    """Open the app without a real window or sound card (works in CI)."""
+    monkeypatch.setenv("SDL_VIDEODRIVER", "dummy")
+    monkeypatch.setenv("SDL_AUDIODRIVER", "dummy")
+    yield
+    pygame.quit()
+
+
+def test_app_starts_from_the_fen_and_new_game_goes_back(headless):
+    app = App(start=FEN)
+    assert app.game.board.fen() == FEN
+    app.game.play("Ra8#")
+    assert app.game.board.is_checkmate()
+    app.new_game()
+    assert app.game.board.fen() == FEN
+    assert "random_player" not in app.choices
+
+
+# --- sound (issue #23) ---
+
+class MissingMixer:
+    """What pygame puts in place of pygame.mixer when it was built without sound."""
+
+    def __getattr__(self, name):
+        raise NotImplementedError("mixer module not available")
+
+
+def test_no_mixer_module_means_no_sound_but_no_crash(monkeypatch):
+    monkeypatch.setattr(pygame, "mixer", MissingMixer())
+    player = SoundPlayer()
+    assert not player.available
+    player.play("move")                                             # does nothing, no error
