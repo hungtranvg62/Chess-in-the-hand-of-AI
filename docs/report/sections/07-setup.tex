@@ -1,0 +1,104 @@
+% Owner: Hưng (tables written by Hưng; Harry and Jacques check their own experiments)
+\section{Data and Experimental Setup}
+\label{sec:setup}
+
+\subsection{Data}
+\label{sec:data}
+\todo{Hưng}{Say first that nothing is trained, so there is no training data. The data are
+the positions the engines are tested on, plus the games they play (simulated data). Fill in
+the number of items after the runs.}
+
+\begin{table}[ht]
+\centering
+\caption{Data used in the experiments}
+\label{tab:data}
+\begin{tabularx}{\linewidth}{l X l l}
+\toprule
+\textbf{Data} & \textbf{What and where from} & \textbf{Size} & \textbf{Used in} \\
+\midrule
+Openings & Short opening lines in SAN, \code{data/openings.txt}; source: \todoinline{Hưng}{name it, e.g.\ \cite{lichess-openings}} & \todoinline{Hưng}{N} lines & Exp.~3, 4, 6 \\
+Test positions & Positions for counting searched nodes (\code{run\_nodes.py}) & 50 & Exp.~1, 2 \\
+WAC puzzles & ``Win at Chess'' tactical test suite \cite{wac}, first 50 & 50 & Exp.~5, 6 \\
+Simulated games & Games played by the engines, saved as CSV and PGN & \todoinline{Hưng}{N} games & Exp.~3, 4, 6 \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{Why openings, and both colours}
+\todo{Hưng}{Our engines are deterministic: the same position always gives the same move. Without
+openings, a match would repeat the same game. So every pair of engines plays each opening
+twice, once with each colour.}
+
+\subsection{Baselines}
+\label{sec:baselines}
+\todo{Hưng}{We compare only with baselines, as the lecturer allowed: a random player (picks any
+legal move), Level~1 (greedy), and for each level the level just below it. Explain why each
+one is a fair reference.}
+
+\subsection{Limits per move}
+\todo{Hưng}{Experiments use a node budget (number of positions searched), not seconds, so that
+results do not depend on the laptop, games can run in parallel, and every game can be replayed.
+The budgets give about 2 seconds per move on the reference laptop.}
+
+\begin{table}[ht]
+\centering
+\caption{Limit per move in the experiments (\code{DEFAULT\_LIMITS} in \code{run\_tournament.py})}
+\label{tab:limits}
+\begin{tabular}{l l}
+\toprule
+\textbf{Engine} & \textbf{Limit per move} \\
+\midrule
+Random player & none \\
+Level 1 (greedy) & none (looks one half-move ahead) \\
+Level 2 (minimax) & depth 3 \\
+Level 3 (alpha-beta) & 26{,}000 positions \\
+Level 4 (master) & 40{,}000 positions (quiescence positions included) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Adjudication}
+\todo{Hưng}{To save time a game ends early when the result is clear: a side at least 600
+centipawns of material ahead for 6 half-moves in a row wins; at 160 half-moves, a side at least
+300 centipawns ahead wins, otherwise the game is a draw. Say how many games ended this way.}
+
+\subsection{Metrics}
+\label{sec:metrics}
+\todo{Hưng}{Explain each metric in one or two sentences.}
+\begin{itemize}
+  \item \textbf{Score} $s$: (wins + half the draws) / games.
+  \item \textbf{Elo difference} \cite{elo,cpw-elo}: $\Delta = -400 \log_{10}(1/s - 1)$, with a
+        95\% interval from the standard error of the score \cite{fishtest}. When one engine wins
+        every game, $\Delta$ is infinite; the tables then say ``won every game''.
+  \item \textbf{Positions searched} (nodes), time, and the \textbf{effective branching factor}
+        $b^*$ (Section~\ref{sec:background}).
+  \item \textbf{Puzzle solve rate}, with a 95\% Wilson interval \cite{wilson}.
+  \item \textbf{Average depth} reached per move.
+\end{itemize}
+
+\subsection{Experiments}
+\begin{table}[ht]
+\centering
+\caption{The six experiments. The CSV name is the file in \code{results/} that
+\code{benchmark/analyze.py} reads to make the tables and charts.}
+\label{tab:experiments}
+\small
+\begin{tabularx}{\linewidth}{c >{\raggedright\arraybackslash}p{2.4cm} X l}
+\toprule
+\textbf{\#} & \textbf{Question} & \textbf{Setup} & \textbf{CSV} \\
+\midrule
+1 & Is alpha-beta correct? & Minimax vs alpha-beta, same evaluation, depth 1--4, 50 positions & \code{exp12\_nodes} \\
+2 & How much does each technique save? & Minimax, alpha-beta, alpha-beta + ordering, depth 1--4 & \code{exp12\_nodes} \\
+3 & How much does the evaluation matter? & Level 3 search with material, Simplified, PeSTO; same node budget & \code{exp3\_evaluation} \\
+4 & Is each level stronger? & Random, Levels 1--4: every pair, all openings, both colours & \code{exp4\_levels} \\
+5 & Does each level solve more tactics? & 50 WAC puzzles per level & \code{exp5\_puzzles} \\
+6 & Which part of Level 4 helps? & Level 3, + quiescence, + PeSTO, Level 4: games against Level 3 and puzzles & \code{exp6\_level4\_parts} \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\FloatBarrier   % keep the experiments table under its own heading
+\subsection{Hardware and software}
+\todo{Hưng}{The reference laptop (CPU, RAM, OS), Python version, python-chess 1.11.2
+\cite{pychess}, the number of parallel workers, the random seed, and the total running time of
+each experiment.}

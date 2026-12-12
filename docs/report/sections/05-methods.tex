@@ -1,0 +1,247 @@
+% Owners: Jacques (Level 1), Tuấn (Level 2), Harry (Level 3), Hưng (Level 4)
+% The pseudocode boxes are copied from the proposal (docs/proposal/proposal.tex) and were
+% checked against the code on main on 2026-12-12. Check them again if the code changes.
+\section{Methods: the Four AI Levels}
+\label{sec:methods}
+
+\todo{Hưng}{One paragraph and the table below: each level adds one known technique to the
+level before it, so the levels form a ladder. Every level uses the same interface
+(Section~\ref{sec:architecture}) and its own evaluation function (Section~\ref{sec:heuristic}).}
+
+\begin{table}[ht]
+\centering
+\caption{The four levels: search technique, evaluation function and owner}
+\label{tab:levels}
+\begin{tabularx}{\linewidth}{l l X l l}
+\toprule
+\textbf{Level} & \textbf{Name} & \textbf{Search} & \textbf{Evaluation} & \textbf{Owner} \\
+\midrule
+1 & Easy & Greedy: one half-move ahead, random tie-break & Material & Jacques \\
+2 & Medium & Minimax, fixed depth 3 & Simplified & Tuấn \\
+3 & Hard & Alpha-beta (negamax) + MVV-LVA ordering + iterative deepening & Simplified & Harry \\
+4 & Master & Level 3 + quiescence search & PeSTO (tapered) & Hưng \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+% ---------------------------------------------------------------------
+\subsection{Level 1 (Easy): greedy search}
+\label{sec:level1}
+\todo{Jacques}{How it works, why ties are broken at random (with a fixed seed in the
+experiments, so games can be replayed), and its weakness: it never looks at the opponent's
+reply. Say that it checks mate in one but ignores stalemate on purpose (the plan keeps
+Level 1 simple).}
+
+\begin{pseudocode}{Algorithm 1: Greedy search (Level 1)}
+function GREEDY(board)
+    sign <- +1 if White is to move, else -1      // score from the mover's view
+    bestScore <- -inf
+    bestMoves <- empty list
+    for each move in LEGAL-MOVES(board) do
+        make move
+        if board is checkmate then
+            score <- MATE                        // always play mate in 1
+        else
+            score <- sign * EVALUATE-MATERIAL(board)
+        undo move
+        if score > bestScore then
+            bestScore <- score
+            bestMoves <- [move]
+        else if score = bestScore then
+            add move to bestMoves                // keep all equally good moves
+    return a random move from bestMoves          // random tie-break
+\end{pseudocode}
+
+% ---------------------------------------------------------------------
+\subsection{Level 2 (Medium): minimax}
+\label{sec:level2}
+\todo{Tuấn}{Depth 3, the Simplified evaluation, how mate and draws are scored, and the cost
+$O(b^d)$. Use the small example tree from Section~\ref{sec:background}.}
+
+\begin{pseudocode}{Algorithm 2: Minimax (Level 2)}
+function MINIMAX(board, depth, maximizing, ply)
+    if game is over or (ply > 0 and position is repeated) then
+        return TERMINAL-SCORE(board, ply)         // exact result: mate or draw
+    if depth = 0 then
+        return EVALUATE(board)                    // guess at the leaf
+    if maximizing then                            // White = MAX
+        value <- -inf
+        for each move in LEGAL-MOVES(board) do
+            make move
+            value <- max(value, MINIMAX(board, depth - 1, false, ply + 1))
+            undo move
+        return value
+    else                                          // Black = MIN
+        value <- +inf
+        for each move in LEGAL-MOVES(board) do
+            make move
+            value <- min(value, MINIMAX(board, depth - 1, true, ply + 1))
+            undo move
+        return value
+\end{pseudocode}
+
+% ---------------------------------------------------------------------
+\subsection{Level 3 (Hard): alpha-beta with move ordering and iterative deepening}
+\label{sec:level3}
+
+\subsubsection{Alpha-beta in negamax form}
+\todo{Harry}{Our code uses the negamax form (\code{engine/alphabeta.py}):
+\code{score = -search(..., -beta, -alpha)}. Explain why the result equals minimax
+(checked by Experiment~1).}
+
+\begin{pseudocode}{Algorithm 3: Alpha-beta pruning (Level 3)}
+function ALPHA-BETA(board, depth, alpha, beta, maximizing, ply)
+    if game is over or (ply > 0 and position is repeated) then
+        return TERMINAL-SCORE(board, ply)
+    if depth = 0 then
+        return EVALUATE(board)
+    if maximizing then
+        value <- -inf
+        for each move in ORDER-MOVES(board) do
+            make move
+            value <- max(value, ALPHA-BETA(board, depth - 1, alpha, beta, false, ply + 1))
+            undo move
+            alpha <- max(alpha, value)
+            if alpha >= beta then break            // cut-off: MIN will avoid this line
+        return value
+    else
+        value <- +inf
+        for each move in ORDER-MOVES(board) do
+            make move
+            value <- min(value, ALPHA-BETA(board, depth - 1, alpha, beta, true, ply + 1))
+            undo move
+            beta <- min(beta, value)
+            if alpha >= beta then break            // cut-off: MAX will avoid this line
+        return value
+
+// first call: ALPHA-BETA(board, depth, -inf, +inf, White is to move, 0)
+\end{pseudocode}
+
+\subsubsection{Move ordering (MVV-LVA)}
+\todo{Harry}{The order: best move of the previous depth, then captures by MVV-LVA
+(Most Valuable Victim, Least Valuable Attacker) \cite{cpw-ordering}, then promotions, then
+quiet moves. Why checks are not tried first (\code{gives\_check} is slow in Python; give the
+measured number).}
+
+\begin{pseudocode}{Algorithm 4: Move ordering with MVV-LVA}
+VALUE = {pawn: 1, knight: 3, bishop: 3, rook: 5, queen: 9, king: 0}
+
+function MOVE-SCORE(board, move, firstMove)
+    if move = firstMove then return 100000       // best move found before: try it first
+    score <- 0
+    if move is a capture then
+        score <- 10000 + 10 * VALUE[victim] - VALUE[attacker]
+    if move is a promotion then
+        score <- score + 9000 + VALUE[new piece]
+    return score
+
+function ORDER-MOVES(board, firstMove)
+    return LEGAL-MOVES(board) sorted by MOVE-SCORE, highest first
+\end{pseudocode}
+
+\subsubsection{Iterative deepening}
+\todo{Harry}{Search depth 1, 2, 3, \dots{} until the limit; keep the move of the last finished
+depth \cite{slate,cpw-id}. Explain the node budget used in the experiments
+(Section~\ref{sec:setup}) and why the engine searches on a copy of the board.}
+
+\begin{pseudocode}{Algorithm 5: Iterative deepening}
+function ITERATIVE-DEEPENING(board, limits)
+    board <- copy of board                   // never search on the real board
+    bestMove <- first move of ORDER-MOVES(board)   // always have a move ready
+    depth <- 1
+    loop
+        try
+            bestMove, score <- SEARCH-ROOT(board, depth, limits, first = bestMove)
+        catch TIMEOUT
+            break                            // depth not finished: keep the last one
+        if score is a mate score then break  // no need to search deeper
+        if more than half of the time or node budget is used then break
+        depth <- depth + 1
+    return bestMove
+\end{pseudocode}
+
+% ---------------------------------------------------------------------
+\subsection{Level 4 (Master): quiescence search and PeSTO}
+\label{sec:level4}
+
+\subsubsection{The horizon effect}
+\todo{Hưng}{Explain the horizon effect \cite{cpw-qs} with our own example, the position
+\code{6k1/8/4p3/3p4/8/8/8/3Q2K1 w - - 0 1}: at depth 1, Level 3 plays Qxd5 and loses the
+queen to exd5, while Level 4 plays Qd4 (Section~\ref{sec:demo}, case E6). Add a board
+diagram (\code{figures/horizon.png}).}
+
+\subsubsection{Quiescence search}
+\todo{Hưng}{At depth 0, keep searching captures only until the position is quiet
+\cite{beal,cpw-qs}. Stand pat; all escapes when in check; safety stop at 64 plies
+(\code{MAX\_PLY}). Positions searched in quiescence count in the node budget.}
+
+\begin{pseudocode}{Algorithm 6: Quiescence search (negamax form)}
+function QUIESCENCE(board, alpha, beta, ply)
+    if ply >= MAX_PLY then return EVALUATE-SIDE(board)    // safety stop
+    if side to move is in check then
+        moves <- all legal moves                 // must escape: no stand pat
+        if moves is empty then return -(MATE - ply)       // checkmated
+    else
+        standPat <- EVALUATE-SIDE(board)         // the score if we stop here
+        if standPat >= beta then return beta
+        alpha <- max(alpha, standPat)
+        moves <- captures only, ordered by MVV-LVA
+    for each move in moves do
+        make move
+        score <- -QUIESCENCE(board, -beta, -alpha, ply + 1)
+        undo move
+        if score >= beta then return beta
+        alpha <- max(alpha, score)
+    return alpha
+\end{pseudocode}
+
+\subsubsection{Evaluation}
+Level 4 uses the PeSTO evaluation; it is described in detail in Section~\ref{sec:pesto}.
+
+% ---------------------------------------------------------------------
+\subsection{Transposition table: planned, not used}
+\label{sec:tt}
+\todo{Hưng}{The proposal planned a transposition table for Level 4 \cite{cpw-tt,zobrist}.
+Our final Level 4 does not use one (\code{engine/tt.py} is empty). Say this clearly and
+explain why: it has the most bug risks (bound flags after a cut-off, mate scores stored at a
+different ply, repeated positions whose score depends on the path), and we preferred a
+correct engine with less time left. Keep Algorithm~7 below to show what it would add, and
+list it as future work (Section~\ref{sec:conclusion}). If it is added later, update
+Table~\ref{tab:levels} and Experiment~6.}
+
+\begin{pseudocode}{Algorithm 7: Alpha-beta with a transposition table (planned, not used)}
+function NEGAMAX-TT(board, depth, alpha, beta, ply)
+    if game is over or (ply > 0 and position is repeated) then
+        return -(MATE - ply) if checkmated, else 0     // score for the side to move
+    if depth = 0 then return QUIESCENCE(board, alpha, beta, ply)
+    key <- ZOBRIST-HASH(board)
+    alpha0 <- alpha                          // keep the old alpha for the flag
+    entry <- TT[key]
+    ttMove <- entry.move if entry exists, else none
+    if entry exists and entry.depth >= depth then
+        if entry.flag = EXACT then return entry.score
+        if entry.flag = LOWER then alpha <- max(alpha, entry.score)
+        if entry.flag = UPPER then beta <- min(beta, entry.score)
+        if alpha >= beta then return entry.score
+    best <- -inf
+    for each move in ORDER-MOVES(board, ttMove) do
+        make move
+        score <- -NEGAMAX-TT(board, depth - 1, -beta, -alpha, ply + 1)
+        undo move
+        if score > best then
+            best <- score
+            bestMove <- move
+        alpha <- max(alpha, best)
+        if alpha >= beta then break
+    if best <= alpha0 then flag <- UPPER
+    else if best >= beta then flag <- LOWER
+    else flag <- EXACT
+    TT[key] <- (depth, best, flag, bestMove)
+    return best
+\end{pseudocode}
+
+% ---------------------------------------------------------------------
+\subsection{Special cases}
+\todo{Harry}{Checkmate scores $-(\mathit{MATE} - \mathit{ply})$, so a faster mate is better;
+stalemate and draw rules give 0; a repeated position inside the search counts as a draw;
+a mate found stops iterative deepening early.}

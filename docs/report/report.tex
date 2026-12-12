@@ -1,0 +1,193 @@
+% !TEX program = xelatex
+% Final report: Chess in the Hand of AI (IT3160E, HUST)
+%
+% Build (from this folder): xelatex report.tex   (run it twice for the contents and references)
+% Font: Utopia, as the OpenType font Erewhon (+ Erewhon Math). It has every Vietnamese letter
+%       (checked: "Phạm Văn Hải" in regular, bold and italic, no missing characters).
+%
+% Results: tables and charts are read from results/analysis/, made by
+%     python -m benchmark.analyze
+% Save each final experiment CSV in results/ with these names, so the paths below work:
+%     exp12_nodes.csv  exp3_evaluation.csv  exp4_levels.csv  exp5_puzzles.csv  exp6_level4_parts.csv
+% Until a file exists, the report shows a grey placeholder instead of the table or chart.
+%
+% Each section is its own file in sections/, so team members can write in parallel.
+% Grey "TODO" boxes name the owner of each part. Hide them all with \showtodosfalse.
+
+\documentclass[11pt,a4paper]{article}
+
+% ---------- Fonts and page ----------
+\usepackage{fontspec}
+\usepackage{amsmath}
+\usepackage{unicode-math}
+\setmainfont{Erewhon}[
+  Extension=.otf, UprightFont=*-Regular, ItalicFont=*-Italic, BoldFont=*-Bold,
+  BoldItalicFont=*-BoldItalic, SlantedFont=*-RegularSlanted]
+\setmathfont{Erewhon-Math.otf}
+\usepackage[a4paper,margin=2.4cm,headheight=14pt]{geometry}
+\usepackage{xcolor}
+\usepackage{graphicx}
+\usepackage{booktabs,tabularx,array}
+\usepackage{adjustbox}   % the tables from analyze.py shrink to the page width if too wide
+\usepackage[section]{placeins}   % tables and figures stay in their own section (\FloatBarrier)
+\usepackage{enumitem}
+\usepackage{titlesec}
+\usepackage{fancyhdr}
+\usepackage{listings}
+\usepackage[most]{tcolorbox}
+\usepackage{xurl}
+\usepackage[colorlinks=true,linkcolor=hustred,urlcolor=hustred,citecolor=hustred]{hyperref}
+
+% ---------- HUST colours (same as the proposal) ----------
+\definecolor{hustred}{HTML}{BE1E2D}
+\definecolor{hustdark}{HTML}{8E1520}
+\definecolor{hustgold}{HTML}{F5A623}
+\definecolor{hustpink}{HTML}{FCF1F2}
+\definecolor{hustgray}{HTML}{6B6B6B}
+
+% ---------- Headings (Utopia, like the text) ----------
+\titleformat{\section}{\Large\bfseries\color{hustred}}{\thesection}{0.8em}{}[{\color{hustgold}\titlerule[1.5pt]}]
+\titleformat{\subsection}{\large\bfseries\color{hustdark}}{\thesubsection}{0.8em}{}
+\titleformat{\subsubsection}{\normalsize\bfseries\color{hustdark}}{\thesubsubsection}{0.8em}{}
+
+% ---------- Header and footer ----------
+% FOOTER: the lecturer asked for the footer of the course template. Replace the two
+% \fancyfoot lines below with the template's footer when we have it.
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\color{hustred}Chess in the Hand of AI}
+\fancyhead[R]{\small\color{hustgray}IT3160E -- Final report}
+\fancyfoot[L]{\small\color{hustgray}Hanoi University of Science and Technology}
+\fancyfoot[R]{\small\color{hustred}\thepage}
+\renewcommand{\headrulewidth}{0.8pt}
+\renewcommand{\footrulewidth}{0.8pt}
+\renewcommand{\headrule}{{\color{hustred}\hrule width\headwidth height\headrulewidth}}
+\renewcommand{\footrule}{{\color{hustgold}\hrule width\headwidth height\footrulewidth}\vskip 4pt}
+
+% ---------- Pseudocode style (same as the proposal) ----------
+\lstdefinelanguage{pseudo}{
+  morekeywords={function,if,then,else,for,each,in,do,return,while,loop,break,
+                and,or,not,try,catch,true,false},
+  sensitive=true, morecomment=[l]{//}}
+\lstset{
+  language=pseudo, basicstyle=\ttfamily\footnotesize, breaklines=true,
+  keywordstyle=\color{hustred}\bfseries, commentstyle=\color{hustgray}\itshape,
+  numbers=left, numberstyle=\tiny\color{hustred!70}, numbersep=8pt,
+  columns=fullflexible, keepspaces=true, showstringspaces=false, tabsize=4,
+  literate={<-}{{$\leftarrow$}}2 {>=}{{$\geq$}}2 {<=}{{$\leq$}}2 {!=}{{$\neq$}}2
+           {-inf}{{$-\infty$}}3 {+inf}{{$+\infty$}}3 {alpha}{{$\alpha$}}1 {beta}{{$\beta$}}1}
+\newtcblisting{pseudocode}[1]{
+  enhanced, listing only, colback=hustpink, colframe=hustred, boxrule=0.9pt, arc=2mm,
+  title={#1}, fonttitle=\bfseries\small, coltitle=white, colbacktitle=hustred,
+  borderline west={3pt}{0pt}{hustgold}, left=7mm, right=3mm, top=1mm, bottom=1mm,
+  listing options={language=pseudo}}
+
+% ---------- Helpers ----------
+\newcommand{\code}[1]{\texttt{#1}}
+\newtcolorbox{keyidea}{colback=white, colframe=hustgold, boxrule=0.8pt, arc=2mm,
+  left=3mm, right=3mm, top=1mm, bottom=1mm, fontupper=\small}
+\setlist{itemsep=2pt, topsep=4pt}
+\renewcommand{\arraystretch}{1.25}
+
+% TODO boxes: \todo{owner}{what to write}. Turn them all off with \showtodosfalse.
+\newif\ifshowtodos \showtodostrue
+\newcommand{\todo}[2]{\ifshowtodos\par\noindent\fcolorbox{hustgray}{hustpink}{%
+  \parbox{\dimexpr\linewidth-2\fboxsep-2\fboxrule}{\small\color{hustdark}%
+  \textbf{TODO (#1):} #2}}\par\medskip\fi}
+% Short TODO inside a sentence or a table cell: \todoinline{owner}{text}
+\newcommand{\todoinline}[2]{\ifshowtodos{\color{hustdark}\textbf{[TODO (#1): #2]}}\fi}
+
+% Results made by benchmark/analyze.py. A missing file shows a placeholder, not an error.
+% \providecommand: a test build can point to another folder first, e.g.
+%   xelatex "\def\analysis{C:/some/folder}\input{report}"
+\providecommand{\analysis}{../../results/analysis}
+% \missing{file}{how to make it}: a grey box in place of a file that does not exist yet.
+\newcommand{\missing}[2]{\par\noindent\fcolorbox{hustgray}{white}{\parbox{\dimexpr\linewidth-2\fboxsep-2\fboxrule}{%
+  \centering\small\color{hustgray}\vspace{1.2em}Not made yet: \texttt{\detokenize{#1}}\\
+  #2\vspace{1.2em}}}\par}
+\newcommand{\runanalyze}{run the experiment, then \code{python -m benchmark.analyze}}
+% \resultfig{experiment folder}{chart name}{caption}
+\newcommand{\resultfig}[3]{\begin{figure}[ht]\centering
+  \IfFileExists{\analysis/#1/#2.pdf}{\includegraphics[width=0.85\linewidth]{\analysis/#1/#2.pdf}}{\missing{#1/#2.pdf}{\runanalyze}}
+  \caption{#3}\label{fig:#1:#2}\end{figure}}
+% \resulttable{experiment folder}{table name}  (the .tex file has its own caption and label)
+\newcommand{\resulttable}[2]{\IfFileExists{\analysis/#1/#2.tex}{\input{\analysis/#1/#2.tex}}{\missing{#1/#2.tex}{\runanalyze}}}
+
+\begin{document}
+
+% =====================================================================
+\begin{titlepage}
+\centering
+{\bfseries\Large\color{hustred} HANOI UNIVERSITY OF SCIENCE AND TECHNOLOGY\par}
+\vspace{0.3cm}
+{School of Information and Communication Technology\par}
+\vspace{0.4cm}
+{\color{hustgold}\rule{0.7\textwidth}{2pt}\par}
+\vspace{0.8cm}
+% Optional: put the HUST logo as figures/hust_logo.png; the title page then shows it.
+\IfFileExists{figures/hust_logo.png}{\includegraphics[height=4.5cm]{figures/hust_logo.png}\par}{}
+\vspace{1cm}
+
+{\large IT3160E -- Introduction to Artificial Intelligence\par}
+\vspace{0.6cm}
+{\bfseries\fontsize{34}{40}\selectfont\color{hustred} Chess in the Hand of AI\par}
+\vspace{0.4cm}
+{\large A chess app with four AI levels, built only with classical search\par}
+\vspace{0.4cm}
+{\bfseries\large\color{hustdark} Final report\par}
+\vspace{1.2cm}
+
+{\bfseries\color{hustred} Supervisor\par}
+\vspace{0.2cm}
+{\large Assoc.\ Prof.\ Dr.\ Phạm Văn Hải\par}
+\vspace{1cm}
+
+{\bfseries\color{hustred} Team members\par}
+\vspace{0.3cm}
+\begin{tabular}{l l}
+\toprule
+\textbf{Name} & \textbf{Student ID} \\
+\midrule
+Trần Vương Hưng (leader) & 20225496 \\
+Trần Ngọc Tuấn & 20235568 \\
+LEBON-BARRÉ Dominique Hubert Harry & 20260088S \\
+PLICHON Matthias Eskandar Jacques & 20260096S \\
+BEN SIMON Joseph Yves Yanis & 20260090S \\
+\bottomrule
+\end{tabular}
+
+\vfill
+{\color{hustgray} Hanoi, December 2026\par}
+\end{titlepage}
+
+% =====================================================================
+\begin{abstract}
+\noindent
+\todo{Hưng}{Write last, after the results: the problem, the four levels, the main results
+(with numbers), and the link to the repository. About 150 words.}
+\end{abstract}
+
+\vspace{0.5cm}
+\setcounter{tocdepth}{2}
+\tableofcontents
+\newpage
+
+\input{sections/01-introduction}
+\input{sections/02-problem}
+\input{sections/03-background}
+\input{sections/04-architecture}
+\input{sections/05-methods}
+\input{sections/06-heuristic}
+\input{sections/07-setup}
+\input{sections/08-results}
+\input{sections/09-demonstration}
+\input{sections/10-discussion}
+\input{sections/11-conclusion}
+
+\input{references}
+
+\appendix
+\input{sections/A-team}
+\input{sections/B-how-to-run}
+
+\end{document}

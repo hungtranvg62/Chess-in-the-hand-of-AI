@@ -1,0 +1,80 @@
+% Owner: Hưng. The lecturer asked for a demonstration part in the report.
+% The cases and results below were checked on main (2026-12-12), see demo-and-requirements.md.
+\section{Demonstration}
+\label{sec:demo}
+
+\todo{Hưng}{Goal of the demo: show that the search works and that the evaluation gives
+sensible scores, in games against a person and between two AIs. Add the link to the screen
+recording of the demo and say how to run each case (Appendix~\ref{app:run}).}
+
+\noindent\textbf{Video:} \todoinline{Hưng}{link to the screen recording}
+
+\subsection{The application}
+\todo{Yanis}{Two or three screenshots of the app: the level menu, a game in progress with the
+evaluation bar and the search panel, and the end of a game. Save them in \code{figures/}.}
+
+\subsection{AI against a human}
+\begin{table}[ht]
+\centering
+\caption{Demo cases: AI against a human (played in the app)}
+\label{tab:demo-human}
+\small
+\begin{tabularx}{\linewidth}{l >{\raggedright\arraybackslash}p{3.6cm} X X}
+\toprule
+\textbf{\#} & \textbf{Case} & \textbf{What happens} & \textbf{What it shows} \\
+\midrule
+H1 & Level 1 falls into a trap (position $P_1$, the human plays Black) & Level 1 plays Qxd5, the
+human answers exd5 and wins the queen & Greedy search does not look at the reply \\
+H2 & Same position, Level 4 & Level 4 plays Qd4 and keeps its queen & Searching the replies and
+quiescence avoid the trap \\
+H3 & The human leaves the queen undefended & Every level takes it; the evaluation bar jumps by
+about 9 pawns & The material part of the evaluation \\
+H4 & Mate in one, position $P_2$ & Levels 3 and 4 play Ra8\# & Terminal test and mate score \\
+H5 & Scholar's mate, position $P_3$ & Levels 3 and 4 play Qxf7\# & The same in a real opening \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\noindent Positions (FEN):
+\begin{itemize}
+  \item $P_1$: \code{6k1/8/4p3/3p4/8/8/8/3Q2K1 w - - 0 1}
+  \item $P_2$: \code{6k1/5ppp/8/8/8/8/8/R3K3 w - - 0 1}
+  \item $P_3$: \code{r1bqkb1r/pppp1ppp/2n2n2/4p2Q/2B1P3/8/PPPP1PPP/RNB1K1NR w KQkq - 4 4}
+\end{itemize}
+
+\todo{Hưng}{Add a board picture for each case (\code{figures/demo\_h1.png}, \dots) and check
+H1, H3 again once Level 1 and Level 2 are merged.}
+
+\subsection{AI against AI}
+\begin{table}[ht]
+\centering
+\caption{Demo cases: AI against AI}
+\label{tab:demo-ai}
+\small
+\begin{tabularx}{\linewidth}{l >{\raggedright\arraybackslash}p{3.6cm} X X}
+\toprule
+\textbf{\#} & \textbf{Case} & \textbf{How} & \textbf{What it shows} \\
+\midrule
+A1 & Level 4 vs Level 3 & In the app, 1 s per move; watch the depth and positions searched & Level 4 wins
+(pilot: 8--0 over 4 openings and both colours, node budgets) \\
+A2 & Level 3 vs Level 2 & In the app, same time per move & Alpha-beta searches deeper than
+minimax in the same time \\
+A3 & Level 4 vs Level 1 & In the app, fast & The gap between the strongest and weakest level \\
+A4 & A small tournament & \code{run\_tournament} in the terminal & How the experiments are run:
+openings, both colours, CSV and Elo \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\todo{Hưng}{Replace the pilot result in A1 with the final result from Experiment~4.}
+
+\subsection{The evaluation is correct}
+\todo{Hưng}{Show the checks of Table~\ref{tab:evalchecks} live in the terminal, then case E6:
+in position $P_1$ at depth 1, Level 3 plays Qxd5 (it does not see exd5 behind its horizon)
+while Level 4 plays Qd4 thanks to quiescence search. This works only at depth 1: with 1 s per
+move Level 3 searches deeper and also avoids the trap (it plays Kf2).}
+
+\subsection{Case study}
+\todo{Hưng}{Pick one full game from Experiment~4 (for example Level 4 against Level 3). Show 3--4
+key moments with a board picture, the move each engine chose, its score and its depth, and
+explain the turning point.}

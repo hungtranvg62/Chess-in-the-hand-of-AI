@@ -1,0 +1,164 @@
+% Owner: Hưng, with Tuấn (Simplified) and Jacques (material).
+% The lecturer asked for this section to be written in detail.
+% Every number in this file was measured on main (2026-12-12); see the comments.
+\section{The Heuristic Evaluation Function}
+\label{sec:heuristic}
+
+\subsection{Role in the search}
+\todo{Hưng}{At the depth limit the search cannot see the end of the game, so it calls an
+evaluation function: a quick estimate of how good the position is (AIMA chapter 5,
+``heuristic evaluation function'' \cite{aima}). It plays the same role as $h(n)$ in A*
+\cite{slides}, but it estimates who is winning, not a cost, so there is no optimality
+guarantee. Scores are in centipawns (100 = one pawn) from White's side; negamax flips the sign
+for Black.}
+
+\subsection{What a good evaluation needs}
+\todo{Hưng}{(1) Fast: it is called at every leaf, so a faster evaluation means more positions
+per second and a deeper search. (2) It should go up when the chance of winning goes up.
+(3) It must be symmetric: swapping the colours must flip the sign.}
+
+All three evaluations share one form, $\mathrm{eval}(s) = \sum_{\text{white pieces}} v(p) -
+\sum_{\text{black pieces}} v(p)$, where $v(p)$ is the value of piece $p$ on its square. Because
+they have the same interface (\code{evaluate(board)} $\rightarrow$ integer), the same search can
+be run with each of them (Experiment~3).
+
+% ---------------------------------------------------------------------
+\subsection{Evaluation 1: material (Level 1)}
+\label{sec:material}
+\todo{Jacques}{The piece values and why the king is not counted. One example position with
+its score.}
+
+\begin{center}
+\begin{tabular}{l c c c c c c}
+\toprule
+Piece & Pawn & Knight & Bishop & Rook & Queen & King \\
+\midrule
+Value & 100 & 320 & 330 & 500 & 900 & not counted \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\begin{pseudocode}{Algorithm 8: Material evaluation}
+function EVALUATE-MATERIAL(board)
+    score <- 0
+    for each piece on the board do
+        if piece is White then score <- score + VALUE[piece.type]
+        else score <- score - VALUE[piece.type]
+    return score                                 // > 0: good for White
+\end{pseudocode}
+
+% ---------------------------------------------------------------------
+\subsection{Evaluation 2: Simplified Evaluation Function (Levels 2 and 3)}
+\label{sec:simplified}
+\todo{Tuấn}{Material plus one piece-square table per piece, by Tomasz Michniewski
+\cite{cpw-simplified}. Explain the rules behind the values ($B > N > 3P$, $B + N = R + 1.5P$,
+$Q + P = 2R$), show one table (the knight) as a figure or heat map, the two king tables and
+the endgame rule. Explain \code{square XOR 56} \cite{cpw-flip}.}
+
+\[
+\mathrm{eval}_{\text{simplified}}(s) = \sum_{p \,\in\, \text{white}} \bigl(V(p) + \mathrm{PST}_p[\,\mathrm{sq}(p) \oplus 56\,]\bigr)
+ \;-\; \sum_{p \,\in\, \text{black}} \bigl(V(p) + \mathrm{PST}_p[\,\mathrm{sq}(p)\,]\bigr)
+\]
+
+\begin{pseudocode}{Algorithm 9: Simplified evaluation}
+function EVALUATE-SIMPLIFIED(board)
+    endgame <- IS-ENDGAME(board)
+    score <- 0
+    for each (square, piece) on the board do
+        table <- PST[piece.type]             // king: middlegame or endgame table
+        if piece is White then
+            index <- square XOR 56           // tables have rank 8 on top
+        else
+            index <- square
+        value <- VALUE[piece.type] + table[index]
+        if piece is White then score <- score + value
+        else score <- score - value
+    return score
+\end{pseudocode}
+
+% ---------------------------------------------------------------------
+\subsection{Evaluation 3: PeSTO with a tapered score (Level 4)}
+\label{sec:pesto}
+\todo{Hưng}{Two sets of tables, middlegame and endgame, by Ronald Friederich \cite{cpw-pesto};
+the game phase and the tapered mix \cite{cpw-tapered}; why it is smoother than the yes/no
+endgame switch of the Simplified evaluation. The tables were tuned by their author with
+Texel's method \cite{cpw-texel}; we copied the numbers with a script from the Chess
+Programming Wiki and trained nothing ourselves.}
+
+\begin{center}
+\begin{tabular}{l c c c c c}
+\toprule
+ & Pawn & Knight & Bishop & Rook & Queen \\
+\midrule
+Middlegame value & 82 & 337 & 365 & 477 & 1025 \\
+Endgame value & 94 & 281 & 297 & 512 & 936 \\
+Phase weight & 0 & 1 & 1 & 2 & 4 \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\noindent The game phase counts the pieces left: $\mathit{phase} = \min\bigl(24,\; N + B + 2R + 4Q\bigr)$,
+where $N, B, R, Q$ count the knights, bishops, rooks and queens of both sides. It is 24 at the
+start and 0 when only kings and pawns are left (the cap handles early promotions). The final
+score mixes the middlegame score $\mathit{mg}$ and the endgame score $\mathit{eg}$:
+\[
+\mathrm{eval}_{\text{PeSTO}}(s) = \frac{\mathit{mg}(s)\cdot \mathit{phase} + \mathit{eg}(s)\cdot(24 - \mathit{phase})}{24},
+\]
+rounded toward zero (Section~\ref{sec:evalchecks} explains why).
+
+\begin{pseudocode}{Algorithm 10: Tapered evaluation (PeSTO)}
+function EVALUATE-PESTO(board)
+    mg <- 0 ; eg <- 0 ; phase <- 0
+    for each (square, piece) on the board do
+        s <- +1 if piece is White, else -1
+        index <- table index of the square, seen from the piece's own side
+        mg <- mg + s * (MG_VALUE[piece.type] + MG_PST[piece.type][index])
+        eg <- eg + s * (EG_VALUE[piece.type] + EG_PST[piece.type][index])
+        phase <- phase + PHASE_WEIGHT[piece.type]   // N, B = 1; R = 2; Q = 4
+    phase <- min(phase, 24)                  // 24 = full board, 0 = kings and pawns only
+    return (mg * phase + eg * (24 - phase)) / 24
+\end{pseudocode}
+
+% ---------------------------------------------------------------------
+\subsection{Correctness checks}
+\label{sec:evalchecks}
+\todo{Hưng}{Explain each row of Table~\ref{tab:evalchecks} and the unit tests
+(\code{tests/test\_pesto.py}). Mention the two traps we found and fixed: (1) tables copied
+upside down; (2) Python's \code{//} rounds down, so a position
+and its colour-flipped copy differed by 1 (for example $25 /\!/ 24 = 1$ but
+$-25 /\!/ 24 = -2$); we round toward zero instead.}
+
+% Measured on main with engine/evaluation/simplified.py and pesto.py (2026-12-12).
+\begin{table}[ht]
+\centering
+\caption{Evaluation checks (centipawns, White's side). Each row shows a property a correct
+evaluation must have.}
+\label{tab:evalchecks}
+\begin{tabularx}{\linewidth}{l X c c X}
+\toprule
+\textbf{\#} & \textbf{Position} & \textbf{Simplified} & \textbf{PeSTO} & \textbf{Why it is right} \\
+\midrule
+E1 & Start position & 0 & 0 & Both sides are equal \\
+E2 & White is a queen up & +895 & +1011 & About 9 pawns \\
+E2b & E2 with the colours swapped & & $-1011$ & Symmetric: the sign flips \\
+E3 & White pawn on e7 vs on e2 & +170 vs +100 & +266 vs +132 & A pawn near promotion is worth more \\
+E4 & Endgame: white king on e4 vs on h1 & +70 vs $-20$ & +55 vs $-15$ & In the endgame the king should be active \\
+E5 & Middlegame: king on g1 vs on e4 & & g1 higher & In the middlegame the king should hide \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{Speed}
+\todo{Hưng}{PeSTO takes about 15\,µs per call when it reads the bitboards (one 64-bit number
+per piece type), and about 41\,µs with a simple loop over the pieces (measured with
+\code{timeit}, 20{,}000 calls on the middlegame test position). Add the time of the
+Simplified and material evaluations, measured the same way.}
+
+\subsection{Effect on play}
+\todo{Hưng}{Link to the results: Experiment~3 (same search, different evaluation,
+Section~\ref{sec:exp3}) and Experiment~6 (which part of Level~4 helps,
+Section~\ref{sec:exp6}).}
+
+\subsection{Limits}
+\todo{Hưng}{What the evaluations do not see: mobility, pawn structure (doubled, isolated,
+passed pawns), real king safety. Quiet threats just past the depth limit are still missed.}

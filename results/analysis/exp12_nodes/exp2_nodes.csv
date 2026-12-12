@@ -1,0 +1,17 @@
+Algorithm,Depth,Positions,Nodes (geo. mean),Time s (mean),b* (mean)
+Minimax,1,50,25,0.002,27.56
+Minimax,2,50,667,0.065,26.66
+Minimax,3,50,18459,1.98,27.12
+Minimax,4,50,504916,59.306,27.18
+Alpha-beta (no ordering),1,50,25,0.002,27.56
+Alpha-beta (no ordering),2,50,212,0.021,14.83
+Alpha-beta (no ordering),3,50,2440,0.304,13.78
+Alpha-beta (no ordering),4,50,18289,2.856,11.87
+Alpha-beta + ordering,1,50,25,0.002,27.56
+Alpha-beta + ordering,2,50,123,0.014,11.05
+Alpha-beta + ordering,3,50,1118,0.127,10.36
+Alpha-beta + ordering,4,50,5408,0.679,8.51
+Alpha-beta + ordering + TT,1,50,25,0.002,27.56
+Alpha-beta + ordering + TT,2,50,123,0.014,11.05
+Alpha-beta + ordering + TT,3,50,1116,0.126,10.35
+Alpha-beta + ordering + TT,4,50,5034,0.613,8.35

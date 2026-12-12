@@ -1,0 +1,47 @@
+% Owners: Hưng (problem, input/output), Tuấn (formulation, model)
+\section{Problem Statement and Formulation}
+\label{sec:problem}
+
+\subsection{Problem}
+\todo{Hưng}{In one paragraph: given a chess position, choose a good legal move within a
+limit (time, depth or number of positions searched). The same engines must also play full
+games against a person and against each other.}
+
+\subsection{Input and output}
+\todo{Hưng}{Describe the interface every engine follows (\code{game/interface.py}).}
+
+\begin{table}[ht]
+\centering
+\caption{Input and output of every engine: \code{search(board, time\_limit, depth, node\_limit)}}
+\label{tab:io}
+\begin{tabularx}{\linewidth}{l X}
+\toprule
+\textbf{Item} & \textbf{Meaning} \\
+\midrule
+\multicolumn{2}{l}{\textit{Input}} \\
+\code{board} & The current position (a python-chess \code{Board} \cite{pychess}; it can be written as a FEN string) \\
+\code{time\_limit} & Seconds per move (used in the user interface) \\
+\code{depth} & Maximum search depth in half-moves (plies) \\
+\code{node\_limit} & Maximum number of positions searched (used in the experiments) \\
+\midrule
+\multicolumn{2}{l}{\textit{Output}} \\
+\code{move} & The chosen legal move \\
+\code{stats} & Positions searched, depth reached, time, score, quiescence positions \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{Formulation as a game-search problem}
+\todo{Tuấn}{Give the six parts of a game from AIMA chapter 5 \cite{aima} and the course
+slides \cite{slides}, each with its meaning in chess:
+initial state $S_0$, \textsc{Player}$(s)$, \textsc{Actions}$(s)$, \textsc{Result}$(s,a)$,
+\textsc{Terminal-Test}$(s)$, \textsc{Utility}$(s,p)$. Say which python-chess function gives
+each one, and how mate is scored: a mate found at ply $p$ scores $\mathit{MATE} - p$ with
+$\mathit{MATE} = 100\,000$, so the engine prefers the fastest mate.}
+
+\subsection{Model}
+\todo{Tuấn}{Chess is a two-player, zero-sum, deterministic game with perfect information.
+The model is the game tree: nodes are positions, edges are moves. Give the size: branching
+factor $b \approx 35$, so a full tree of depth $d$ has about $b^d$ positions. Explain why we
+cannot search to the end and need a depth limit plus a heuristic evaluation
+(Section~\ref{sec:heuristic}).}
