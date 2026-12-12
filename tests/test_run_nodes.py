@@ -7,7 +7,7 @@ import pytest
 
 from benchmark import run_nodes
 from benchmark.run_nodes import (SEARCHES, effective_branching_factor,
-                                 load_positions)
+                                 load_positions, minimax_fixed_depth)
 
 FAST_POSITIONS = [
     chess.STARTING_FEN,
@@ -51,10 +51,23 @@ def test_mate_in_one_is_found():
 
 
 def test_effective_branching_factor():
-    # depth 2, b = 3: N = 3 + 9 = 12
-    assert effective_branching_factor(12, 2) == pytest.approx(3, abs=1e-6)
-    # depth 1: b* = N
-    assert effective_branching_factor(35, 1) == pytest.approx(35, abs=1e-6)
+    # nodes include the root: depth 2, b = 3: 1 + 3 + 9 = 13 nodes
+    assert effective_branching_factor(13, 2) == pytest.approx(3, abs=1e-6)
+    # depth 1: b* = number of moves (nodes - 1)
+    assert effective_branching_factor(36, 1) == pytest.approx(35, abs=1e-6)
+    # start position, depth 1: 20 moves, 21 nodes
+    _, _, stats = SEARCHES["alphabeta"](chess.Board(), 1)
+    assert effective_branching_factor(stats["nodes"], 1) == pytest.approx(20, abs=1e-6)
+
+
+@pytest.mark.parametrize("fen", FAST_POSITIONS)
+@pytest.mark.parametrize("depth", [1, 2, 3])
+def test_level2_matches_the_reference_minimax(fen, depth):
+    board = chess.Board(fen)
+    _, reference, ref_stats = minimax_fixed_depth(board, depth)
+    _, score, stats = SEARCHES["minimax"](board, depth)
+    assert score == reference
+    assert stats["nodes"] == ref_stats["nodes"]
 
 
 def test_fifty_different_test_positions():

@@ -16,16 +16,22 @@ Usage (from the repository root):
 
     python -m benchmark.run_nodes --make-positions   # writes data/test_positions.epd
     python -m benchmark.run_nodes --workers 2        # runs, writes results/nodes.csv
-    python -m benchmark.run_nodes --analyze          # tables + charts in results/
+    python -m benchmark.run_nodes --analyze          # quick check in the terminal
 
 The run can be stopped and restarted: rows already in the CSV are skipped.
 
+The official tables and charts are made by benchmark/analyze.py from results/nodes.csv;
+--analyze here is only a quick check.
+
 Notes:
-- engine/minimax.py (Level 2) is not written yet, so minimax here is a reference
-  minimax in this file (negamax form, no pruning). Swap it for Level 2 when it exists.
-- engine/tt.py is not written yet either, so "+ TT" is a small transposition table in
-  this file: fixed depth, fresh table per search, probed only at depth >= 1 so that
-  leaves and repetitions are always scored exactly as in the other searches.
+- The "minimax" row is the real Level 2 (engine/minimax.py). A reference minimax
+  (negamax form, no pruning) is kept in this file, and a test checks that Level 2 gives
+  the same score.
+- engine/tt.py is not written yet, so "+ TT" is a small transposition table in this file:
+  fixed depth, fresh table per search, probed only at depth >= 1 so that leaves and
+  repetitions are always scored exactly as in the other searches. Limitation: the TT key
+  ignores the game history, so a repetition draw found on one path can in theory be
+  reused on another (Graph History Interaction). No result changed in our runs.
 """
 import argparse
 import csv
@@ -36,7 +42,7 @@ from concurrent.futures import ProcessPoolExecutor
 
 import chess
 
-from engine import alphabeta
+from engine import alphabeta, minimax
 from engine.evaluation.simplified import evaluate
 from engine.ordering import order_moves
 from game.interface import INF, MATE, is_terminal, new_stats
@@ -47,12 +53,6 @@ RESULTS_DIR = os.path.join(ROOT, "results")
 CSV_FILE = os.path.join(RESULTS_DIR, "nodes.csv")
 
 ALGORITHMS = ("minimax", "alphabeta", "alphabeta_ordering", "alphabeta_ordering_tt")
-LABELS = {
-    "minimax": "Minimax",
-    "alphabeta": "Alpha-beta (no ordering)",
-    "alphabeta_ordering": "Alpha-beta + ordering",
-    "alphabeta_ordering_tt": "Alpha-beta + ordering + TT",
-}
 DEPTHS = (1, 2, 3, 4)
 # CSV format agreed by the team (one row per position, algorithm and depth)
 FIELDS = ["position_id", "fen", "algorithm", "depth", "score", "move", "nodes", "time"]
@@ -179,6 +179,12 @@ def alphabeta_tt_fixed_depth(board, depth):
     return best_move, white, stats
 
 
+def _level2(board, depth):
+    """Level 2 (engine/minimax.py) at a fixed depth, same return format as the others."""
+    move, stats = minimax.search(board, depth=depth)
+    return move, stats["score"], stats
+
+
 def _alphabeta_no_ordering(board, depth):
     return alphabeta.search_fixed_depth(board, depth, ordering=False)
 
@@ -188,7 +194,7 @@ def _alphabeta_ordering(board, depth):
 
 
 SEARCHES = {
-    "minimax": minimax_fixed_depth,
+    "minimax": _level2,
     "alphabeta": _alphabeta_no_ordering,
     "alphabeta_ordering": _alphabeta_ordering,
     "alphabeta_ordering_tt": alphabeta_tt_fixed_depth,
@@ -326,7 +332,12 @@ def run(workers=1, depths=DEPTHS, algorithms=ALGORITHMS, path=CSV_FILE):
 # --- analysis -----------------------------------------------------------------------
 
 def effective_branching_factor(nodes, depth):
-    """Solve N + 1 = 1 + b + b^2 + ... + b^d for b (slide 31), by bisection."""
+    """Solve N + 1 = 1 + b + b^2 + ... + b^d for b (slide 31), by bisection.
+
+    `nodes` counts the root too, so N = nodes - 1 (same as benchmark/analyze.py).
+    Check: start position, depth 1: 20 moves, 21 nodes, b* = 20.
+    """
+    nodes = nodes - 1
     def total(b):
         return sum(b ** i for i in range(depth + 1))
     low, high = 0.0, max(2.0, float(nodes))
@@ -339,89 +350,21 @@ def effective_branching_factor(nodes, depth):
     return (low + high) / 2
 
 
-def analyze(path=CSV_FILE, out_dir=RESULTS_DIR):
-    import matplotlib
-    matplotlib.use("Agg")
-    import matplotlib.pyplot as plt
-    import numpy as np
+def analyze(path=CSV_FILE):
+    """Quick check in the terminal (no files written). Official tables: benchmark/analyze.py."""
     import pandas as pd
 
-    df = pd.read_csv(path).rename(columns={"position_id": "position"})
-    phases = {name: phase for name, _, phase in load_positions()}
-    df["phase"] = df["position"].map(phases)
+    df = pd.read_csv(path)
     df["b_star"] = [effective_branching_factor(n, d) for n, d in zip(df["nodes"], df["depth"])]
 
-    # Experiment 1: does every search give the same score as minimax?
-    ref = df[df["algorithm"] == "minimax"].set_index(["position", "depth"])[["score", "move"]]
-    rows = []
-    for algorithm in ALGORITHMS[1:]:
-        sub = df[df["algorithm"] == algorithm].join(ref, on=["position", "depth"], rsuffix="_mm")
-        for depth, g in sub.groupby("depth"):
-            rows.append({"algorithm": LABELS[algorithm], "depth": depth, "positions": len(g),
-                         "same_score": int((g["score"] == g["score_mm"]).sum()),
-                         "same_move": int((g["move"] == g["move_mm"]).sum())})
-    exp1 = pd.DataFrame(rows)
-    exp1["same_score_%"] = (100 * exp1["same_score"] / exp1["positions"]).round(1)
-    exp1["same_move_%"] = (100 * exp1["same_move"] / exp1["positions"]).round(1)
-    exp1.to_csv(os.path.join(out_dir, "exp1_correctness.csv"), index=False)
-
-    # Experiment 2: mean nodes, geometric mean nodes, mean time, mean b*
-    g = df.groupby(["algorithm", "depth"])
-    exp2 = pd.DataFrame({
-        "nodes_mean": g["nodes"].mean().round(0),
-        "nodes_geomean": g["nodes"].apply(lambda s: float(np.exp(np.log(s).mean()))).round(0),
-        "time_mean_s": g["time"].mean().round(4),
-        "b_star_mean": g["b_star"].mean().round(2),
-    }).reset_index()
-    mm = exp2[exp2["algorithm"] == "minimax"].set_index("depth")["nodes_mean"]
-    exp2["nodes_vs_minimax_%"] = [round(100 * n / mm[d], 2) for n, d in
-                                  zip(exp2["nodes_mean"], exp2["depth"])]
-    exp2["algorithm"] = pd.Categorical(exp2["algorithm"], ALGORITHMS, ordered=True)
-    exp2 = exp2.sort_values(["algorithm", "depth"])
-    exp2["algorithm"] = exp2["algorithm"].astype(str).map(LABELS)
-    exp2.to_csv(os.path.join(out_dir, "exp2_efficiency.csv"), index=False)
-
-    deepest = df["depth"].max()
-    by_phase = df[df["depth"] == deepest].groupby(["phase", "algorithm"])["nodes"].mean()
-    by_phase.round(0).unstack()[list(ALGORITHMS)].rename(columns=LABELS).to_csv(
-        os.path.join(out_dir, f"exp2_nodes_by_phase_depth{deepest}.csv"))
-
-    colors = {"minimax": "#c0392b", "alphabeta": "#e67e22",
-              "alphabeta_ordering": "#2e86c1", "alphabeta_ordering_tt": "#27ae60"}
-    markers = {"minimax": "o", "alphabeta": "s", "alphabeta_ordering": "^",
-               "alphabeta_ordering_tt": "D"}
-    mean = df.groupby(["algorithm", "depth"])[["nodes", "time", "b_star"]].mean()
-    depths = sorted(df["depth"].unique())
-
-    for column, ylabel, title, fname, log in [
-        ("nodes", "Positions searched (mean, log scale)", "Experiment 2: nodes vs depth",
-         "exp2_nodes_vs_depth.png", True),
-        ("time", "Time per search in seconds (mean, log scale)", "Experiment 2: time vs depth",
-         "exp2_time_vs_depth.png", True),
-        ("b_star", "Effective branching factor b* (mean)", "Experiment 2: effective branching factor",
-         "exp2_bstar.png", False),
-    ]:
-        fig, ax = plt.subplots(figsize=(7, 4.5))
-        for a in ALGORITHMS:
-            s = mean.loc[a][column]
-            ax.plot(s.index, s.values, marker=markers[a], color=colors[a], label=LABELS[a])
-        if log:
-            ax.set_yscale("log")
-        ax.set_xticks(depths)
-        ax.set_xlabel("Search depth (half-moves)")
-        ax.set_ylabel(ylabel)
-        ax.set_title(title)
-        ax.grid(True, which="both", alpha=0.3)
-        ax.legend()
-        fig.tight_layout()
-        fig.savefig(os.path.join(out_dir, fname), dpi=150)
-        plt.close(fig)
-
-    print("Experiment 1 (same score as minimax):")
-    print(exp1.to_string(index=False))
-    print("\nExperiment 2:")
-    print(exp2.to_string(index=False))
-    return exp1, exp2
+    ref = df[df["algorithm"] == "minimax"].set_index(["position_id", "depth"])["score"]
+    df["same_score"] = [ref[(p, d)] == s for p, d, s in
+                        zip(df["position_id"], df["depth"], df["score"])]
+    table = df.groupby(["algorithm", "depth"]).agg(
+        same_score=("same_score", "mean"), nodes=("nodes", "mean"),
+        time=("time", "mean"), b_star=("b_star", "mean")).round(3)
+    print(table.to_string())
+    return table
 
 
 def main():
