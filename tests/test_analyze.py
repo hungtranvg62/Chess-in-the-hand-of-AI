@@ -80,7 +80,7 @@ def test_tournament_tables():
     assert pair["Elo A-B"] < 0                          # Level 3 scored 1/6
     master = engines[engines["Engine"] == "Level 4 (master)"].iloc[0]
     assert master["Points"] == 2.5 and master["Score %"] == pytest.approx(83.3)
-    assert master["Avg depth"] == pytest.approx((3.8 + 4.0 + 4.0) / 3, abs=0.01)
+    assert master["Median depth"] == pytest.approx(4.0)  # median of 3.8, 4.0, 4.0
 
 
 def test_main_writes_tables_and_charts_for_every_kind(tmp_path, capsys):

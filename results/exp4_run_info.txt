@@ -1,0 +1,36 @@
+Experiment 4: final run (results/exp4_levels.csv and results/exp4_levels.pgn)
+
+run_tournament.py writes results/tournament_<date-time>.csv and .pgn; the final files
+were renamed to exp4_levels.csv / .pgn, the names the report expects
+(docs/report/report.tex, top comment).
+
+Date:      2026-12-12 23:35 to 2026-12-13 00:25 (+0700), 49.9 min wall time
+Code:      main, commit 44d4c32 (engines unchanged since; 4fb2eb8 only adds report files)
+Command:   python -m benchmark.run_tournament random_player greedy minimax alphabeta master --workers 11
+Games:     5 engines, every pair, 25 openings (data/openings.txt) x 2 colours = 500 games
+Limits:    random_player and greedy: none; minimax: depth 3; alphabeta: 26,000 nodes;
+           master: 40,000 nodes (quiescence nodes included); seed 1; adjudication on
+Machine:   Intel Core i5-11400H @ 2.70 GHz (6 cores, 12 threads), 16 GB RAM, Windows 11
+Software:  Python 3.13.1, python-chess 1.11.2
+Workers:   11, so the s/move column is measured with 11 games in parallel
+
+Result:    every level beat every lower level and the random player.
+           Close pairs only: Level 2 vs Level 3 +7 =1 -42 (Level 3 85%);
+           Level 3 vs Level 4 +1 =1 -48 (Level 4 97%). All other pairs 50-0.
+           End of game: 436 adjudicated, 63 checkmate, 1 threefold repetition.
+
+Why the depth tables use the median (analyze.py, since 2026-12-13): the mean for Level 4 was 11.16 because
+           one game pulls the mean up. In game 489 (Level 3 vs Level 4, opening 20),
+           Level 4 had only one legal move in a perpetual check (Kg8/Kh8 repeated).
+           Every line is then a draw by repetition after 2 nodes, so iterative deepening
+           kept going to depth 10,001 before the node budget stopped it. The move is
+           forced, so play is not affected; only the depth number is.
+           Level 4 per-game depth: mean 11.16, median 3.65; mean without game 489 about 3.66.
+           engines.csv and depth.png now show the median: Level 3 4.0, Level 4 3.65.
+
+Case study found in the same game: after 21. Bh7+ Kh8, White (Level 3) had mate in 3,
+           Bg6+ Kg8 Qh7+ Kf8 Qxf7# (Level 4 finds it, score MATE - 5), but Level 3 at depth 4
+           saw a draw (score 0), gave perpetual check and the game was drawn.
+
+Tables and charts: python -m benchmark.analyze results/exp4_levels.csv
+           -> results/analysis/exp4_levels/ (pairs, engines, elo, depth)

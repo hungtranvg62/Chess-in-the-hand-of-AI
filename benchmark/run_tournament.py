@@ -22,6 +22,7 @@ import itertools
 import math
 import os
 import random
+import statistics
 import time
 from concurrent.futures import ProcessPoolExecutor, as_completed
 from dataclasses import dataclass, field
@@ -202,7 +203,7 @@ def elo_with_interval(results: list[float]) -> tuple[float, float, float]:
 
 
 def summary(rows: list[dict], engines: list[str]) -> list[str]:
-    """Text lines: one per pair of engines, then the average depth of each engine."""
+    """Text lines: one per pair of engines, then the median depth of each engine."""
     lines = []
     for first, second in itertools.combinations(engines, 2):
         games = [r for r in rows if {r["white"], r["black"]} == {first, second}]
@@ -219,7 +220,8 @@ def summary(rows: list[dict], engines: list[str]) -> list[str]:
         depths = [r["white_depth"] if r["white"] == engine else r["black_depth"]
                   for r in rows if engine in (r["white"], r["black"])]
         if depths:
-            lines.append(f"{engine}: average depth {sum(depths) / len(depths):.2f}")
+            # median over games: one forced draw can give a huge depth (see analyze.py)
+            lines.append(f"{engine}: median depth {statistics.median(depths):.2f}")
     return lines
 
 

@@ -73,7 +73,11 @@ centipawns of material ahead for 6 half-moves in a row wins; at 160 half-moves, 
   \item \textbf{Positions searched} (nodes), time, and the \textbf{effective branching factor}
         $b^*$ (Section~\ref{sec:background}).
   \item \textbf{Puzzle solve rate}, with a 95\% Wilson interval \cite{wilson}.
-  \item \textbf{Average depth} reached per move.
+  \item \textbf{Median depth}: in each game, the average depth an engine reached per move;
+        then the median over its games. We use the median, not the mean, because one game can
+        give a very large depth: when every move leads to a draw the engine can see (for
+        example a perpetual check), each deeper search costs only a few positions, so iterative
+        deepening runs until the node budget ends (depth 10{,}001 in one game of Experiment~4).
 \end{itemize}
 
 \subsection{Experiments}
@@ -99,6 +103,26 @@ centipawns of material ahead for 6 half-moves in a row wins; at 160 half-moves, 
 
 \FloatBarrier   % keep the experiments table under its own heading
 \subsection{Hardware and software}
-\todo{Hưng}{The reference laptop (CPU, RAM, OS), Python version, python-chess 1.11.2
-\cite{pychess}, the number of parallel workers, the random seed, and the total running time of
-each experiment.}
+All final results were measured on one laptop, so their times can be compared: an Intel Core
+i5-11400H at 2.70\,GHz (6 cores, 12 threads) with 16\,GB of RAM, Windows~11, Python~3.13.1 and
+python-chess~1.11.2 \cite{pychess}. Positions searched, scores and moves do not depend on the
+machine, because the experiments use node budgets and a fixed random seed (1); only the times do.
+Several searches ran in parallel, one per worker process, so the times per move were measured
+under that load. Table~\ref{tab:runs} lists the final runs.
+
+\begin{table}[ht]
+\centering
+\caption{Final runs on the reference laptop.}
+\label{tab:runs}
+\small
+\begin{tabular}{l l r r}
+\toprule
+\textbf{Experiment} & \textbf{Date} & \textbf{Workers} & \textbf{Wall time} \\
+\midrule
+1--2 (nodes) & 2026-12-12 & 6 & 9.2 min \\
+4 (levels, 500 games) & 2026-12-12 & 11 & 49.9 min \\
+5 (puzzles) & 2026-12-13 & 6 & 75 s \\
+\bottomrule
+\end{tabular}
+\end{table}
+\todo{Hưng}{Add Experiments 3 and 6 to the table when they are run.}

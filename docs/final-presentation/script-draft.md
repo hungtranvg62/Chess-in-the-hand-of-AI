@@ -104,7 +104,7 @@ Likely question: *Why openings?* Answer: our engines always play the same move, 
 
 **Experiment 4, levels (Hưng):** "Every level beat every lower level, and the random player lost all its games. The close pairs: Level 3 scored **85%** against Level 2, and Level 4 scored **97%** against Level 3. Against all other engines, the Elo is Level 1 minus 191, Level 2 plus 26, Level 3 plus 164 and Level 4 plus 849."
 
-**Experiment 5, puzzles (Harry):** "Out of 50 puzzles: Level 1 solved **20%**, Level 2 **54%**, Level 3 **58%**, Level 4 **80%**. The big jump is Level 4." (Numbers checked twice; final file not saved yet: **[check after the final run]**.)
+**Experiment 5, puzzles (Harry):** "Out of 50 puzzles: Level 1 solved **20%**, Level 2 **54%**, Level 3 **58%**, Level 4 **80%**. The big jump is Level 4."
 
 **Experiment 3, evaluation (Tuấn):** **[NOT DONE YET]**: the same search with material, Simplified and PeSTO.
 
@@ -123,4 +123,4 @@ Our limits: Python is slow, so the search reaches only about depth 4. We have no
 
 ---
 
-Sources of the numbers: Experiments 1–2 (`results/exp12_nodes.csv`) and 4 (`results/exp4_levels.csv`), both run on Hưng's laptop; Experiment 5 from the check run on Hưng's laptop (final file `results/exp5_puzzles.csv` still to be saved).
+Sources of the numbers: Experiments 1–2 (`results/exp12_nodes.csv`), 4 (`results/exp4_levels.csv`) and 5 (`results/exp5_puzzles.csv`), all run on Hưng's laptop: Intel Core i5-11400H (6 cores, 12 threads), 16 GB RAM, Windows 11, Python 3.13.1, python-chess 1.11.2. Search depths are medians over games (see `results/exp4_run_info.txt`).

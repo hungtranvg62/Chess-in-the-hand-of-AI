@@ -1,0 +1,501 @@
+game,opening_id,opening,white,black,result,reason,plies,white_depth,black_depth,white_nodes,black_nodes,white_time,black_time,seconds
+1,1,e4 e5 Nf3 Nc6 Bb5 a6,random_player,greedy,0-1,adjudicated,21,1.0,1.0,24,30,0.0,0.001,0.0
+2,1,e4 e5 Nf3 Nc6 Bb5 a6,greedy,random_player,1-0,adjudicated,12,1.0,1.0,33,21,0.002,0.0,0.0
+3,2,e4 e5 Nf3 Nc6 Bc4 Bc5,random_player,greedy,0-1,adjudicated,17,1.0,1.0,26,36,0.0,0.002,0.0
+4,2,e4 e5 Nf3 Nc6 Bc4 Bc5,greedy,random_player,1-0,adjudicated,16,1.0,1.0,32,27,0.002,0.0,0.0
+5,3,e4 e5 Nf3 Nc6 d4 exd4 Nxd4 Nf6,random_player,greedy,0-1,adjudicated,13,1.0,1.0,29,36,0.0,0.002,0.0
+6,3,e4 e5 Nf3 Nc6 d4 exd4 Nxd4 Nf6,greedy,random_player,1-0,adjudicated,8,1.0,1.0,43,26,0.003,0.0,0.0
+7,4,e4 e5 Nf3 Nf6 Nxe5 d6 Nf3 Nxe4,random_player,greedy,0-1,adjudicated,11,1.0,1.0,29,31,0.0,0.002,0.0
+8,4,e4 e5 Nf3 Nf6 Nxe5 d6 Nf3 Nxe4,greedy,random_player,1-0,adjudicated,8,1.0,1.0,36,28,0.002,0.0,0.0
+10,5,e4 e5 f4 exf4 Nf3 g5,greedy,random_player,1-0,adjudicated,14,1.0,1.0,31,30,0.002,0.0,0.0
+13,7,e4 c5 Nf3 Nc6 d4 cxd4 Nxd4 g6,random_player,greedy,0-1,adjudicated,11,1.0,1.0,32,25,0.0,0.002,0.0
+12,6,e4 c5 Nf3 d6 d4 cxd4 Nxd4 Nf6 Nc3 a6,greedy,random_player,1-0,adjudicated,10,1.0,1.0,44,31,0.003,0.0,0.0
+11,6,e4 c5 Nf3 d6 d4 cxd4 Nxd4 Nf6 Nc3 a6,random_player,greedy,0-1,adjudicated,11,1.0,1.0,37,32,0.0,0.002,0.0
+15,8,e4 e6 d4 d5 Nc3 Nf6,random_player,greedy,0-1,adjudicated,13,1.0,1.0,23,34,0.0,0.002,0.0
+16,8,e4 e6 d4 d5 Nc3 Nf6,greedy,random_player,1-0,adjudicated,14,1.0,1.0,34,17,0.002,0.0,0.0
+19,10,e4 d5 exd5 Qxd5 Nc3 Qa5,random_player,greedy,0-1,adjudicated,9,1.0,1.0,25,41,0.0,0.003,0.0
+17,9,e4 c6 d4 d5 Nc3 dxe4 Nxe4 Bf5,random_player,greedy,0-1,adjudicated,9,1.0,1.0,28,36,0.0,0.003,0.0
+14,7,e4 c5 Nf3 Nc6 d4 cxd4 Nxd4 g6,greedy,random_player,1-0,adjudicated,16,1.0,1.0,35,16,0.002,0.0,0.0
+9,5,e4 e5 f4 exf4 Nf3 g5,random_player,greedy,0-1,checkmate,28,1.0,1.0,25,34,0.0,0.002,0.0
+21,11,e4 d6 d4 Nf6 Nc3 g6,random_player,greedy,0-1,adjudicated,11,1.0,1.0,32,32,0.0,0.002,0.0
+20,10,e4 d5 exd5 Qxd5 Nc3 Qa5,greedy,random_player,1-0,adjudicated,10,1.0,1.0,25,29,0.002,0.0,0.0
+22,11,e4 d6 d4 Nf6 Nc3 g6,greedy,random_player,1-0,adjudicated,10,1.0,1.0,44,19,0.003,0.0,0.0
+18,9,e4 c6 d4 d5 Nc3 dxe4 Nxe4 Bf5,greedy,random_player,1-0,adjudicated,20,1.0,1.0,35,28,0.002,0.0,0.0
+23,12,e4 Nf6 e5 Nd5 d4 d6,random_player,greedy,0-1,adjudicated,13,1.0,1.0,35,34,0.0,0.002,0.0
+28,14,d4 d5 c4 dxc4 Nf3 Nf6,greedy,random_player,1-0,adjudicated,12,1.0,1.0,32,25,0.002,0.0,0.0
+25,13,d4 d5 c4 e6 Nc3 Nf6,random_player,greedy,0-1,adjudicated,17,1.0,1.0,27,33,0.0,0.002,0.0
+24,12,e4 Nf6 e5 Nd5 d4 d6,greedy,random_player,1-0,adjudicated,12,1.0,1.0,37,26,0.002,0.0,0.0
+31,16,d4 d5 Bf4 Nf6 e3 e6,random_player,greedy,0-1,adjudicated,11,1.0,1.0,32,34,0.0,0.002,0.0
+26,13,d4 d5 c4 e6 Nc3 Nf6,greedy,random_player,1-0,adjudicated,12,1.0,1.0,34,28,0.003,0.0,0.0
+32,16,d4 d5 Bf4 Nf6 e3 e6,greedy,random_player,1-0,adjudicated,8,1.0,1.0,39,28,0.003,0.0,0.0
+29,15,d4 d5 c4 c6 Nf3 Nf6 Nc3 dxc4,random_player,greedy,0-1,adjudicated,21,1.0,1.0,26,26,0.0,0.002,0.0
+27,14,d4 d5 c4 dxc4 Nf3 Nf6,random_player,greedy,0-1,adjudicated,17,1.0,1.0,23,38,0.0,0.003,0.0
+37,19,d4 Nf6 c4 e6 Nc3 Bb4,random_player,greedy,0-1,adjudicated,9,1.0,1.0,18,29,0.0,0.002,0.0
+34,17,d4 Nf6 c4 g6 Nc3 Bg7 e4 d6,greedy,random_player,1-0,adjudicated,10,1.0,1.0,42,24,0.003,0.0,0.0
+33,17,d4 Nf6 c4 g6 Nc3 Bg7 e4 d6,random_player,greedy,0-1,adjudicated,15,1.0,1.0,33,35,0.0,0.002,0.0
+36,18,d4 Nf6 c4 g6 Nc3 d5,greedy,random_player,1-0,adjudicated,12,1.0,1.0,34,24,0.002,0.0,0.0
+35,18,d4 Nf6 c4 g6 Nc3 d5,random_player,greedy,0-1,adjudicated,15,1.0,1.0,28,31,0.0,0.002,0.0
+41,21,d4 Nf6 c4 e6 g3 d5 Bg2 Be7,random_player,greedy,0-1,adjudicated,11,1.0,1.0,34,37,0.0,0.002,0.0
+39,20,d4 Nf6 c4 e6 Nf3 b6,random_player,greedy,0-1,adjudicated,13,1.0,1.0,25,36,0.0,0.003,0.0
+42,21,d4 Nf6 c4 e6 g3 d5 Bg2 Be7,greedy,random_player,1-0,adjudicated,10,1.0,1.0,35,33,0.002,0.0,0.0
+30,15,d4 d5 c4 c6 Nf3 Nf6 Nc3 dxc4,greedy,random_player,1-0,adjudicated,28,1.0,1.0,35,22,0.002,0.0,0.0
+46,23,d4 f5 g3 Nf6 Bg2 g6,greedy,random_player,1-0,adjudicated,8,1.0,1.0,33,22,0.002,0.0,0.0
+45,23,d4 f5 g3 Nf6 Bg2 g6,random_player,greedy,0-1,adjudicated,11,1.0,1.0,32,26,0.0,0.002,0.0
+40,20,d4 Nf6 c4 e6 Nf3 b6,greedy,random_player,1-0,adjudicated,16,1.0,1.0,35,28,0.002,0.0,0.0
+47,24,c4 e5 Nc3 Nf6 Nf3 Nc6,random_player,greedy,0-1,adjudicated,11,1.0,1.0,26,33,0.0,0.002,0.0
+44,22,d4 Nf6 c4 c5 d5 e6 Nc3 exd5 cxd5 d6,greedy,random_player,1-0,adjudicated,14,1.0,1.0,32,29,0.002,0.0,0.0
+48,24,c4 e5 Nc3 Nf6 Nf3 Nc6,greedy,random_player,1-0,adjudicated,10,1.0,1.0,29,32,0.002,0.0,0.0
+49,25,Nf3 d5 g3 Nf6 Bg2 e6,random_player,greedy,0-1,adjudicated,11,1.0,1.0,19,38,0.0,0.002,0.0
+38,19,d4 Nf6 c4 e6 Nc3 Bb4,greedy,random_player,1-0,adjudicated,28,1.0,1.0,30,19,0.002,0.0,0.0
+43,22,d4 Nf6 c4 c5 d5 e6 Nc3 exd5 cxd5 d6,random_player,greedy,0-1,adjudicated,19,1.0,1.0,29,35,0.0,0.002,0.0
+50,25,Nf3 d5 g3 Nf6 Bg2 e6,greedy,random_player,1-0,adjudicated,18,1.0,1.0,27,39,0.002,0.0,0.0
+52,1,e4 e5 Nf3 Nc6 Bb5 a6,minimax,random_player,1-0,adjudicated,8,3.0,1.0,31842,27,3.727,0.0,14.9
+51,1,e4 e5 Nf3 Nc6 Bb5 a6,random_player,minimax,0-1,adjudicated,9,1.0,3.0,26,40748,0.0,4.53,18.1
+59,5,e4 e5 f4 exf4 Nf3 g5,random_player,minimax,0-1,adjudicated,15,1.0,3.0,29,25959,0.0,2.749,19.2
+56,3,e4 e5 Nf3 Nc6 d4 exd4 Nxd4 Nf6,minimax,random_player,1-0,adjudicated,8,3.0,1.0,51825,24,5.226,0.0,20.9
+60,5,e4 e5 f4 exf4 Nf3 g5,minimax,random_player,1-0,adjudicated,14,3.0,1.0,33061,25,3.482,0.0,24.4
+58,4,e4 e5 Nf3 Nf6 Nxe5 d6 Nf3 Nxe4,minimax,random_player,1-0,adjudicated,12,3.0,1.0,42506,22,4.442,0.0,26.7
+61,6,e4 c5 Nf3 d6 d4 cxd4 Nxd4 Nf6 Nc3 a6,random_player,minimax,0-1,adjudicated,13,1.0,3.0,33,47071,0.0,4.825,29.0
+54,2,e4 e5 Nf3 Nc6 Bc4 Bc5,minimax,random_player,1-0,checkmate,13,3.0,1.0,38905,28,4.233,0.0,29.6
+55,3,e4 e5 Nf3 Nc6 d4 exd4 Nxd4 Nf6,random_player,minimax,0-1,checkmate,10,1.0,3.0,41,62571,0.0,6.259,31.3
+53,2,e4 e5 Nf3 Nc6 Bc4 Bc5,random_player,minimax,0-1,adjudicated,15,1.0,3.0,26,54929,0.0,5.76,40.3
+65,8,e4 e6 d4 d5 Nc3 Nf6,random_player,minimax,0-1,adjudicated,11,1.0,3.0,32,42207,0.0,5.332,26.7
+69,10,e4 d5 exd5 Qxd5 Nc3 Qa5,random_player,minimax,0-1,adjudicated,11,1.0,3.0,16,38184,0.0,4.243,21.2
+71,11,e4 d6 d4 Nf6 Nc3 g6,random_player,minimax,0-1,adjudicated,13,1.0,3.0,29,33773,0.0,4.307,25.8
+67,9,e4 c6 d4 d5 Nc3 dxe4 Nxe4 Bf5,random_player,minimax,0-1,checkmate,14,1.0,3.0,33,52789,0.0,6.011,42.1
+73,12,e4 Nf6 e5 Nd5 d4 d6,random_player,minimax,0-1,adjudicated,9,1.0,3.0,22,30799,0.0,4.833,19.3
+68,9,e4 c6 d4 d5 Nc3 dxe4 Nxe4 Bf5,minimax,random_player,1-0,adjudicated,10,3.0,1.0,53726,25,8.505,0.0,42.5
+63,7,e4 c5 Nf3 Nc6 d4 cxd4 Nxd4 g6,random_player,minimax,0-1,adjudicated,17,1.0,3.0,25,50160,0.0,7.301,58.4
+64,7,e4 c5 Nf3 Nc6 d4 cxd4 Nxd4 g6,minimax,random_player,1-0,adjudicated,16,3.0,1.0,61492,28,8.458,0.0,67.7
+62,6,e4 c5 Nf3 d6 d4 cxd4 Nxd4 Nf6 Nc3 a6,minimax,random_player,1-0,adjudicated,16,3.0,1.0,72190,29,9.664,0.0,77.3
+70,10,e4 d5 exd5 Qxd5 Nc3 Qa5,minimax,random_player,1-0,adjudicated,16,3.0,1.0,51917,12,7.802,0.0,62.4
+75,13,d4 d5 c4 e6 Nc3 Nf6,random_player,minimax,0-1,adjudicated,19,1.0,3.0,26,39262,0.0,4.28,38.5
+77,14,d4 d5 c4 dxc4 Nf3 Nf6,random_player,minimax,0-1,adjudicated,17,1.0,3.0,22,39204,0.0,4.608,36.9
+72,11,e4 d6 d4 Nf6 Nc3 g6,minimax,random_player,1-0,checkmate,13,3.0,1.0,57672,26,8.808,0.0,61.7
+74,12,e4 Nf6 e5 Nd5 d4 d6,minimax,random_player,1-0,adjudicated,16,3.0,1.0,44534,20,5.696,0.0,45.6
+78,14,d4 d5 c4 dxc4 Nf3 Nf6,minimax,random_player,1-0,adjudicated,14,3.0,1.0,42802,20,5.399,0.0,37.8
+76,13,d4 d5 c4 e6 Nc3 Nf6,minimax,random_player,1-0,adjudicated,16,3.0,1.0,46006,23,5.53,0.0,44.2
+57,4,e4 e5 Nf3 Nf6 Nxe5 d6 Nf3 Nxe4,random_player,minimax,0-1,checkmate,34,1.0,3.0,10,50774,0.0,6.941,118.0
+79,15,d4 d5 c4 c6 Nf3 Nf6 Nc3 dxc4,random_player,minimax,0-1,adjudicated,13,1.0,3.0,32,52174,0.0,5.699,34.2
+66,8,e4 e6 d4 d5 Nc3 Nf6,minimax,random_player,1-0,adjudicated,26,3.0,1.0,49674,19,7.817,0.0,101.6
+83,17,d4 Nf6 c4 g6 Nc3 Bg7 e4 d6,random_player,minimax,0-1,adjudicated,11,1.0,3.0,34,44446,0.0,4.907,24.5
+80,15,d4 d5 c4 c6 Nf3 Nf6 Nc3 dxc4,minimax,random_player,1-0,adjudicated,14,3.0,1.0,58402,23,7.682,0.0,53.8
+89,20,d4 Nf6 c4 e6 Nf3 b6,random_player,minimax,0-1,adjudicated,13,1.0,3.0,22,28714,0.0,4.23,25.4
+81,16,d4 d5 Bf4 Nf6 e3 e6,random_player,minimax,0-1,adjudicated,19,1.0,3.0,31,40872,0.0,6.121,55.1
+84,17,d4 Nf6 c4 g6 Nc3 Bg7 e4 d6,minimax,random_player,1-0,adjudicated,12,3.0,1.0,51496,29,6.725,0.0,40.4
+85,18,d4 Nf6 c4 g6 Nc3 d5,random_player,minimax,0-1,adjudicated,17,1.0,3.0,25,42903,0.0,4.834,38.7
+82,16,d4 d5 Bf4 Nf6 e3 e6,minimax,random_player,1-0,adjudicated,12,3.0,1.0,58646,26,8.192,0.0,49.2
+90,20,d4 Nf6 c4 e6 Nf3 b6,minimax,random_player,1-0,adjudicated,14,3.0,1.0,45689,28,5.123,0.0,35.9
+87,19,d4 Nf6 c4 e6 Nc3 Bb4,random_player,minimax,0-1,checkmate,18,1.0,3.0,26,41170,0.0,5.599,50.4
+96,23,d4 f5 g3 Nf6 Bg2 g6,minimax,random_player,1-0,checkmate,13,3.0,1.0,27607,21,3.067,0.0,21.5
+91,21,d4 Nf6 c4 e6 g3 d5 Bg2 Be7,random_player,minimax,0-1,checkmate,12,1.0,3.0,27,61816,0.0,6.764,40.6
+88,19,d4 Nf6 c4 e6 Nc3 Bb4,minimax,random_player,1-0,adjudicated,22,3.0,1.0,43007,27,5.477,0.0,60.3
+95,23,d4 f5 g3 Nf6 Bg2 g6,random_player,minimax,0-1,adjudicated,13,1.0,3.0,24,42325,0.0,5.021,30.1
+86,18,d4 Nf6 c4 g6 Nc3 d5,minimax,random_player,1-0,checkmate,19,3.0,1.0,58196,22,6.693,0.0,66.9
+97,24,c4 e5 Nc3 Nf6 Nf3 Nc6,random_player,minimax,0-1,adjudicated,13,1.0,3.0,26,35108,0.0,4.258,25.6
+92,21,d4 Nf6 c4 e6 g3 d5 Bg2 Be7,minimax,random_player,1-0,adjudicated,12,3.0,1.0,47097,22,6.026,0.0,36.2
+101,1,e4 e5 Nf3 Nc6 Bb5 a6,random_player,alphabeta,0-1,adjudicated,9,1.0,4.25,25,24679,0.0,3.959,15.8
+105,3,e4 e5 Nf3 Nc6 d4 exd4 Nxd4 Nf6,random_player,alphabeta,0-1,checkmate,6,1.0,3.0,40,17349,0.0,3.458,10.4
+104,2,e4 e5 Nf3 Nc6 Bc4 Bc5,alphabeta,random_player,1-0,adjudicated,8,4.25,1.0,25528,30,3.757,0.0,15.0
+106,3,e4 e5 Nf3 Nc6 d4 exd4 Nxd4 Nf6,alphabeta,random_player,1-0,adjudicated,8,4.0,1.0,26000,26,3.766,0.0,15.1
+99,25,Nf3 d5 g3 Nf6 Bg2 e6,random_player,minimax,0-1,adjudicated,13,1.0,3.0,32,47917,0.0,5.716,34.3
+93,22,d4 Nf6 c4 c5 d5 e6 Nc3 exd5 cxd5 d6,random_player,minimax,0-1,adjudicated,17,1.0,3.0,34,48774,0.0,6.649,53.2
+107,4,e4 e5 Nf3 Nf6 Nxe5 d6 Nf3 Nxe4,random_player,alphabeta,0-1,adjudicated,9,1.0,4.0,26,26000,0.0,3.462,13.9
+102,1,e4 e5 Nf3 Nc6 Bb5 a6,alphabeta,random_player,1-0,adjudicated,14,4.0,1.0,26000,25,3.764,0.0,26.4
+98,24,c4 e5 Nc3 Nf6 Nf3 Nc6,minimax,random_player,1-0,adjudicated,20,3.0,1.0,40263,22,5.06,0.0,50.6
+94,22,d4 Nf6 c4 c5 d5 e6 Nc3 exd5 cxd5 d6,minimax,random_player,1-0,adjudicated,18,3.0,1.0,54663,18,7.082,0.0,63.7
+111,6,e4 c5 Nf3 d6 d4 cxd4 Nxd4 Nf6 Nc3 a6,random_player,alphabeta,0-1,adjudicated,9,1.0,4.0,37,23999,0.0,3.736,15.0
+109,5,e4 e5 f4 exf4 Nf3 g5,random_player,alphabeta,0-1,adjudicated,13,1.0,4.17,26,23964,0.0,3.197,19.2
+114,7,e4 c5 Nf3 Nc6 d4 cxd4 Nxd4 g6,alphabeta,random_player,1-0,adjudicated,8,4.0,1.0,26000,23,3.406,0.0,13.6
+112,6,e4 c5 Nf3 d6 d4 cxd4 Nxd4 Nf6 Nc3 a6,alphabeta,random_player,1-0,adjudicated,12,4.0,1.0,23267,18,3.267,0.0,19.6
+103,2,e4 e5 Nf3 Nc6 Bc4 Bc5,random_player,alphabeta,0-1,adjudicated,19,1.0,3.78,25,24741,0.0,4.583,41.3
+100,25,Nf3 d5 g3 Nf6 Bg2 e6,minimax,random_player,1-0,adjudicated,18,3.0,1.0,49079,26,6.389,0.0,57.5
+115,8,e4 e6 d4 d5 Nc3 Nf6,random_player,alphabeta,0-1,adjudicated,11,1.0,4.0,21,23981,0.0,3.921,19.6
+108,4,e4 e5 Nf3 Nf6 Nxe5 d6 Nf3 Nxe4,alphabeta,random_player,1-0,adjudicated,18,4.0,1.0,24299,24,4.498,0.0,40.5
+120,10,e4 d5 exd5 Qxd5 Nc3 Qa5,alphabeta,random_player,1-0,adjudicated,10,4.0,1.0,21636,24,2.947,0.0,14.8
+119,10,e4 d5 exd5 Qxd5 Nc3 Qa5,random_player,alphabeta,0-1,adjudicated,13,1.0,4.0,26,24270,0.0,3.241,19.5
+113,7,e4 c5 Nf3 Nc6 d4 cxd4 Nxd4 g6,random_player,alphabeta,0-1,adjudicated,21,1.0,4.0,21,23976,0.0,3.467,34.7
+117,9,e4 c6 d4 d5 Nc3 dxe4 Nxe4 Bf5,random_player,alphabeta,0-1,adjudicated,13,1.0,4.0,30,24402,0.0,4.218,25.3
+116,8,e4 e6 d4 d5 Nc3 Nf6,alphabeta,random_player,1-0,adjudicated,16,4.0,1.0,26000,20,3.649,0.0,29.2
+122,11,e4 d6 d4 Nf6 Nc3 g6,alphabeta,random_player,1-0,adjudicated,10,4.0,1.0,19774,22,3.326,0.0,16.6
+125,13,d4 d5 c4 e6 Nc3 Nf6,random_player,alphabeta,0-1,adjudicated,9,1.0,4.0,30,26000,0.0,3.415,13.7
+118,9,e4 c6 d4 d5 Nc3 dxe4 Nxe4 Bf5,alphabeta,random_player,1-0,adjudicated,18,4.0,1.0,24776,23,3.622,0.0,32.6
+121,11,e4 d6 d4 Nf6 Nc3 g6,random_player,alphabeta,0-1,adjudicated,17,1.0,3.88,35,25582,0.0,3.771,30.2
+126,13,d4 d5 c4 e6 Nc3 Nf6,alphabeta,random_player,1-0,checkmate,9,3.4,1.0,20809,11,2.938,0.0,14.7
+123,12,e4 Nf6 e5 Nd5 d4 d6,random_player,alphabeta,0-1,adjudicated,15,1.0,4.0,30,23513,0.0,3.334,23.3
+130,15,d4 d5 c4 c6 Nf3 Nf6 Nc3 dxc4,alphabeta,random_player,1-0,checkmate,7,3.25,1.0,18374,26,2.629,0.0,10.5
+124,12,e4 Nf6 e5 Nd5 d4 d6,alphabeta,random_player,1-0,adjudicated,14,4.0,1.0,26000,22,3.558,0.0,24.9
+110,5,e4 e5 f4 exf4 Nf3 g5,alphabeta,random_player,1-0,adjudicated,30,3.93,1.0,24943,25,4.085,0.0,61.3
+131,16,d4 d5 Bf4 Nf6 e3 e6,random_player,alphabeta,0-1,adjudicated,9,1.0,4.0,34,23103,0.0,3.022,12.1
+127,14,d4 d5 c4 dxc4 Nf3 Nf6,random_player,alphabeta,0-1,adjudicated,15,1.0,3.86,28,26000,0.0,3.322,23.3
+132,16,d4 d5 Bf4 Nf6 e3 e6,alphabeta,random_player,1-0,adjudicated,12,4.0,1.0,21357,29,2.822,0.0,16.9
+128,14,d4 d5 c4 dxc4 Nf3 Nf6,alphabeta,random_player,1-0,checkmate,19,3.5,1.0,20966,26,2.719,0.0,27.2
+129,15,d4 d5 c4 c6 Nf3 Nf6 Nc3 dxc4,random_player,alphabeta,0-1,adjudicated,19,1.0,4.0,20,25289,0.0,3.036,27.3
+135,18,d4 Nf6 c4 g6 Nc3 d5,random_player,alphabeta,0-1,adjudicated,9,1.0,4.0,31,26000,0.0,3.426,13.7
+138,19,d4 Nf6 c4 e6 Nc3 Bb4,alphabeta,random_player,1-0,adjudicated,8,4.5,1.0,25091,30,3.131,0.0,12.5
+139,20,d4 Nf6 c4 e6 Nf3 b6,random_player,alphabeta,0-1,adjudicated,11,1.0,4.0,28,20264,0.0,2.494,12.5
+133,17,d4 Nf6 c4 g6 Nc3 Bg7 e4 d6,random_player,alphabeta,0-1,adjudicated,17,1.0,4.0,17,25541,0.0,3.205,25.7
+134,17,d4 Nf6 c4 g6 Nc3 Bg7 e4 d6,alphabeta,random_player,1-0,adjudicated,16,3.88,1.0,25890,22,3.359,0.0,26.9
+136,18,d4 Nf6 c4 g6 Nc3 d5,alphabeta,random_player,1-0,checkmate,19,3.5,1.0,20342,18,2.489,0.0,24.9
+141,21,d4 Nf6 c4 e6 g3 d5 Bg2 Be7,random_player,alphabeta,0-1,adjudicated,13,1.0,3.83,28,22192,0.0,2.794,16.8
+142,21,d4 Nf6 c4 e6 g3 d5 Bg2 Be7,alphabeta,random_player,1-0,adjudicated,10,4.0,1.0,26000,33,3.156,0.0,15.8
+144,22,d4 Nf6 c4 c5 d5 e6 Nc3 exd5 cxd5 d6,alphabeta,random_player,1-0,checkmate,11,3.5,1.0,21676,20,2.602,0.0,15.6
+143,22,d4 Nf6 c4 c5 d5 e6 Nc3 exd5 cxd5 d6,random_player,alphabeta,0-1,adjudicated,15,1.0,4.14,32,21815,0.0,2.645,18.5
+140,20,d4 Nf6 c4 e6 Nf3 b6,alphabeta,random_player,1-0,adjudicated,18,3.78,1.0,24722,26,3.018,0.0,27.2
+145,23,d4 f5 g3 Nf6 Bg2 g6,random_player,alphabeta,0-1,adjudicated,15,1.0,4.0,20,26000,0.0,3.086,21.6
+146,23,d4 f5 g3 Nf6 Bg2 g6,alphabeta,random_player,1-0,adjudicated,16,4.0,1.0,22936,20,2.831,0.0,22.7
+147,24,c4 e5 Nc3 Nf6 Nf3 Nc6,random_player,alphabeta,0-1,adjudicated,15,1.0,4.0,19,24382,0.0,2.885,20.2
+152,1,e4 e5 Nf3 Nc6 Bb5 a6,master,random_player,1-0,adjudicated,8,4.0,1.0,40000,23,3.427,0.0,13.7
+150,25,Nf3 d5 g3 Nf6 Bg2 e6,alphabeta,random_player,1-0,adjudicated,12,3.83,1.0,23044,28,2.871,0.0,17.2
+155,3,e4 e5 Nf3 Nc6 d4 exd4 Nxd4 Nf6,random_player,master,0-1,adjudicated,7,1.0,3.33,28,40000,0.0,3.123,9.4
+149,25,Nf3 d5 g3 Nf6 Bg2 e6,random_player,alphabeta,0-1,adjudicated,15,1.0,4.0,20,24429,0.0,2.963,20.7
+154,2,e4 e5 Nf3 Nc6 Bc4 Bc5,master,random_player,1-0,adjudicated,10,3.6,1.0,34884,30,2.875,0.0,14.4
+151,1,e4 e5 Nf3 Nc6 Bb5 a6,random_player,master,0-1,adjudicated,15,1.0,3.43,22,37480,0.0,2.987,20.9
+148,24,c4 e5 Nc3 Nf6 Nf3 Nc6,alphabeta,random_player,1-0,adjudicated,16,4.0,1.0,25769,15,3.026,0.0,24.2
+137,19,d4 Nf6 c4 e6 Nc3 Bb4,random_player,alphabeta,0-1,adjudicated,31,1.0,3.87,23,24718,0.0,3.073,46.1
+156,3,e4 e5 Nf3 Nc6 d4 exd4 Nxd4 Nf6,master,random_player,1-0,adjudicated,8,4.0,1.0,35618,19,3.026,0.0,12.1
+153,2,e4 e5 Nf3 Nc6 Bc4 Bc5,random_player,master,0-1,adjudicated,15,1.0,3.57,26,34746,0.0,2.954,20.7
+157,4,e4 e5 Nf3 Nf6 Nxe5 d6 Nf3 Nxe4,random_player,master,0-1,checkmate,10,1.0,3.4,17,31718,0.0,2.611,13.1
+161,6,e4 c5 Nf3 d6 d4 cxd4 Nxd4 Nf6 Nc3 a6,random_player,master,0-1,adjudicated,11,1.0,4.0,38,32398,0.0,2.899,14.5
+162,6,e4 c5 Nf3 d6 d4 cxd4 Nxd4 Nf6 Nc3 a6,master,random_player,1-0,adjudicated,10,3.4,1.0,33624,25,2.874,0.0,14.4
+159,5,e4 e5 f4 exf4 Nf3 g5,random_player,master,0-1,adjudicated,11,1.0,3.6,14,40000,0.0,3.623,18.1
+164,7,e4 c5 Nf3 Nc6 d4 cxd4 Nxd4 g6,master,random_player,1-0,adjudicated,8,4.0,1.0,40000,21,3.515,0.0,14.1
+165,8,e4 e6 d4 d5 Nc3 Nf6,random_player,master,0-1,adjudicated,11,1.0,3.6,29,35818,0.0,3.093,15.5
+158,4,e4 e5 Nf3 Nf6 Nxe5 d6 Nf3 Nxe4,master,random_player,1-0,adjudicated,14,3.57,1.0,37143,29,3.15,0.0,22.1
+167,9,e4 c6 d4 d5 Nc3 dxe4 Nxe4 Bf5,random_player,master,0-1,adjudicated,9,1.0,4.0,30,36194,0.0,3.321,13.3
+169,10,e4 d5 exd5 Qxd5 Nc3 Qa5,random_player,master,0-1,checkmate,6,1.0,3.0,27,23240,0.0,1.908,5.7
+166,8,e4 e6 d4 d5 Nc3 Nf6,master,random_player,1-0,adjudicated,12,3.83,1.0,32845,23,3.117,0.0,18.7
+170,10,e4 d5 exd5 Qxd5 Nc3 Qa5,master,random_player,1-0,adjudicated,12,4.0,1.0,34398,34,2.854,0.0,17.1
+168,9,e4 c6 d4 d5 Nc3 dxe4 Nxe4 Bf5,master,random_player,1-0,adjudicated,16,3.25,1.0,37546,23,3.051,0.0,24.4
+160,5,e4 e5 f4 exf4 Nf3 g5,master,random_player,1-0,adjudicated,20,3.5,1.0,39050,26,3.316,0.0,33.2
+163,7,e4 c5 Nf3 Nc6 d4 cxd4 Nxd4 g6,random_player,master,0-1,adjudicated,23,1.0,3.27,35,35404,0.0,2.977,32.8
+173,12,e4 Nf6 e5 Nd5 d4 d6,random_player,master,0-1,adjudicated,13,1.0,4.0,39,35505,0.0,2.966,17.8
+177,14,d4 d5 c4 dxc4 Nf3 Nf6,random_player,master,0-1,adjudicated,9,1.0,3.75,29,39486,0.0,3.102,12.4
+171,11,e4 d6 d4 Nf6 Nc3 g6,random_player,master,0-1,adjudicated,15,1.0,3.57,32,38655,0.0,3.236,22.7
+176,13,d4 d5 c4 e6 Nc3 Nf6,master,random_player,1-0,adjudicated,12,3.83,1.0,35441,28,2.881,0.0,17.3
+174,12,e4 Nf6 e5 Nd5 d4 d6,master,random_player,1-0,adjudicated,18,4.0,1.0,34058,21,2.733,0.0,24.6
+179,15,d4 d5 c4 c6 Nf3 Nf6 Nc3 dxc4,random_player,master,0-1,adjudicated,9,1.0,3.75,28,35246,0.0,2.902,11.6
+175,13,d4 d5 c4 e6 Nc3 Nf6,random_player,master,0-1,adjudicated,23,1.0,3.36,36,35443,0.0,2.81,30.9
+182,16,d4 d5 Bf4 Nf6 e3 e6,master,random_player,1-0,adjudicated,12,3.67,1.0,34440,27,2.804,0.0,16.8
+172,11,e4 d6 d4 Nf6 Nc3 g6,master,random_player,1-0,adjudicated,24,3.33,1.0,38858,27,3.235,0.0,38.8
+180,15,d4 d5 c4 c6 Nf3 Nf6 Nc3 dxc4,master,random_player,1-0,adjudicated,14,3.43,1.0,37312,29,3.066,0.0,21.5
+185,18,d4 Nf6 c4 g6 Nc3 d5,random_player,master,0-1,adjudicated,17,1.0,3.5,26,34561,0.0,2.832,22.7
+183,17,d4 Nf6 c4 g6 Nc3 Bg7 e4 d6,random_player,master,0-1,adjudicated,17,1.0,3.25,35,40000,0.0,3.255,26.0
+178,14,d4 d5 c4 dxc4 Nf3 Nf6,master,random_player,1-0,adjudicated,20,3.2,1.0,39635,19,3.105,0.0,31.1
+186,18,d4 Nf6 c4 g6 Nc3 d5,master,random_player,1-0,adjudicated,18,3.89,1.0,35939,24,2.876,0.0,25.9
+188,19,d4 Nf6 c4 e6 Nc3 Bb4,master,random_player,1-0,adjudicated,14,4.29,1.0,32410,24,2.68,0.0,18.8
+187,19,d4 Nf6 c4 e6 Nc3 Bb4,random_player,master,0-1,adjudicated,21,1.0,3.4,31,34671,0.0,2.853,28.5
+191,21,d4 Nf6 c4 e6 g3 d5 Bg2 Be7,random_player,master,0-1,adjudicated,15,1.0,4.0,22,32203,0.0,2.606,18.2
+181,16,d4 d5 Bf4 Nf6 e3 e6,random_player,master,0-1,adjudicated,27,1.0,3.46,33,36030,0.0,2.987,38.8
+184,17,d4 Nf6 c4 g6 Nc3 Bg7 e4 d6,master,random_player,1-0,adjudicated,24,3.42,1.0,35612,29,2.96,0.0,35.5
+193,22,d4 Nf6 c4 c5 d5 e6 Nc3 exd5 cxd5 d6,random_player,master,0-1,adjudicated,9,1.0,3.75,30,40000,0.0,3.327,13.3
+190,20,d4 Nf6 c4 e6 Nf3 b6,master,random_player,1-0,adjudicated,16,3.75,1.0,35503,23,2.99,0.0,23.9
+192,21,d4 Nf6 c4 e6 g3 d5 Bg2 Be7,master,random_player,1-0,checkmate,19,2.9,1.0,27148,17,2.292,0.0,23.0
+189,20,d4 Nf6 c4 e6 Nf3 b6,random_player,master,0-1,adjudicated,23,1.0,3.45,26,38185,0.0,3.202,35.2
+195,23,d4 f5 g3 Nf6 Bg2 g6,random_player,master,0-1,adjudicated,13,1.0,3.33,35,36687,0.0,3.158,19.0
+200,25,Nf3 d5 g3 Nf6 Bg2 e6,master,random_player,1-0,adjudicated,12,4.0,1.0,36689,26,3.148,0.0,18.9
+198,24,c4 e5 Nc3 Nf6 Nf3 Nc6,master,random_player,1-0,adjudicated,12,4.0,1.0,39235,28,3.245,0.0,19.5
+197,24,c4 e5 Nc3 Nf6 Nf3 Nc6,random_player,master,0-1,adjudicated,13,1.0,3.5,25,38796,0.0,3.295,19.8
+199,25,Nf3 d5 g3 Nf6 Bg2 e6,random_player,master,0-1,adjudicated,17,1.0,3.38,25,36478,0.0,3.016,24.1
+205,3,e4 e5 Nf3 Nc6 d4 exd4 Nxd4 Nf6,greedy,minimax,0-1,adjudicated,9,1.0,3.0,28,23472,0.002,2.376,9.5
+203,2,e4 e5 Nf3 Nc6 Bc4 Bc5,greedy,minimax,0-1,checkmate,8,1.0,3.0,30,36626,0.002,3.923,15.7
+196,23,d4 f5 g3 Nf6 Bg2 g6,master,random_player,1-0,adjudicated,24,3.92,1.0,35900,22,2.925,0.0,35.1
+194,22,d4 Nf6 c4 c5 d5 e6 Nc3 exd5 cxd5 d6,master,random_player,1-0,adjudicated,32,3.12,1.0,34657,25,2.785,0.0,44.6
+202,1,e4 e5 Nf3 Nc6 Bb5 a6,minimax,greedy,1-0,adjudicated,24,3.0,1.0,29409,24,3.276,0.002,39.3
+201,1,e4 e5 Nf3 Nc6 Bb5 a6,greedy,minimax,0-1,checkmate,22,1.0,3.0,19,37550,0.001,3.831,42.2
+208,4,e4 e5 Nf3 Nf6 Nxe5 d6 Nf3 Nxe4,minimax,greedy,1-0,adjudicated,22,3.0,1.0,24520,18,2.494,0.001,27.5
+206,3,e4 e5 Nf3 Nc6 d4 exd4 Nxd4 Nf6,minimax,greedy,1-0,adjudicated,12,3.0,1.0,49506,20,5.002,0.001,30.0
+204,2,e4 e5 Nf3 Nc6 Bc4 Bc5,minimax,greedy,1-0,adjudicated,22,3.0,1.0,34268,26,3.427,0.002,37.7
+211,6,e4 c5 Nf3 d6 d4 cxd4 Nxd4 Nf6 Nc3 a6,greedy,minimax,0-1,adjudicated,13,1.0,3.0,29,44836,0.002,4.517,27.1
+207,4,e4 e5 Nf3 Nf6 Nxe5 d6 Nf3 Nxe4,greedy,minimax,0-1,adjudicated,19,1.0,3.0,23,41066,0.002,4.291,38.6
+212,6,e4 c5 Nf3 d6 d4 cxd4 Nxd4 Nf6 Nc3 a6,minimax,greedy,1-0,adjudicated,10,3.0,1.0,54921,23,5.686,0.002,28.4
+210,5,e4 e5 f4 exf4 Nf3 g5,minimax,greedy,1-0,adjudicated,16,3.0,1.0,42554,20,4.66,0.001,37.3
+209,5,e4 e5 f4 exf4 Nf3 g5,greedy,minimax,0-1,adjudicated,19,1.0,3.0,16,39618,0.001,4.186,37.7
+215,8,e4 e6 d4 d5 Nc3 Nf6,greedy,minimax,0-1,adjudicated,11,1.0,3.0,28,46505,0.002,4.968,24.9
+213,7,e4 c5 Nf3 Nc6 d4 cxd4 Nxd4 g6,greedy,minimax,0-1,adjudicated,25,1.0,3.0,30,32409,0.002,2.904,34.9
+220,10,e4 d5 exd5 Qxd5 Nc3 Qa5,minimax,greedy,1-0,adjudicated,8,3.0,1.0,29201,14,3.045,0.001,12.2
+219,10,e4 d5 exd5 Qxd5 Nc3 Qa5,greedy,minimax,0-1,adjudicated,11,1.0,3.0,26,42183,0.002,4.507,22.6
+218,9,e4 c6 d4 d5 Nc3 dxe4 Nxe4 Bf5,minimax,greedy,1-0,adjudicated,10,3.0,1.0,49519,21,5.1,0.002,25.5
+221,11,e4 d6 d4 Nf6 Nc3 g6,greedy,minimax,0-1,adjudicated,13,1.0,3.0,31,28704,0.002,3.025,18.2
+217,9,e4 c6 d4 d5 Nc3 dxe4 Nxe4 Bf5,greedy,minimax,0-1,adjudicated,17,1.0,3.0,31,40991,0.002,4.048,32.4
+216,8,e4 e6 d4 d5 Nc3 Nf6,minimax,greedy,1-0,adjudicated,18,3.0,1.0,38877,24,3.991,0.002,35.9
+225,13,d4 d5 c4 e6 Nc3 Nf6,greedy,minimax,0-1,adjudicated,11,1.0,3.0,20,39775,0.002,3.864,19.3
+214,7,e4 c5 Nf3 Nc6 d4 cxd4 Nxd4 g6,minimax,greedy,1-0,adjudicated,16,3.0,1.0,55620,32,5.713,0.002,45.7
+226,13,d4 d5 c4 e6 Nc3 Nf6,minimax,greedy,1-0,checkmate,9,3.0,1.0,56408,29,5.872,0.002,29.4
+228,14,d4 d5 c4 dxc4 Nf3 Nf6,minimax,greedy,1-0,adjudicated,10,3.0,1.0,47265,23,4.976,0.002,24.9
+223,12,e4 Nf6 e5 Nd5 d4 d6,greedy,minimax,0-1,checkmate,16,1.0,3.0,20,48936,0.001,5.543,44.4
+230,15,d4 d5 c4 c6 Nf3 Nf6 Nc3 dxc4,minimax,greedy,1-0,adjudicated,10,3.0,1.0,53248,25,5.467,0.002,27.3
+229,15,d4 d5 c4 c6 Nf3 Nf6 Nc3 dxc4,greedy,minimax,0-1,adjudicated,23,1.0,3.0,29,30437,0.002,2.932,32.3
+222,11,e4 d6 d4 Nf6 Nc3 g6,minimax,greedy,1-0,adjudicated,22,3.0,1.0,44833,12,4.756,0.001,52.3
+231,16,d4 d5 Bf4 Nf6 e3 e6,greedy,minimax,0-1,adjudicated,21,1.0,3.0,20,34291,0.001,4.003,40.1
+239,20,d4 Nf6 c4 e6 Nf3 b6,greedy,minimax,0-1,adjudicated,9,1.0,3.0,21,29626,0.002,3.492,14.0
+235,18,d4 Nf6 c4 g6 Nc3 d5,greedy,minimax,0-1,adjudicated,15,1.0,3.0,25,42804,0.002,4.694,32.9
+232,16,d4 d5 Bf4 Nf6 e3 e6,minimax,greedy,1-0,adjudicated,16,3.0,1.0,51322,26,5.892,0.002,47.2
+238,19,d4 Nf6 c4 e6 Nc3 Bb4,minimax,greedy,1-0,adjudicated,18,3.0,1.0,25078,24,2.963,0.002,26.7
+237,19,d4 Nf6 c4 e6 Nc3 Bb4,greedy,minimax,0-1,adjudicated,19,1.0,3.0,18,24330,0.001,3.121,28.1
+224,12,e4 Nf6 e5 Nd5 d4 d6,minimax,greedy,1-0,adjudicated,24,3.0,1.0,53344,27,5.652,0.002,67.9
+234,17,d4 Nf6 c4 g6 Nc3 Bg7 e4 d6,minimax,greedy,1-0,adjudicated,12,3.0,1.0,57145,22,6.871,0.002,41.2
+236,18,d4 Nf6 c4 g6 Nc3 d5,minimax,greedy,1-0,checkmate,11,3.0,1.0,52182,23,6.041,0.002,36.3
+227,14,d4 d5 c4 dxc4 Nf3 Nf6,greedy,minimax,0-1,adjudicated,23,1.0,3.0,23,57557,0.002,6.2,68.2
+245,23,d4 f5 g3 Nf6 Bg2 g6,greedy,minimax,0-1,adjudicated,9,1.0,3.0,30,27763,0.002,3.041,12.2
+240,20,d4 Nf6 c4 e6 Nf3 b6,minimax,greedy,1-0,adjudicated,14,3.0,1.0,36600,24,4.142,0.002,29.0
+243,22,d4 Nf6 c4 c5 d5 e6 Nc3 exd5 cxd5 d6,greedy,minimax,0-1,adjudicated,9,1.0,3.0,26,42526,0.003,4.709,18.9
+233,17,d4 Nf6 c4 g6 Nc3 Bg7 e4 d6,greedy,minimax,0-1,adjudicated,21,1.0,3.0,29,57384,0.002,6.695,67.0
+241,21,d4 Nf6 c4 e6 g3 d5 Bg2 Be7,greedy,minimax,0-1,adjudicated,11,1.0,3.0,21,52378,0.002,5.872,29.4
+244,22,d4 Nf6 c4 c5 d5 e6 Nc3 exd5 cxd5 d6,minimax,greedy,1-0,adjudicated,10,3.0,1.0,42022,27,4.676,0.002,23.4
+252,1,e4 e5 Nf3 Nc6 Bb5 a6,alphabeta,greedy,1-0,adjudicated,12,4.17,1.0,20977,27,2.823,0.002,17.0
+251,1,e4 e5 Nf3 Nc6 Bb5 a6,greedy,alphabeta,0-1,adjudicated,19,1.0,4.0,23,24755,0.002,2.873,25.9
+254,2,e4 e5 Nf3 Nc6 Bc4 Bc5,alphabeta,greedy,1-0,adjudicated,14,4.14,1.0,24706,26,3.223,0.002,22.6
+253,2,e4 e5 Nf3 Nc6 Bc4 Bc5,greedy,alphabeta,0-1,adjudicated,19,1.0,4.0,20,24163,0.001,3.057,27.5
+246,23,d4 f5 g3 Nf6 Bg2 g6,minimax,greedy,1-0,checkmate,25,3.0,1.0,34199,24,3.667,0.002,47.7
+242,21,d4 Nf6 c4 e6 g3 d5 Bg2 Be7,minimax,greedy,1-0,adjudicated,20,3.0,1.0,44226,25,5.011,0.002,50.1
+255,3,e4 e5 Nf3 Nc6 d4 exd4 Nxd4 Nf6,greedy,alphabeta,0-1,adjudicated,21,1.0,4.1,25,26000,0.002,2.929,29.3
+247,24,c4 e5 Nc3 Nf6 Nf3 Nc6,greedy,minimax,0-1,adjudicated,25,1.0,3.0,24,36876,0.002,4.144,49.8
+257,4,e4 e5 Nf3 Nf6 Nxe5 d6 Nf3 Nxe4,greedy,alphabeta,0-1,adjudicated,13,1.0,3.83,23,24879,0.002,2.964,17.8
+249,25,Nf3 d5 g3 Nf6 Bg2 e6,greedy,minimax,0-1,checkmate,20,1.0,3.0,21,47404,0.002,5.304,53.1
+248,24,c4 e5 Nc3 Nf6 Nf3 Nc6,minimax,greedy,1-0,adjudicated,24,3.0,1.0,41111,23,4.571,0.002,54.9
+260,5,e4 e5 f4 exf4 Nf3 g5,alphabeta,greedy,1-0,adjudicated,10,4.2,1.0,22005,28,2.585,0.002,12.9
+261,6,e4 c5 Nf3 d6 d4 cxd4 Nxd4 Nf6 Nc3 a6,greedy,alphabeta,0-1,adjudicated,13,1.0,4.33,33,21138,0.002,2.405,14.5
+259,5,e4 e5 f4 exf4 Nf3 g5,greedy,alphabeta,0-1,adjudicated,13,1.0,4.17,19,24755,0.001,2.848,17.1
+250,25,Nf3 d5 g3 Nf6 Bg2 e6,minimax,greedy,1-0,checkmate,17,3.0,1.0,52491,29,5.929,0.002,53.4
+266,8,e4 e6 d4 d5 Nc3 Nf6,alphabeta,greedy,1-0,adjudicated,8,3.75,1.0,26000,25,2.993,0.002,12.0
+268,9,e4 c6 d4 d5 Nc3 dxe4 Nxe4 Bf5,alphabeta,greedy,1-0,adjudicated,8,4.25,1.0,20998,28,2.407,0.002,9.6
+262,6,e4 c5 Nf3 d6 d4 cxd4 Nxd4 Nf6 Nc3 a6,alphabeta,greedy,1-0,adjudicated,18,3.67,1.0,20105,16,2.245,0.001,20.2
+263,7,e4 c5 Nf3 Nc6 d4 cxd4 Nxd4 g6,greedy,alphabeta,0-1,adjudicated,17,1.0,4.12,30,26000,0.003,2.636,21.1
+258,4,e4 e5 Nf3 Nf6 Nxe5 d6 Nf3 Nxe4,alphabeta,greedy,1-0,adjudicated,22,4.0,1.0,25425,19,2.901,0.001,31.9
+270,10,e4 d5 exd5 Qxd5 Nc3 Qa5,alphabeta,greedy,1-0,adjudicated,8,3.75,1.0,25838,28,3.01,0.002,12.1
+269,10,e4 d5 exd5 Qxd5 Nc3 Qa5,greedy,alphabeta,0-1,adjudicated,11,1.0,3.8,23,22593,0.001,2.59,13.0
+265,8,e4 e6 d4 d5 Nc3 Nf6,greedy,alphabeta,0-1,adjudicated,15,1.0,4.0,34,23093,0.002,2.716,19.0
+264,7,e4 c5 Nf3 Nc6 d4 cxd4 Nxd4 g6,alphabeta,greedy,1-0,adjudicated,18,4.0,1.0,26000,21,2.587,0.001,23.3
+256,3,e4 e5 Nf3 Nc6 d4 exd4 Nxd4 Nf6,alphabeta,greedy,1-0,adjudicated,40,4.1,1.0,23496,20,2.427,0.001,48.6
+274,12,e4 Nf6 e5 Nd5 d4 d6,alphabeta,greedy,1-0,checkmate,9,3.2,1.0,20809,35,2.309,0.002,11.6
+267,9,e4 c6 d4 d5 Nc3 dxe4 Nxe4 Bf5,greedy,alphabeta,0-1,checkmate,26,1.0,3.62,24,19450,0.002,2.149,28.0
+278,14,d4 d5 c4 dxc4 Nf3 Nf6,alphabeta,greedy,1-0,adjudicated,8,4.25,1.0,24168,29,2.561,0.002,10.3
+277,14,d4 d5 c4 dxc4 Nf3 Nf6,greedy,alphabeta,0-1,adjudicated,11,1.0,4.2,29,23499,0.002,2.656,13.3
+280,15,d4 d5 c4 c6 Nf3 Nf6 Nc3 dxc4,alphabeta,greedy,1-0,adjudicated,8,4.0,1.0,21872,24,2.487,0.002,10.0
+272,11,e4 d6 d4 Nf6 Nc3 g6,alphabeta,greedy,1-0,adjudicated,18,4.0,1.0,22563,21,2.553,0.001,23.0
+273,12,e4 Nf6 e5 Nd5 d4 d6,greedy,alphabeta,0-1,adjudicated,19,1.0,4.0,21,24605,0.001,2.797,25.2
+275,13,d4 d5 c4 e6 Nc3 Nf6,greedy,alphabeta,0-1,adjudicated,19,1.0,3.89,21,25394,0.002,2.706,24.4
+271,11,e4 d6 d4 Nf6 Nc3 g6,greedy,alphabeta,0-1,adjudicated,21,1.0,4.1,26,24773,0.002,2.755,27.6
+276,13,d4 d5 c4 e6 Nc3 Nf6,alphabeta,greedy,1-0,adjudicated,18,4.0,1.0,24651,30,2.639,0.002,23.8
+281,16,d4 d5 Bf4 Nf6 e3 e6,greedy,alphabeta,0-1,adjudicated,15,1.0,4.0,17,24245,0.001,2.75,19.3
+285,18,d4 Nf6 c4 g6 Nc3 d5,greedy,alphabeta,0-1,checkmate,12,1.0,3.67,30,19333,0.002,2.249,13.5
+282,16,d4 d5 Bf4 Nf6 e3 e6,alphabeta,greedy,1-0,adjudicated,14,4.0,1.0,23412,23,2.68,0.001,18.8
+284,17,d4 Nf6 c4 g6 Nc3 Bg7 e4 d6,alphabeta,greedy,1-0,adjudicated,12,4.0,1.0,25854,22,3.188,0.003,19.1
+286,18,d4 Nf6 c4 g6 Nc3 d5,alphabeta,greedy,1-0,adjudicated,12,4.17,1.0,22338,22,2.901,0.002,17.4
+283,17,d4 Nf6 c4 g6 Nc3 Bg7 e4 d6,greedy,alphabeta,0-1,adjudicated,21,1.0,4.0,30,21702,0.002,2.602,26.1
+279,15,d4 d5 c4 c6 Nf3 Nf6 Nc3 dxc4,greedy,alphabeta,0-1,adjudicated,25,1.0,4.0,23,24968,0.004,2.932,35.2
+291,21,d4 Nf6 c4 e6 g3 d5 Bg2 Be7,greedy,alphabeta,0-1,adjudicated,11,1.0,4.0,24,23543,0.002,3.182,15.9
+288,19,d4 Nf6 c4 e6 Nc3 Bb4,alphabeta,greedy,1-0,adjudicated,16,4.12,1.0,24536,28,3.077,0.002,24.6
+297,24,c4 e5 Nc3 Nf6 Nf3 Nc6,greedy,alphabeta,0-1,checkmate,8,1.0,3.5,23,15312,0.002,1.734,6.9
+287,19,d4 Nf6 c4 e6 Nc3 Bb4,greedy,alphabeta,0-1,adjudicated,17,1.0,4.0,20,26000,0.002,3.31,26.5
+295,23,d4 f5 g3 Nf6 Bg2 g6,greedy,alphabeta,0-1,adjudicated,9,1.0,4.0,27,26000,0.002,3.036,12.2
+294,22,d4 Nf6 c4 c5 d5 e6 Nc3 exd5 cxd5 d6,alphabeta,greedy,1-0,adjudicated,10,4.0,1.0,26000,22,3.061,0.002,15.3
+289,20,d4 Nf6 c4 e6 Nf3 b6,greedy,alphabeta,0-1,adjudicated,17,1.0,3.88,25,25527,0.002,3.368,27.0
+293,22,d4 Nf6 c4 c5 d5 e6 Nc3 exd5 cxd5 d6,greedy,alphabeta,0-1,adjudicated,17,1.0,4.0,22,23514,0.002,2.888,23.1
+290,20,d4 Nf6 c4 e6 Nf3 b6,alphabeta,greedy,1-0,adjudicated,18,3.78,1.0,24896,23,3.337,0.002,30.1
+298,24,c4 e5 Nc3 Nf6 Nf3 Nc6,alphabeta,greedy,1-0,adjudicated,12,4.33,1.0,23348,24,2.898,0.002,17.4
+299,25,Nf3 d5 g3 Nf6 Bg2 e6,greedy,alphabeta,0-1,adjudicated,11,1.0,4.0,28,26000,0.002,3.921,19.6
+292,21,d4 Nf6 c4 e6 g3 d5 Bg2 Be7,alphabeta,greedy,1-0,adjudicated,22,3.64,1.0,25841,25,3.387,0.002,37.3
+300,25,Nf3 d5 g3 Nf6 Bg2 e6,alphabeta,greedy,1-0,adjudicated,14,3.86,1.0,21759,27,2.955,0.002,20.7
+305,3,e4 e5 Nf3 Nc6 d4 exd4 Nxd4 Nf6,greedy,master,0-1,adjudicated,9,1.0,4.0,33,37861,0.003,3.511,14.1
+296,23,d4 f5 g3 Nf6 Bg2 g6,alphabeta,greedy,1-0,adjudicated,22,3.73,1.0,24490,20,2.988,0.002,32.9
+307,4,e4 e5 Nf3 Nf6 Nxe5 d6 Nf3 Nxe4,greedy,master,0-1,checkmate,8,1.0,3.0,26,30012,0.002,2.651,10.6
+303,2,e4 e5 Nf3 Nc6 Bc4 Bc5,greedy,master,0-1,adjudicated,15,1.0,3.71,23,39129,0.002,3.697,25.9
+306,3,e4 e5 Nf3 Nc6 d4 exd4 Nxd4 Nf6,master,greedy,1-0,adjudicated,12,3.67,1.0,36102,19,3.561,0.001,21.4
+311,6,e4 c5 Nf3 d6 d4 cxd4 Nxd4 Nf6 Nc3 a6,greedy,master,0-1,adjudicated,11,1.0,3.0,30,40000,0.002,3.053,15.3
+313,7,e4 c5 Nf3 Nc6 d4 cxd4 Nxd4 g6,greedy,master,0-1,adjudicated,9,1.0,4.25,29,33603,0.002,2.788,11.2
+304,2,e4 e5 Nf3 Nc6 Bc4 Bc5,master,greedy,1-0,checkmate,23,3.5,1.0,31763,21,2.958,0.002,35.5
+309,5,e4 e5 f4 exf4 Nf3 g5,greedy,master,0-1,adjudicated,13,1.0,3.83,21,38436,0.001,3.127,18.8
+312,6,e4 c5 Nf3 d6 d4 cxd4 Nxd4 Nf6 Nc3 a6,master,greedy,1-0,adjudicated,16,3.38,1.0,35092,23,2.483,0.002,19.9
+310,5,e4 e5 f4 exf4 Nf3 g5,master,greedy,1-0,adjudicated,18,3.78,1.0,34636,24,2.656,0.002,23.9
+315,8,e4 e6 d4 d5 Nc3 Nf6,greedy,master,0-1,checkmate,14,1.0,3.14,25,30663,0.002,2.339,16.4
+308,4,e4 e5 Nf3 Nf6 Nxe5 d6 Nf3 Nxe4,master,greedy,1-0,adjudicated,18,3.33,1.0,37256,27,2.901,0.002,26.1
+317,9,e4 c6 d4 d5 Nc3 dxe4 Nxe4 Bf5,greedy,master,0-1,adjudicated,9,1.0,3.75,37,36491,0.002,2.755,11.0
+301,1,e4 e5 Nf3 Nc6 Bb5 a6,greedy,master,0-1,checkmate,34,1.0,3.59,15,35024,0.001,2.803,47.7
+316,8,e4 e6 d4 d5 Nc3 Nf6,master,greedy,1-0,adjudicated,10,3.6,1.0,33851,22,2.711,0.002,13.6
+318,9,e4 c6 d4 d5 Nc3 dxe4 Nxe4 Bf5,master,greedy,1-0,adjudicated,12,3.5,1.0,36729,28,2.703,0.002,16.2
+302,1,e4 e5 Nf3 Nc6 Bb5 a6,master,greedy,1-0,adjudicated,34,3.94,1.0,37719,19,3.205,0.001,54.5
+320,10,e4 d5 exd5 Qxd5 Nc3 Qa5,master,greedy,1-0,adjudicated,8,3.75,1.0,37153,26,2.954,0.002,11.8
+321,11,e4 d6 d4 Nf6 Nc3 g6,greedy,master,0-1,adjudicated,13,1.0,3.5,37,38123,0.003,2.87,17.2
+323,12,e4 Nf6 e5 Nd5 d4 d6,greedy,master,0-1,checkmate,16,1.0,3.25,33,28222,0.002,2.113,16.9
+319,10,e4 d5 exd5 Qxd5 Nc3 Qa5,greedy,master,0-1,adjudicated,19,1.0,3.33,32,36732,0.002,2.674,24.1
+324,12,e4 Nf6 e5 Nd5 d4 d6,master,greedy,1-0,adjudicated,12,3.83,1.0,39268,26,3.009,0.002,18.1
+325,13,d4 d5 c4 e6 Nc3 Nf6,greedy,master,0-1,adjudicated,17,1.0,3.88,19,32158,0.001,2.432,19.5
+328,14,d4 d5 c4 dxc4 Nf3 Nf6,master,greedy,1-0,adjudicated,10,3.2,1.0,36546,22,2.925,0.002,14.6
+330,15,d4 d5 c4 c6 Nf3 Nf6 Nc3 dxc4,master,greedy,1-0,adjudicated,8,3.5,1.0,33851,26,2.534,0.002,10.1
+327,14,d4 d5 c4 dxc4 Nf3 Nf6,greedy,master,0-1,adjudicated,15,1.0,3.86,22,38535,0.001,2.968,20.8
+322,11,e4 d6 d4 Nf6 Nc3 g6,master,greedy,1-0,adjudicated,24,3.33,1.0,34414,23,2.524,0.001,30.3
+329,15,d4 d5 c4 c6 Nf3 Nf6 Nc3 dxc4,greedy,master,0-1,adjudicated,15,1.0,3.86,30,35980,0.002,2.81,19.7
+333,17,d4 Nf6 c4 g6 Nc3 Bg7 e4 d6,greedy,master,0-1,adjudicated,9,1.0,3.25,21,35733,0.001,2.734,10.9
+314,7,e4 c5 Nf3 Nc6 d4 cxd4 Nxd4 g6,master,greedy,1-0,adjudicated,36,4.06,1.0,37257,13,2.731,0.001,49.2
+332,16,d4 d5 Bf4 Nf6 e3 e6,master,greedy,1-0,adjudicated,16,3.62,1.0,38044,22,3.035,0.002,24.3
+341,21,d4 Nf6 c4 e6 g3 d5 Bg2 Be7,greedy,master,0-1,checkmate,10,1.0,2.8,25,28852,0.002,2.392,12.0
+326,13,d4 d5 c4 e6 Nc3 Nf6,master,greedy,1-0,adjudicated,28,3.36,1.0,37417,32,2.786,0.002,39.0
+337,19,d4 Nf6 c4 e6 Nc3 Bb4,greedy,master,0-1,adjudicated,9,1.0,4.0,24,38088,0.002,3.371,13.5
+331,16,d4 d5 Bf4 Nf6 e3 e6,greedy,master,0-1,adjudicated,19,1.0,3.67,29,37705,0.002,2.97,26.8
+336,18,d4 Nf6 c4 g6 Nc3 d5,master,greedy,1-0,adjudicated,12,3.83,1.0,35186,30,2.938,0.002,17.6
+334,17,d4 Nf6 c4 g6 Nc3 Bg7 e4 d6,master,greedy,1-0,adjudicated,16,3.75,1.0,38022,29,3.05,0.002,24.4
+339,20,d4 Nf6 c4 e6 Nf3 b6,greedy,master,0-1,adjudicated,11,1.0,3.4,27,40000,0.002,3.35,16.8
+345,23,d4 f5 g3 Nf6 Bg2 g6,greedy,master,0-1,adjudicated,9,1.0,4.25,29,37324,0.002,3.477,13.9
+335,18,d4 Nf6 c4 g6 Nc3 d5,greedy,master,0-1,adjudicated,23,1.0,3.64,24,36504,0.002,3.058,33.7
+340,20,d4 Nf6 c4 e6 Nf3 b6,master,greedy,1-0,checkmate,21,3.55,1.0,30600,17,2.523,0.001,27.8
+347,24,c4 e5 Nc3 Nf6 Nf3 Nc6,greedy,master,0-1,checkmate,12,1.0,2.83,26,33341,0.002,2.718,16.3
+338,19,d4 Nf6 c4 e6 Nc3 Bb4,master,greedy,1-0,adjudicated,18,3.78,1.0,39074,21,3.401,0.002,30.6
+344,22,d4 Nf6 c4 c5 d5 e6 Nc3 exd5 cxd5 d6,master,greedy,1-0,adjudicated,16,4.12,1.0,24835,25,2.231,0.002,17.9
+346,23,d4 f5 g3 Nf6 Bg2 g6,master,greedy,1-0,adjudicated,14,3.86,1.0,38019,21,3.383,0.002,23.7
+343,22,d4 Nf6 c4 c5 d5 e6 Nc3 exd5 cxd5 d6,greedy,master,0-1,adjudicated,19,1.0,3.89,22,34622,0.002,2.798,25.2
+342,21,d4 Nf6 c4 e6 g3 d5 Bg2 Be7,master,greedy,1-0,adjudicated,20,3.3,1.0,36746,29,2.91,0.002,29.1
+348,24,c4 e5 Nc3 Nf6 Nf3 Nc6,master,greedy,1-0,adjudicated,16,3.88,1.0,37229,21,3.073,0.001,24.6
+350,25,Nf3 d5 g3 Nf6 Bg2 e6,master,greedy,1-0,adjudicated,20,3.5,1.0,32310,27,2.553,0.002,25.6
+349,25,Nf3 d5 g3 Nf6 Bg2 e6,greedy,master,0-1,adjudicated,25,1.0,3.33,27,38647,0.002,3.076,36.9
+353,2,e4 e5 Nf3 Nc6 Bc4 Bc5,minimax,alphabeta,0-1,adjudicated,29,3.0,4.0,33692,23551,3.172,2.507,82.7
+358,4,e4 e5 Nf3 Nf6 Nxe5 d6 Nf3 Nxe4,alphabeta,minimax,1-0,adjudicated,30,4.07,3.0,25455,27393,2.876,2.725,84.0
+351,1,e4 e5 Nf3 Nc6 Bb5 a6,minimax,alphabeta,0-1,adjudicated,37,3.0,4.44,29193,22574,2.99,2.512,102.0
+360,5,e4 e5 f4 exf4 Nf3 g5,alphabeta,minimax,1-0,adjudicated,42,4.05,3.0,25533,20438,2.798,1.992,100.6
+354,2,e4 e5 Nf3 Nc6 Bc4 Bc5,alphabeta,minimax,1-0,adjudicated,32,4.0,3.0,24546,50715,2.819,4.949,124.3
+352,1,e4 e5 Nf3 Nc6 Bb5 a6,alphabeta,minimax,1-0,adjudicated,66,4.18,3.0,25079,22063,2.411,2.014,146.0
+356,3,e4 e5 Nf3 Nc6 d4 exd4 Nxd4 Nf6,alphabeta,minimax,1-0,adjudicated,76,4.16,3.0,23268,20043,2.383,1.823,159.9
+364,7,e4 c5 Nf3 Nc6 d4 cxd4 Nxd4 g6,alphabeta,minimax,0-1,checkmate,26,3.85,3.0,19925,30277,2.12,3.041,67.1
+361,6,e4 c5 Nf3 d6 d4 cxd4 Nxd4 Nf6 Nc3 a6,minimax,alphabeta,0-1,adjudicated,45,3.0,3.86,37442,23584,3.82,2.607,145.2
+359,5,e4 e5 f4 exf4 Nf3 g5,minimax,alphabeta,0-1,adjudicated,73,3.0,4.19,21393,24029,2.017,2.428,162.1
+357,4,e4 e5 Nf3 Nf6 Nxe5 d6 Nf3 Nxe4,minimax,alphabeta,1-0,adjudicated,46,3.0,4.13,47156,24567,4.579,2.633,165.9
+355,3,e4 e5 Nf3 Nc6 d4 exd4 Nxd4 Nf6,minimax,alphabeta,0-1,adjudicated,101,3.0,4.34,17312,23226,1.509,2.169,185.5
+366,8,e4 e6 d4 d5 Nc3 Nf6,alphabeta,minimax,1-0,adjudicated,44,4.14,3.0,24397,29213,2.447,2.641,112.0
+368,9,e4 c6 d4 d5 Nc3 dxe4 Nxe4 Bf5,alphabeta,minimax,1-0,adjudicated,28,4.21,3.0,22752,39244,2.431,3.59,84.3
+362,6,e4 c5 Nf3 d6 d4 cxd4 Nxd4 Nf6 Nc3 a6,alphabeta,minimax,1-0,adjudicated,68,4.12,3.0,24084,30324,2.5,2.884,183.1
+370,10,e4 d5 exd5 Qxd5 Nc3 Qa5,alphabeta,minimax,1-0,adjudicated,46,4.17,3.0,22685,28341,2.294,2.503,110.4
+363,7,e4 c5 Nf3 Nc6 d4 cxd4 Nxd4 g6,minimax,alphabeta,0-1,adjudicated,53,3.0,4.12,49809,22657,4.804,2.532,195.6
+365,8,e4 e6 d4 d5 Nc3 Nf6,minimax,alphabeta,0-1,checkmate,70,3.0,3.94,33757,22233,3.364,2.469,204.2
+377,14,d4 d5 c4 dxc4 Nf3 Nf6,minimax,alphabeta,0-1,adjudicated,21,3.0,4.4,25795,21572,3.054,2.538,59.0
+372,11,e4 d6 d4 Nf6 Nc3 g6,alphabeta,minimax,1-0,adjudicated,74,4.32,3.0,23420,20129,2.57,1.975,168.2
+374,12,e4 Nf6 e5 Nd5 d4 d6,alphabeta,minimax,1-0,adjudicated,40,4.05,3.0,24452,29567,2.824,3.005,116.6
+375,13,d4 d5 c4 e6 Nc3 Nf6,minimax,alphabeta,0-1,checkmate,36,3.0,3.78,32816,21448,3.626,2.79,115.5
+367,9,e4 c6 d4 d5 Nc3 dxe4 Nxe4 Bf5,minimax,alphabeta,1-0,adjudicated,160,3.0,4.71,12974,22709,1.17,2.248,273.6
+373,12,e4 Nf6 e5 Nd5 d4 d6,minimax,alphabeta,1-0,adjudicated,60,3.0,4.13,52817,23265,5.425,2.654,242.4
+383,17,d4 Nf6 c4 g6 Nc3 Bg7 e4 d6,minimax,alphabeta,0-1,adjudicated,19,3.0,3.78,43349,25622,4.729,3.114,75.3
+379,15,d4 d5 c4 c6 Nf3 Nf6 Nc3 dxc4,minimax,alphabeta,0-1,adjudicated,45,3.0,4.05,29454,23046,2.844,2.632,123.3
+371,11,e4 d6 d4 Nf6 Nc3 g6,minimax,alphabeta,0-1,checkmate,130,3.0,4.15,25402,22140,2.545,2.27,313.0
+369,10,e4 d5 exd5 Qxd5 Nc3 Qa5,minimax,alphabeta,1-0,adjudicated,78,3.0,4.23,53425,23170,5.449,2.762,320.2
+380,15,d4 d5 c4 c6 Nf3 Nf6 Nc3 dxc4,alphabeta,minimax,1-0,adjudicated,52,4.04,3.0,23730,33761,2.613,3.3,153.8
+376,13,d4 d5 c4 e6 Nc3 Nf6,alphabeta,minimax,1-0,adjudicated,116,4.52,3.0,23502,16222,2.377,1.593,230.4
+386,18,d4 Nf6 c4 g6 Nc3 d5,alphabeta,minimax,1-0,adjudicated,20,4.0,3.0,23670,42103,2.946,4.386,73.3
+382,16,d4 d5 Bf4 Nf6 e3 e6,alphabeta,minimax,1-0,adjudicated,70,4.23,3.0,21949,32650,2.352,3.044,188.9
+385,18,d4 Nf6 c4 g6 Nc3 d5,minimax,alphabeta,0-1,adjudicated,39,3.0,4.0,40215,22694,4.402,2.722,139.8
+381,16,d4 d5 Bf4 Nf6 e3 e6,minimax,alphabeta,0-1,checkmate,138,3.0,4.39,13375,22345,1.323,2.023,231.0
+384,17,d4 Nf6 c4 g6 Nc3 Bg7 e4 d6,alphabeta,minimax,0-1,adjudicated,55,4.07,3.0,22952,37360,2.485,3.602,166.9
+388,19,d4 Nf6 c4 e6 Nc3 Bb4,alphabeta,minimax,1-0,adjudicated,36,4.17,3.0,24011,30517,2.651,2.901,99.9
+378,14,d4 d5 c4 dxc4 Nf3 Nf6,alphabeta,minimax,1-0,checkmate,113,4.07,3.0,21895,30140,2.324,2.996,300.3
+387,19,d4 Nf6 c4 e6 Nc3 Bb4,minimax,alphabeta,0-1,adjudicated,49,3.0,4.21,35571,23210,3.484,2.445,145.8
+391,21,d4 Nf6 c4 e6 g3 d5 Bg2 Be7,minimax,alphabeta,0-1,adjudicated,41,3.0,4.25,29061,24351,2.756,2.46,107.1
+397,24,c4 e5 Nc3 Nf6 Nf3 Nc6,minimax,alphabeta,0-1,adjudicated,19,3.0,3.89,28905,22850,2.908,2.497,51.6
+390,20,d4 Nf6 c4 e6 Nf3 b6,alphabeta,minimax,1-0,adjudicated,62,4.06,3.0,24358,33649,2.441,3.216,175.4
+394,22,d4 Nf6 c4 c5 d5 e6 Nc3 exd5 cxd5 d6,alphabeta,minimax,1-0,adjudicated,42,4.0,3.0,22538,32145,2.469,2.938,113.6
+395,23,d4 f5 g3 Nf6 Bg2 g6,minimax,alphabeta,1-0,adjudicated,40,3.0,4.0,40753,23818,3.603,2.395,120.0
+392,21,d4 Nf6 c4 e6 g3 d5 Bg2 Be7,alphabeta,minimax,1-0,adjudicated,46,3.87,3.0,22290,67802,2.621,6.547,210.9
+393,22,d4 Nf6 c4 c5 d5 e6 Nc3 exd5 cxd5 d6,minimax,alphabeta,0-1,adjudicated,51,3.0,3.96,47238,22791,4.618,2.583,184.7
+401,1,e4 e5 Nf3 Nc6 Bb5 a6,minimax,master,0-1,adjudicated,35,3.0,4.12,31412,31779,3.109,2.318,95.4
+396,23,d4 f5 g3 Nf6 Bg2 g6,alphabeta,minimax,1-0,adjudicated,54,4.15,3.0,21732,32665,2.335,3.198,149.4
+400,25,Nf3 d5 g3 Nf6 Bg2 e6,alphabeta,minimax,1-0,checkmate,45,3.78,3.0,21869,39367,2.415,3.732,137.7
+398,24,c4 e5 Nc3 Nf6 Nf3 Nc6,alphabeta,minimax,1-0,adjudicated,92,4.37,3.0,23378,18989,2.168,1.612,173.9
+402,1,e4 e5 Nf3 Nc6 Bb5 a6,master,minimax,1-0,adjudicated,38,4.0,3.0,37046,27638,2.719,2.562,100.4
+403,2,e4 e5 Nf3 Nc6 Bc4 Bc5,minimax,master,0-1,adjudicated,41,3.0,3.95,24443,35309,2.335,2.64,101.9
+389,20,d4 Nf6 c4 e6 Nf3 b6,minimax,alphabeta,1/2-1/2,adjudicated,160,3.0,4.74,18186,22525,1.672,2.156,306.4
+399,25,Nf3 d5 g3 Nf6 Bg2 e6,minimax,alphabeta,0-1,adjudicated,77,3.0,4.26,31462,22476,3.013,2.256,203.3
+409,5,e4 e5 f4 exf4 Nf3 g5,minimax,master,0-1,adjudicated,23,3.0,3.18,37593,35104,3.959,2.597,76.1
+406,3,e4 e5 Nf3 Nc6 d4 exd4 Nxd4 Nf6,master,minimax,1-0,adjudicated,32,3.44,3.0,38369,27961,2.902,2.796,91.2
+405,3,e4 e5 Nf3 Nc6 d4 exd4 Nxd4 Nf6,minimax,master,0-1,adjudicated,41,3.0,3.85,43560,37253,4.263,2.815,145.8
+404,2,e4 e5 Nf3 Nc6 Bc4 Bc5,master,minimax,1-0,checkmate,49,3.4,3.0,34594,46387,2.685,4.691,179.7
+407,4,e4 e5 Nf3 Nf6 Nxe5 d6 Nf3 Nxe4,minimax,master,0-1,adjudicated,49,3.0,3.88,30052,36632,2.911,2.969,144.0
+408,4,e4 e5 Nf3 Nf6 Nxe5 d6 Nf3 Nxe4,master,minimax,1-0,adjudicated,40,3.4,3.0,37447,46349,2.842,4.676,150.4
+414,7,e4 c5 Nf3 Nc6 d4 cxd4 Nxd4 g6,master,minimax,1-0,adjudicated,48,4.04,3.0,38677,18565,2.956,1.617,109.8
+411,6,e4 c5 Nf3 d6 d4 cxd4 Nxd4 Nf6 Nc3 a6,minimax,master,0-1,adjudicated,59,3.0,3.83,24832,33526,2.49,2.626,150.9
+415,8,e4 e6 d4 d5 Nc3 Nf6,minimax,master,0-1,adjudicated,33,3.0,4.06,32174,35852,3.347,2.824,102.1
+410,5,e4 e5 f4 exf4 Nf3 g5,master,minimax,1-0,adjudicated,44,3.5,3.0,33138,46604,2.453,4.699,157.4
+416,8,e4 e6 d4 d5 Nc3 Nf6,master,minimax,1-0,adjudicated,64,4.03,3.0,36346,19447,3.195,1.942,164.4
+412,6,e4 c5 Nf3 d6 d4 cxd4 Nxd4 Nf6 Nc3 a6,master,minimax,1-0,adjudicated,56,4.04,3.0,37708,36017,3.192,3.897,198.5
+420,10,e4 d5 exd5 Qxd5 Nc3 Qa5,master,minimax,1-0,adjudicated,32,4.0,3.0,35122,30283,3.131,3.39,104.4
+413,7,e4 c5 Nf3 Nc6 d4 cxd4 Nxd4 g6,minimax,master,0-1,adjudicated,59,3.0,3.62,33599,35578,3.656,2.975,196.0
+418,9,e4 c6 d4 d5 Nc3 dxe4 Nxe4 Bf5,master,minimax,1-0,adjudicated,40,3.65,3.0,37524,31802,3.073,3.48,131.1
+419,10,e4 d5 exd5 Qxd5 Nc3 Qa5,minimax,master,0-1,adjudicated,41,3.0,4.0,40643,38471,4.671,3.315,164.4
+424,12,e4 Nf6 e5 Nd5 d4 d6,master,minimax,1-0,adjudicated,40,3.55,3.0,34192,45171,2.742,4.673,148.3
+427,14,d4 d5 c4 dxc4 Nf3 Nf6,minimax,master,0-1,adjudicated,25,3.0,3.33,42139,40000,4.625,3.072,97.0
+429,15,d4 d5 c4 c6 Nf3 Nf6 Nc3 dxc4,minimax,master,0-1,adjudicated,21,3.0,3.8,47746,37449,5.041,3.115,86.6
+430,15,d4 d5 c4 c6 Nf3 Nf6 Nc3 dxc4,master,minimax,1-0,checkmate,21,3.36,3.0,25110,26886,2.063,2.806,50.8
+417,9,e4 c6 d4 d5 Nc3 dxe4 Nxe4 Bf5,minimax,master,0-1,adjudicated,57,3.0,3.75,44059,36933,4.815,3.042,224.9
+428,14,d4 d5 c4 dxc4 Nf3 Nf6,master,minimax,1-0,adjudicated,36,3.5,3.0,37215,45078,2.958,4.484,134.0
+421,11,e4 d6 d4 Nf6 Nc3 g6,minimax,master,0-1,adjudicated,55,3.0,3.89,41858,35837,4.822,3.068,217.9
+426,13,d4 d5 c4 e6 Nc3 Nf6,master,minimax,1-0,adjudicated,44,3.77,3.0,36509,44498,2.95,4.423,162.2
+422,11,e4 d6 d4 Nf6 Nc3 g6,master,minimax,1-0,adjudicated,70,3.34,3.0,34096,36285,2.783,4.079,240.2
+425,13,d4 d5 c4 e6 Nc3 Nf6,minimax,master,0-1,adjudicated,39,3.0,3.47,57098,37513,6.301,2.903,181.2
+433,17,d4 Nf6 c4 g6 Nc3 Bg7 e4 d6,minimax,master,0-1,checkmate,26,3.0,3.0,44861,32841,4.961,2.693,99.5
+432,16,d4 d5 Bf4 Nf6 e3 e6,master,minimax,1-0,adjudicated,28,3.86,3.0,37404,46271,2.916,4.592,105.1
+437,19,d4 Nf6 c4 e6 Nc3 Bb4,minimax,master,0-1,adjudicated,27,3.0,3.38,42549,36179,4.394,2.76,97.4
+438,19,d4 Nf6 c4 e6 Nc3 Bb4,master,minimax,1-0,checkmate,31,3.44,3.0,31554,34957,2.43,3.537,92.0
+434,17,d4 Nf6 c4 g6 Nc3 Bg7 e4 d6,master,minimax,1-0,adjudicated,40,3.25,3.0,36046,44084,2.676,4.687,147.3
+423,12,e4 Nf6 e5 Nd5 d4 d6,minimax,master,0-1,adjudicated,59,3.0,3.59,71175,35952,7.865,3.066,324.9
+439,20,d4 Nf6 c4 e6 Nf3 b6,minimax,master,0-1,adjudicated,23,3.0,3.55,50222,35763,5.492,2.766,96.3
+431,16,d4 d5 Bf4 Nf6 e3 e6,minimax,master,0-1,adjudicated,61,3.0,3.57,44108,37690,4.657,3.013,234.8
+435,18,d4 Nf6 c4 g6 Nc3 d5,minimax,master,0-1,checkmate,54,3.0,3.33,47435,32572,5.09,2.685,210.0
+441,21,d4 Nf6 c4 e6 g3 d5 Bg2 Be7,minimax,master,0-1,adjudicated,49,3.0,4.0,28935,35042,3.088,2.852,145.7
+436,18,d4 Nf6 c4 g6 Nc3 d5,master,minimax,1-0,adjudicated,48,3.46,3.0,37795,55724,3.173,5.678,212.4
+443,22,d4 Nf6 c4 c5 d5 e6 Nc3 exd5 cxd5 d6,minimax,master,0-1,adjudicated,39,3.0,3.63,29856,38013,3.472,3.209,130.4
+447,24,c4 e5 Nc3 Nf6 Nf3 Nc6,minimax,master,0-1,adjudicated,25,3.0,3.33,40511,36809,4.877,3.328,103.3
+442,21,d4 Nf6 c4 e6 g3 d5 Bg2 Be7,master,minimax,1-0,adjudicated,42,3.43,3.0,34221,48998,2.874,5.346,172.6
+445,23,d4 f5 g3 Nf6 Bg2 g6,minimax,master,0-1,adjudicated,39,3.0,3.74,46401,33116,5.395,2.706,159.3
+444,22,d4 Nf6 c4 c5 d5 e6 Nc3 exd5 cxd5 d6,master,minimax,1-0,checkmate,55,3.43,3.0,31991,38283,2.68,4.183,188.0
+451,1,e4 e5 Nf3 Nc6 Bb5 a6,alphabeta,master,0-1,adjudicated,39,4.15,3.84,23091,36521,2.717,3.027,111.9
+453,2,e4 e5 Nf3 Nc6 Bc4 Bc5,alphabeta,master,0-1,adjudicated,33,3.88,3.25,23645,36884,2.809,2.919,94.5
+454,2,e4 e5 Nf3 Nc6 Bc4 Bc5,master,alphabeta,1-0,adjudicated,38,3.79,4.32,35788,22299,2.773,2.474,99.7
+452,1,e4 e5 Nf3 Nc6 Bb5 a6,master,alphabeta,1-0,adjudicated,48,4.58,4.33,33056,24301,2.559,2.519,121.9
+446,23,d4 f5 g3 Nf6 Bg2 g6,master,minimax,1-0,adjudicated,98,4.04,3.0,37046,18039,3.031,1.792,236.4
+440,20,d4 Nf6 c4 e6 Nf3 b6,master,minimax,1-0,adjudicated,112,3.8,3.0,36047,28800,2.884,2.985,328.7
+450,25,Nf3 d5 g3 Nf6 Bg2 e6,master,minimax,1-0,adjudicated,50,3.68,3.0,36552,41288,2.865,4.024,172.2
+455,3,e4 e5 Nf3 Nc6 d4 exd4 Nxd4 Nf6,alphabeta,master,0-1,checkmate,46,4.22,3.65,22117,32483,2.527,2.471,115.0
+458,4,e4 e5 Nf3 Nf6 Nxe5 d6 Nf3 Nxe4,master,alphabeta,1-0,adjudicated,30,3.53,4.0,35031,22858,2.695,2.628,79.9
+461,6,e4 c5 Nf3 d6 d4 cxd4 Nxd4 Nf6 Nc3 a6,alphabeta,master,0-1,adjudicated,31,3.69,3.53,25173,38397,2.75,2.88,87.2
+456,3,e4 e5 Nf3 Nc6 d4 exd4 Nxd4 Nf6,master,alphabeta,1-0,adjudicated,64,4.03,4.56,36998,23261,2.829,2.32,164.8
+449,25,Nf3 d5 g3 Nf6 Bg2 e6,minimax,master,0-1,adjudicated,67,3.0,3.36,55150,37045,5.549,2.957,286.3
+457,4,e4 e5 Nf3 Nf6 Nxe5 d6 Nf3 Nxe4,alphabeta,master,0-1,checkmate,62,4.16,3.74,22272,33003,2.343,2.446,148.5
+459,5,e4 e5 f4 exf4 Nf3 g5,alphabeta,master,0-1,adjudicated,49,4.28,3.38,23698,36745,2.688,2.754,133.3
+448,24,c4 e5 Nc3 Nf6 Nf3 Nc6,master,minimax,1-0,adjudicated,92,3.46,3.0,36925,38517,2.825,4.023,315.0
+460,5,e4 e5 f4 exf4 Nf3 g5,master,alphabeta,1-0,adjudicated,56,3.61,4.25,36341,21646,2.764,2.49,147.1
+462,6,e4 c5 Nf3 d6 d4 cxd4 Nxd4 Nf6 Nc3 a6,master,alphabeta,1-0,adjudicated,62,3.65,4.1,36188,22599,2.713,2.399,158.5
+465,8,e4 e6 d4 d5 Nc3 Nf6,alphabeta,master,0-1,adjudicated,69,4.09,3.68,23716,35426,2.567,2.638,179.6
+470,10,e4 d5 exd5 Qxd5 Nc3 Qa5,master,alphabeta,1-0,adjudicated,46,4.09,4.26,36652,22815,2.789,2.329,117.7
+466,8,e4 e6 d4 d5 Nc3 Nf6,master,alphabeta,1-0,checkmate,65,3.55,4.0,32551,23152,2.588,2.636,169.8
+469,10,e4 d5 exd5 Qxd5 Nc3 Qa5,alphabeta,master,1-0,checkmate,59,3.87,3.97,22864,33906,2.371,2.705,149.6
+464,7,e4 c5 Nf3 Nc6 d4 cxd4 Nxd4 g6,master,alphabeta,1-0,adjudicated,92,4.2,4.63,36162,22924,2.808,2.255,233.0
+471,11,e4 d6 d4 Nf6 Nc3 g6,alphabeta,master,0-1,checkmate,60,3.93,3.2,21165,31522,2.516,2.549,152.0
+473,12,e4 Nf6 e5 Nd5 d4 d6,alphabeta,master,0-1,adjudicated,45,4.13,3.77,23644,35655,2.919,3.044,134.1
+472,11,e4 d6 d4 Nf6 Nc3 g6,master,alphabeta,1-0,adjudicated,76,4.21,4.5,33775,21925,2.718,2.295,190.5
+463,7,e4 c5 Nf3 Nc6 d4 cxd4 Nxd4 g6,alphabeta,master,0-1,adjudicated,125,4.21,4.03,23568,36554,2.368,2.872,327.3
+467,9,e4 c6 d4 d5 Nc3 dxe4 Nxe4 Bf5,alphabeta,master,0-1,adjudicated,105,4.4,4.35,23758,34848,2.483,2.809,277.7
+468,9,e4 c6 d4 d5 Nc3 dxe4 Nxe4 Bf5,master,alphabeta,1-0,adjudicated,110,3.89,4.27,35213,23986,2.751,2.564,292.4
+476,13,d4 d5 c4 e6 Nc3 Nf6,master,alphabeta,1-0,adjudicated,58,3.76,4.03,34137,23571,2.667,2.611,153.1
+479,15,d4 d5 c4 c6 Nf3 Nf6 Nc3 dxc4,alphabeta,master,0-1,checkmate,48,3.62,3.29,23594,32818,2.715,2.505,125.3
+478,14,d4 d5 c4 dxc4 Nf3 Nf6,master,alphabeta,1-0,adjudicated,54,3.26,3.81,37823,21821,3.064,2.627,153.7
+477,14,d4 d5 c4 dxc4 Nf3 Nf6,alphabeta,master,0-1,adjudicated,59,4.33,4.21,23465,37433,2.451,3.056,162.2
+480,15,d4 d5 c4 c6 Nf3 Nf6 Nc3 dxc4,master,alphabeta,1-0,adjudicated,52,3.15,4.04,37750,23332,2.777,2.801,145.0
+483,17,d4 Nf6 c4 g6 Nc3 Bg7 e4 d6,alphabeta,master,0-1,adjudicated,41,4.1,3.7,22483,34492,2.646,2.751,110.6
+475,13,d4 d5 c4 e6 Nc3 Nf6,alphabeta,master,0-1,adjudicated,111,4.75,4.62,23121,34665,2.345,2.779,284.2
+481,16,d4 d5 Bf4 Nf6 e3 e6,alphabeta,master,0-1,adjudicated,75,4.45,4.22,24200,35483,2.394,2.675,190.0
+474,12,e4 Nf6 e5 Nd5 d4 d6,master,alphabeta,1-0,adjudicated,108,3.91,4.43,37781,23484,2.986,2.541,298.5
+486,18,d4 Nf6 c4 g6 Nc3 d5,master,alphabeta,1-0,adjudicated,46,3.91,4.7,37939,22084,2.845,2.231,116.8
+489,20,d4 Nf6 c4 e6 Nf3 b6,alphabeta,master,1/2-1/2,threefold_repetition,40,3.9,1503.1,22634,31733,2.638,2.383,100.5
+488,19,d4 Nf6 c4 e6 Nc3 Bb4,master,alphabeta,1-0,adjudicated,60,3.8,4.17,35334,23162,2.639,2.44,152.4
+487,19,d4 Nf6 c4 e6 Nc3 Bb4,alphabeta,master,0-1,adjudicated,69,4.29,4.0,22776,34667,2.322,2.574,168.8
+493,22,d4 Nf6 c4 c5 d5 e6 Nc3 exd5 cxd5 d6,alphabeta,master,0-1,adjudicated,23,4.5,3.73,25874,38509,2.902,2.933,67.1
+484,17,d4 Nf6 c4 g6 Nc3 Bg7 e4 d6,master,alphabeta,1-0,adjudicated,78,3.79,4.38,36924,23037,2.73,2.285,195.6
+495,23,d4 f5 g3 Nf6 Bg2 g6,alphabeta,master,0-1,adjudicated,31,3.69,3.53,24004,38468,2.796,3.0,89.7
+485,18,d4 Nf6 c4 g6 Nc3 d5,alphabeta,master,0-1,adjudicated,97,4.45,4.21,22593,35932,2.216,2.671,236.9
+492,21,d4 Nf6 c4 e6 g3 d5 Bg2 Be7,master,alphabeta,1-0,checkmate,53,3.37,4.0,33951,20004,2.552,2.249,127.4
+499,25,Nf3 d5 g3 Nf6 Bg2 e6,alphabeta,master,0-1,checkmate,48,4.0,3.46,21276,30054,2.153,2.096,102.0
+482,16,d4 d5 Bf4 Nf6 e3 e6,master,alphabeta,1-0,adjudicated,148,4.19,4.64,36052,23615,2.664,2.18,358.6
+490,20,d4 Nf6 c4 e6 Nf3 b6,master,alphabeta,1-0,adjudicated,94,3.91,4.13,35936,22967,2.541,2.183,222.1
+494,22,d4 Nf6 c4 c5 d5 e6 Nc3 exd5 cxd5 d6,master,alphabeta,1-0,checkmate,81,3.27,3.88,35611,21782,2.419,2.254,189.4
+498,24,c4 e5 Nc3 Nf6 Nf3 Nc6,master,alphabeta,1-0,checkmate,65,3.39,4.03,32014,20499,2.087,1.968,131.9
+491,21,d4 Nf6 c4 e6 g3 d5 Bg2 Be7,alphabeta,master,0-1,adjudicated,101,4.45,4.34,22908,35502,1.945,2.346,216.6
+497,24,c4 e5 Nc3 Nf6 Nf3 Nc6,alphabeta,master,0-1,adjudicated,77,4.51,3.97,23176,36167,1.934,2.172,158.0
+500,25,Nf3 d5 g3 Nf6 Bg2 e6,master,alphabeta,1-0,adjudicated,64,3.41,4.09,35775,22418,1.891,1.742,116.3
+496,23,d4 f5 g3 Nf6 Bg2 g6,master,alphabeta,1-0,checkmate,95,3.62,4.26,35168,23530,2.02,1.953,188.7

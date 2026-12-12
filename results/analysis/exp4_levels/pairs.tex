@@ -1,0 +1,23 @@
+\begin{table}[ht]
+\centering
+\caption{Results of each pair of engines (score from Engine A's side)}
+\label{tab:exp4_levels:pairs}
+\begin{adjustbox}{max width=\linewidth}
+\begin{tabular}{l l r r r r r r r r}
+\toprule
+Engine A & Engine B & Games & A wins & Draws & A losses & A score \% & Elo A-B & CI low & CI high \\
+\midrule
+Random & Level 1 (greedy) & 50 & 0 & 0 & 50 & 0.00 & $-\infty$ & $-\infty$ & $-\infty$ \\
+Random & Level 2 (minimax) & 50 & 0 & 0 & 50 & 0.00 & $-\infty$ & $-\infty$ & $-\infty$ \\
+Random & Level 3 (alpha-beta) & 50 & 0 & 0 & 50 & 0.00 & $-\infty$ & $-\infty$ & $-\infty$ \\
+Random & Level 4 (master) & 50 & 0 & 0 & 50 & 0.00 & $-\infty$ & $-\infty$ & $-\infty$ \\
+Level 1 (greedy) & Level 2 (minimax) & 50 & 0 & 0 & 50 & 0.00 & $-\infty$ & $-\infty$ & $-\infty$ \\
+Level 1 (greedy) & Level 3 (alpha-beta) & 50 & 0 & 0 & 50 & 0.00 & $-\infty$ & $-\infty$ & $-\infty$ \\
+Level 1 (greedy) & Level 4 (master) & 50 & 0 & 0 & 50 & 0.00 & $-\infty$ & $-\infty$ & $-\infty$ \\
+Level 2 (minimax) & Level 3 (alpha-beta) & 50 & 7 & 1 & 42 & 15.00 & $-$301 & $-$504 & $-$193 \\
+Level 2 (minimax) & Level 4 (master) & 50 & 0 & 0 & 50 & 0.00 & $-\infty$ & $-\infty$ & $-\infty$ \\
+Level 3 (alpha-beta) & Level 4 (master) & 50 & 1 & 1 & 48 & 3.00 & $-$604 & $-\infty$ & $-$440 \\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\end{table}

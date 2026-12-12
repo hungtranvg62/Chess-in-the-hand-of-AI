@@ -1,0 +1,17 @@
+\begin{table}[ht]
+\centering
+\caption{Experiment 5: WAC puzzles solved per engine (95\% CI)}
+\label{tab:exp5_puzzles:puzzles}
+\begin{adjustbox}{max width=\linewidth}
+\begin{tabular}{l r r r r r r r r r}
+\toprule
+Engine & Puzzles & Solved & Solved \% & CI low \% & CI high \% & Node limit & Median depth & Avg nodes & Avg s \\
+\midrule
+Level 1 (greedy) & 50 & 10 & 20.00 & 11.20 & 33.00 & - & 1.00 & 37.26 & 0.00 \\
+Level 2 (minimax) & 50 & 27 & 54.00 & 40.40 & 67.00 & - & 3.00 & 50150 & 4.95 \\
+Level 3 (alpha-beta) & 50 & 29 & 58.00 & 44.20 & 70.60 & 26000 & 4.00 & 21029 & 1.85 \\
+Level 4 (master) & 50 & 40 & 80.00 & 67.00 & 88.80 & 40000 & 4.00 & 31075 & 1.92 \\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\end{table}
