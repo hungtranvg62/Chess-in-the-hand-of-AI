@@ -5,9 +5,7 @@ import time
 import chess
 
 from engine.evaluation.material import evaluate
-
-INF = 10**9
-MATE = 100_000
+from game.interface import INF, MATE, new_stats
 
 
 def search(board, time_limit=None, depth=None, node_limit=None, rng=None):
@@ -20,8 +18,9 @@ def search(board, time_limit=None, depth=None, node_limit=None, rng=None):
     for move in list(board.legal_moves):
         board.push(move)
         nodes += 1
+        # Level 1 does not check stalemate on purpose (plan: Level 1 only checks mate); known weakness.
         if board.is_checkmate():
-            score = MATE
+            score = MATE - 1  # mate found at ply p scores MATE - p
         else:
             score = sign * evaluate(board)
         board.pop()
@@ -32,15 +31,11 @@ def search(board, time_limit=None, depth=None, node_limit=None, rng=None):
             best_moves.append(move)
 
     if not best_moves:
-        # Partie déjà terminée : aucun coup possible
+        # Game already over: no legal move
         move, final_score = None, 0
     else:
         move, final_score = rng.choice(best_moves), sign * best_score
 
-    stats = {
-        "nodes": nodes, "depth": 1,
-        "time": time.perf_counter() - start,
-        "score": final_score,
-        "tt_hits": 0, "qnodes": 0,
-    }
+    stats = new_stats()
+    stats.update(nodes=nodes, depth=1, time=time.perf_counter() - start, score=final_score)
     return move, stats
