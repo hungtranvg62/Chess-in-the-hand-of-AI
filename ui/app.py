@@ -2,6 +2,7 @@
 
 A Pygame window to play against any engine, or to watch two engines play.
 Run it from the repo root:  python -m ui.app
+Start from a position:      python -m ui.app --fen "6k1/5ppp/8/8/8/8/8/R3K3 w - - 0 1"
 
 - Click a piece, then click a dot; or drag the piece. A pawn that reaches the last
   rank opens a small menu: queen, rook, bishop or knight.
@@ -16,6 +17,7 @@ Run it from the repo root:  python -m ui.app
 """
 from __future__ import annotations
 
+import argparse
 import importlib
 import math
 import pkgutil
@@ -78,7 +80,6 @@ HUMAN = "Human"
 
 MATE_BOUND = MATE - 1000                           # scores beyond this are mate scores
 VALUES = {chess.PAWN: 1, chess.KNIGHT: 3, chess.BISHOP: 3, chess.ROOK: 5, chess.QUEEN: 9}
-START_COUNT = {chess.PAWN: 8, chess.KNIGHT: 2, chess.BISHOP: 2, chess.ROOK: 2, chess.QUEEN: 1}
 
 
 def eval_fraction(score: int | None) -> float:
@@ -91,29 +92,47 @@ def eval_fraction(score: int | None) -> float:
 
 
 def score_text(score: int | None) -> str:
-    """'+0.4' in pawns, or '+M3' for White mates in 3 / '-M2' for Black mates in 2."""
+    """'+0.4' in pawns, or '+M3' for White mates in 3 / '-M2' for Black mates in 2.
+
+    A mate score already on the board (0 plies left) shows the result: '1-0' or '0-1'.
+    """
     if score is None:
         return "–"
     if abs(score) >= MATE_BOUND:
-        moves = (MATE - abs(score) + 1) // 2
+        plies = MATE - abs(score)
+        if plies <= 0:
+            return "1-0" if score > 0 else "0-1"
+        moves = (plies + 1) // 2
         return f"{'+' if score > 0 else '-'}M{moves}"
     return f"{score / 100:+.1f}"
 
 
-def _missing(board: chess.Board, color: chess.Color) -> list[int]:
-    """Pieces of `color` no longer on the board, cheapest first (promotions handled)."""
-    counts = {pt: len(board.pieces(pt, color)) for pt in START_COUNT}
-    promoted = sum(max(0, counts[pt] - START_COUNT[pt]) for pt in START_COUNT if pt != chess.PAWN)
-    missing = []
-    for pt, start in START_COUNT.items():
-        gone = start - counts[pt] - (promoted if pt == chess.PAWN else 0)
-        missing += [pt] * max(0, gone)
-    return missing
+def score_after_move(score: int | None) -> int | None:
+    """An engine's score is for the position BEFORE its move (issue #23).
+
+    Once the move is played, a mate is one ply closer: MATE - p becomes MATE - (p - 1).
+    Other scores are kept as they are.
+    """
+    if score is None or abs(score) < MATE_BOUND:
+        return score
+    return score + 1 if score > 0 else score - 1
 
 
 def captured_pieces(board: chess.Board) -> dict:
-    """{WHITE: piece types White has taken, BLACK: piece types Black has taken}."""
-    return {chess.WHITE: _missing(board, chess.BLACK), chess.BLACK: _missing(board, chess.WHITE)}
+    """{WHITE: piece types White has taken, BLACK: piece types Black has taken}, cheapest first.
+
+    Read from the moves actually played (issue #23): counting the pieces left on the board
+    goes wrong after a promotion to a piece type that was already taken, and after --fen.
+    """
+    taken = {chess.WHITE: [], chess.BLACK: []}
+    replay = board.root()
+    for move in board.move_stack:
+        if replay.is_capture(move):
+            victim = (chess.PAWN if replay.is_en_passant(move)
+                      else replay.piece_type_at(move.to_square))
+            taken[replay.turn].append(victim)
+        replay.push(move)
+    return {color: sorted(kinds) for color, kinds in taken.items()}
 
 
 def material_balance(board: chess.Board) -> int:
@@ -143,6 +162,47 @@ def find_engines() -> dict:
     return engines
 
 
+# Menu names of the four levels (issue #26), in menu order. A level appears as soon as
+# its file has a search() function; any other engine is shown by its file name.
+LEVEL_NAMES = {
+    "greedy": "Level 1 - Easy",
+    "minimax": "Level 2 - Medium",
+    "alphabeta": "Level 3 - Hard",
+    "master": "Level 4 - Master",
+}
+HIDDEN_ENGINES = {"random_player"}                 # test engine, not for the demo
+
+
+def display_name(name: str) -> str:
+    """'Level 3 - Hard' for 'alphabeta'; Human and unknown engines keep their name."""
+    return LEVEL_NAMES.get(name, name)
+
+
+def menu_choices(engines) -> list[str]:
+    """What the White/Black buttons cycle through: Human, the levels in order, then the rest."""
+    levels = [name for name in LEVEL_NAMES if name in engines]
+    others = sorted(name for name in engines if name not in LEVEL_NAMES and name not in HIDDEN_ENGINES)
+    return [HUMAN] + levels + others
+
+
+def parse_args(argv=None):
+    """Command line: python -m ui.app [--fen FEN] (issue #26)."""
+    def fen(text):
+        try:
+            board = chess.Board(text)
+        except ValueError as error:
+            raise argparse.ArgumentTypeError(f"not a valid FEN: {error}") from error
+        if not board.is_valid():
+            raise argparse.ArgumentTypeError(f"not a legal position: {text}")
+        return text
+
+    parser = argparse.ArgumentParser(prog="python -m ui.app",
+                                     description="Play chess against the four AI levels.")
+    parser.add_argument("--fen", type=fen, default=None,
+                        help="start from this position; New game goes back to it")
+    return parser.parse_args(argv)
+
+
 class Button:
     def __init__(self, x, y, w, h, on_click):
         self.rect = pygame.Rect(x, y, w, h)
@@ -150,8 +210,12 @@ class Button:
 
 
 class App:
-    def __init__(self):
-        pygame.mixer.pre_init(44100, -16, 2, 512)  # small buffer: sounds play without delay
+    def __init__(self, start: str | None = None):
+        self.start = start                         # FEN from --fen; None = normal start
+        try:
+            pygame.mixer.pre_init(44100, -16, 2, 512)   # small buffer: sounds play without delay
+        except (pygame.error, NotImplementedError):     # pygame built without sound (issue #23)
+            pass
         pygame.init()
         pygame.display.set_caption("Chess in the Hand of AI")
         self.screen = pygame.display.set_mode((WIDTH, HEIGHT))
@@ -165,7 +229,7 @@ class App:
         self.sounds = SoundPlayer()
 
         self.engines = find_engines()
-        self.choices = [HUMAN] + sorted(self.engines)
+        self.choices = menu_choices(self.engines)
         self.side = {chess.WHITE: HUMAN,
                      chess.BLACK: self.choices[1] if len(self.choices) > 1 else HUMAN}
         self.time_limit = TIME_CHOICES[0]
@@ -192,7 +256,7 @@ class App:
     # --- game control ---
 
     def new_game(self):
-        self.game = Game()
+        self.game = Game(self.start)               # back to the --fen position, if any
         self._reset_turn()
         self._clear_effects()
         self.last_engine = None
@@ -404,9 +468,12 @@ class App:
         except IllegalMoveError as illegal:
             self.error = str(illegal)
             return
-        self.last_engine = (name, san, stats or {})
-        if stats and "score" in stats:
-            self.eval_score = stats["score"]       # centipawns, from White's point of view
+        stats = dict(stats or {})
+        if "score" in stats:
+            # centipawns, from White's point of view, for the position after the move
+            stats["score"] = score_after_move(stats["score"])
+            self.eval_score = stats["score"]
+        self.last_engine = (name, san, stats)
 
     # --- drawing ---
 
@@ -548,7 +615,8 @@ class App:
     def _draw_panel(self):
         self._text("Chess in the Hand of AI", PANEL_X, 40, self.title)
         labels = ["White", "Black", "AI time"]
-        values = [self.side[chess.WHITE], self.side[chess.BLACK], f"{self.time_limit:g} s"]
+        values = [display_name(self.side[chess.WHITE]), display_name(self.side[chess.BLACK]),
+                  f"{self.time_limit:g} s"]
         for button, label, value in zip(self.buttons[:3], labels, values):
             self._text(label, PANEL_X, button.rect.y + 6)
             self._button(button, value)
@@ -564,6 +632,7 @@ class App:
         y = 348
         if self.last_engine:
             name, san, stats = self.last_engine
+            name = display_name(name)
             nodes = stats.get("nodes", 0) + stats.get("qnodes", 0)
             lines = [f"{name} played {san}",
                      f"depth {stats.get('depth', 0)} · {nodes:,} positions",
@@ -608,7 +677,7 @@ class App:
             return (subtitle if title == "Checkmate!" else f"Draw: {subtitle.lower()}"), INK
         if self.thinking:
             elapsed = time.perf_counter() - self.think_start
-            return f"{self.side[self.game.board.turn]} is thinking… {elapsed:.1f} s", MUTED
+            return f"{display_name(self.side[self.game.board.turn])} is thinking… {elapsed:.1f} s", MUTED
         if self.promotion:
             return "Choose a piece", INK
         return ("White" if self.game.board.turn == chess.WHITE else "Black") + " to move", INK
@@ -631,8 +700,9 @@ class App:
             clock.tick(60)
 
 
-def main():
-    App().run()
+def main(argv=None):
+    args = parse_args(argv)
+    App(start=args.fen).run()
 
 
 if __name__ == "__main__":
