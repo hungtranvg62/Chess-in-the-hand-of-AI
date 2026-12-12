@@ -46,3 +46,16 @@ def test_stats_keys():
 
 def test_material_start_position_is_zero():
     assert evaluate(chess.Board()) == 0
+
+def test_black_takes_free_queen():
+    board = chess.Board("4k3/8/8/4p3/3Q4/8/8/4K3 b - - 0 1")
+    move, stats = search(board)
+    assert move == chess.Move.from_uci("e5d4")
+    assert stats["score"] < 0  # score is from White's point of view
+ 
+ 
+def test_mate_in_one_scores_mate_minus_one():
+    board = chess.Board("6k1/5ppp/8/8/8/8/8/R5K1 w - - 0 1")
+    move, stats = search(board)
+    assert move == chess.Move.from_uci("a1a8")
+    assert stats["score"] == MATE - 1
