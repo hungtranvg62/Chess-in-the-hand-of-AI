@@ -1,0 +1,4 @@
+phase,Minimax,Alpha-beta (no ordering),Alpha-beta + ordering,Alpha-beta + ordering + TT
+endgame,301582.0,14045.0,5098.0,4682.0
+middlegame,1186700.0,55813.0,9026.0,8321.0
+opening,654617.0,32285.0,8335.0,7817.0

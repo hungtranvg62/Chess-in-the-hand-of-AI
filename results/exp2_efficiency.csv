@@ -1,0 +1,17 @@
+algorithm,depth,nodes_mean,nodes_geomean,time_mean_s,b_star_mean,nodes_vs_minimax_%
+Minimax,1,29.0,25.0,0.0009,28.56,100.0
+Minimax,2,796.0,667.0,0.0226,26.68,100.0
+Minimax,3,25024.0,18459.0,0.6671,27.12,100.0
+Minimax,4,761540.0,504916.0,20.325,27.18,100.0
+Alpha-beta (no ordering),1,29.0,25.0,0.0008,28.56,100.0
+Alpha-beta (no ordering),2,261.0,212.0,0.0077,14.86,32.79
+Alpha-beta (no ordering),3,3693.0,2440.0,0.1009,13.79,14.76
+Alpha-beta (no ordering),4,36224.0,18289.0,0.9676,11.87,4.76
+Alpha-beta + ordering,1,29.0,25.0,0.0009,28.56,100.0
+Alpha-beta + ordering,2,146.0,123.0,0.0047,11.1,18.34
+Alpha-beta + ordering,3,1455.0,1118.0,0.0417,10.36,5.81
+Alpha-beta + ordering,4,7640.0,5408.0,0.227,8.51,1.0
+Alpha-beta + ordering + TT,1,29.0,25.0,0.0009,28.56,100.0
+Alpha-beta + ordering + TT,2,146.0,123.0,0.0045,11.1,18.34
+Alpha-beta + ordering + TT,3,1453.0,1116.0,0.0429,10.36,5.81
+Alpha-beta + ordering + TT,4,7078.0,5034.0,0.2123,8.35,0.93
