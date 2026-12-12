@@ -1,0 +1,22 @@
+Experiment 5: final run (results/exp5_puzzles.csv)
+
+run_puzzles.py writes results/puzzles_<date-time>.csv; the final file was renamed to
+exp5_puzzles.csv, the name the report expects (docs/report/report.tex, top comment).
+
+Date:      2026-12-13, 00:45:21-00:46:36 (+0700), 75 s wall time
+Code:      main, commit f560e77 (engines unchanged since 44d4c32)
+Command:   python -m benchmark.run_puzzles greedy minimax alphabeta master --workers 6
+Puzzles:   data/wac.epd = WAC.001-WAC.050, the first 50 lines of Arasan's tests/wacnew.epd
+           (that file last changed in Arasan commit 207a883, 2013-05-13)
+Limits:    greedy: none; minimax: depth 3; alphabeta: 26,000 nodes; master: 40,000 nodes
+           (quiescence nodes included); seed 1. Solved = the move played is one of the bm moves.
+Machine:   Intel Core i5-11400H @ 2.70 GHz (6 cores, 12 threads), 16 GB RAM, Windows 11
+Software:  Python 3.13.1, python-chess 1.11.2
+Workers:   6 (one per physical core), so times are measured with 6 searches in parallel
+
+Result:    Level 1 10/50 (20%, 95% Wilson CI 11-33), Level 2 27/50 (54%, 40-67),
+           Level 3 29/50 (58%, 44-71), Level 4 40/50 (80%, 67-89).
+Check:     moves, solved, depth and nodes identical to the check run of 2026-12-12 (200/200
+           rows) and to Harry's results in PR #33; only times differ.
+Tables and charts: python -m benchmark.analyze results/exp5_puzzles.csv
+           -> results/analysis/exp5_puzzles/ (depth column = median, like Experiment 4)

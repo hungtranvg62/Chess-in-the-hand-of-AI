@@ -20,6 +20,7 @@ from __future__ import annotations
 import argparse
 import math
 import numbers
+import statistics
 from pathlib import Path
 
 import matplotlib
@@ -290,7 +291,9 @@ def tournament_tables(frame: pd.DataFrame) -> tuple[pd.DataFrame, pd.DataFrame]:
             "Engine": display(engine), "Games": len(results), "Points": sum(results),
             "Score %": round(100 * sum(results) / len(results), 1),
             "Elo vs rest": elo, "CI low": low, "CI high": high,
-            "Avg depth": round(sum(r[f"{s}_depth"] for r, s in zip(own, side)) / len(own), 2),
+            # Median, not mean: one game can have a huge depth (a forced draw lets iterative
+            # deepening run until the node budget ends; game 489 of Experiment 4: 1,503).
+            "Median depth": round(statistics.median(r[f"{s}_depth"] for r, s in zip(own, side)), 2),
             "Avg nodes/move": round(sum(r[f"{s}_nodes"] for r, s in zip(own, side)) / len(own)),
             "Avg s/move": round(sum(r[f"{s}_time"] for r, s in zip(own, side)) / len(own), 2)})
     return pd.DataFrame(pairs), pd.DataFrame(summary)
@@ -352,8 +355,8 @@ def analyze_tournament(frame: pd.DataFrame, folder: Path) -> list[str]:
     save_table(pairs, folder, "pairs", "Results of each pair of engines (score from Engine A's side)")
     save_table(summary, folder, "engines", "Score, Elo against the other engines, and search depth per engine")
     chart_elo(summary, folder)
-    chart_bars(list(summary["Engine"]), list(summary["Avg depth"]), folder, "depth",
-               "Average search depth per move (half-moves)")
+    chart_bars(list(summary["Engine"]), list(summary["Median depth"]), folder, "depth",
+               "Median search depth per move (half-moves)")
     lines = [f"{len(frame)} games"]
     lines += [f"{r['Engine A']} vs {r['Engine B']}: +{r['A wins']} ={r['Draws']} -{r['A losses']} "
               f"({r['A score %']}%)" for r in pairs.to_dict("records")]
@@ -441,10 +444,11 @@ def analyze_puzzles(frame: pd.DataFrame, folder: Path) -> list[str]:
         row = {"Engine": display(engine), "Puzzles": total, "Solved": solved,
                "Solved %": round(100 * solved / total, 1),
                "CI low %": round(100 * low, 1), "CI high %": round(100 * high, 1)}
-        for column, title in (("node_limit", "Node limit"), ("depth", "Avg depth"),
+        for column, title in (("node_limit", "Node limit"), ("depth", "Median depth"),
                               ("nodes", "Avg nodes"), ("time", "Avg s")):
-            if column in group:
-                row[title] = round(float(group[column].mean()), 2)
+            if column in group:          # depth: median, like the tournament table
+                value = group[column].median() if column == "depth" else group[column].mean()
+                row[title] = round(float(value), 2)
         rows.append(row)
     table = pd.DataFrame(rows)
     save_table(table, folder, "puzzles", "Experiment 5: WAC puzzles solved per engine (95% CI)")

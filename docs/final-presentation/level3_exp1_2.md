@@ -6,9 +6,10 @@
 - **Move ordering:** best move from the last iteration, then captures by MVV-LVA (pawn takes queen first), then promotions, then quiet moves. Good moves first = more cut-offs.
 - **Iterative deepening:** depth 1, 2, 3... until the node budget (26,000 nodes, about 2 s). Always has a move; the previous best move is searched first.
 - **Evaluation:** Simplified (material + piece-square tables).
-- **Result (Exp 2, depth 4):** about 505,000 -> 5,400 nodes (geometric mean, x93 fewer), 20 s -> 0.2 s. Depth reached with 26,000 nodes: 3 (minimax) -> 4.2 on average (Level 3).
+- **Result (Exp 2, depth 4):** about 505,000 -> 5,400 nodes (geometric mean, x93 fewer), 59 s -> 0.7 s per position (mean time, 87x faster). Depth reached with 26,000 nodes: 3 (minimax) -> 4 (Level 3, median; mean 4.24).
+- **Times measured on Hưng's laptop:** Intel Core i5-11400H (6 cores, 12 threads), 16 GB RAM, Windows 11, Python 3.13.1, python-chess 1.11.2, 6 searches in parallel (`results/nodes_run_info.txt`).
 
-Visual: results/analysis/nodes/nodes_vs_depth.png
+Visual: results/analysis/exp12_nodes/nodes_vs_depth.png
 
 ## Experiment 1 (correctness), 3 lines
 

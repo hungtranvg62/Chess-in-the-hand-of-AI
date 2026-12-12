@@ -1,0 +1,11 @@
+Engine A,Engine B,Games,A wins,Draws,A losses,A score %,Elo A-B,CI low,CI high
+Random,Level 1 (greedy),50,0,0,50,0.0,-inf,-inf,-inf
+Random,Level 2 (minimax),50,0,0,50,0.0,-inf,-inf,-inf
+Random,Level 3 (alpha-beta),50,0,0,50,0.0,-inf,-inf,-inf
+Random,Level 4 (master),50,0,0,50,0.0,-inf,-inf,-inf
+Level 1 (greedy),Level 2 (minimax),50,0,0,50,0.0,-inf,-inf,-inf
+Level 1 (greedy),Level 3 (alpha-beta),50,0,0,50,0.0,-inf,-inf,-inf
+Level 1 (greedy),Level 4 (master),50,0,0,50,0.0,-inf,-inf,-inf
+Level 2 (minimax),Level 3 (alpha-beta),50,7,1,42,15.0,-301.33106666344463,-504.3219974813068,-192.7064639061704
+Level 2 (minimax),Level 4 (master),50,0,0,50,0.0,-inf,-inf,-inf
+Level 3 (alpha-beta),Level 4 (master),50,1,1,48,3.0,-603.860191818633,-inf,-440.3056756979269

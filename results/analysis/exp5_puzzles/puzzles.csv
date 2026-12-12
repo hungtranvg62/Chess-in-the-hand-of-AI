@@ -1,0 +1,5 @@
+Engine,Puzzles,Solved,Solved %,CI low %,CI high %,Node limit,Median depth,Avg nodes,Avg s
+Level 1 (greedy),50,10,20.0,11.2,33.0,,1.0,37.26,0.0
+Level 2 (minimax),50,27,54.0,40.4,67.0,,3.0,50150.06,4.95
+Level 3 (alpha-beta),50,29,58.0,44.2,70.6,26000.0,4.0,21029.02,1.85
+Level 4 (master),50,40,80.0,67.0,88.8,40000.0,4.0,31074.74,1.92
