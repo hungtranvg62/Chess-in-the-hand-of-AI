@@ -40,7 +40,10 @@ LEVEL_NAMES = {
     "random_player": "Random",
     "greedy": "Level 1 (greedy)",
     "minimax": "Level 2 (minimax)",
-    "alphabeta": "Level 3 (alpha-beta)",
+    "alphabeta_material": "Level 3 + material",      # Experiment 3: Level 3 search,
+    "alphabeta": "Level 3 (alpha-beta)",              # material / Simplified / PeSTO
+    "alphabeta_pesto": "Level 3 + PeSTO",             # Experiments 3 and 6
+    "alphabeta_quiescence": "Level 3 + quiescence",   # Experiment 6
     "master": "Level 4 (master)",
 }
 LEVEL_ORDER = list(LEVEL_NAMES)

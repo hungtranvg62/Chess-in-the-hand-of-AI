@@ -1,0 +1,45 @@
+Experiment 6: final run (results/exp6_level4_parts.csv / .pgn and results/exp6_level4_puzzles.csv)
+
+The script outputs (tournament_<date-time>.csv / .pgn, puzzles_<date-time>.csv) were renamed
+to the names the report expects (docs/report/report.tex, top comment; 08-results.tex).
+
+Code:      main at 6a00a79, plus the engine versions of Experiments 3 and 6 and the --vs
+           option of run_tournament.py (committed in the next pull request).
+           Level 3 (alphabeta.py) and Level 4 (master.py) are unchanged.
+Versions:  Level 3            = alphabeta            (alpha-beta + ordering + iterative deepening, Simplified)
+           Level 3 + quiescence = alphabeta_quiescence (Level 4's code with Simplified instead of PeSTO)
+           Level 3 + PeSTO      = alphabeta_pesto      (Level 3's code with PeSTO instead of Simplified)
+           Level 4            = master               (quiescence + PeSTO)
+Limits:    the budget of the code each version comes from: 26,000 nodes for Level 3 and
+           Level 3 + PeSTO; 40,000 nodes (quiescence nodes included) for Level 3 + quiescence
+           and Level 4. About the same time per move (~2 s), as in Experiment 4. Seed 1.
+Machine:   Intel Core i5-11400H @ 2.70 GHz (6 cores, 12 threads), 16 GB RAM, Windows 11
+Software:  Python 3.13.1, python-chess 1.11.2
+
+Part 1, games against Level 3
+Date:      2026-12-13, 01:51:19 to 02:38 (+0700), 46.9 min wall time, 11 workers
+Command:   python -m benchmark.run_tournament alphabeta_quiescence alphabeta_pesto master --vs alphabeta --workers 11
+Games:     3 versions x 25 openings x 2 colours = 150 games, each against Level 3
+Result (score of the version against Level 3, Elo with 95% CI):
+           Level 3 + quiescence  +43 =5 -2   91%  Elo +402 (+292 to +650)
+           Level 3 + PeSTO       +26 =7 -17  59%  Elo  +63 (-26 to +162): not significant
+           Level 4               +48 =1 -1   97%  Elo +604 (+440 to +inf)
+           Median depth: Level 3 4.29, + quiescence 4.14, + PeSTO 4.31, Level 4 3.78.
+           End of game: 118 adjudicated, 26 checkmate, 5 threefold repetition,
+           1 insufficient material; 83.4 half-moves on average.
+
+Part 2, puzzles (the 50 WAC puzzles of Experiment 5)
+Date:      2026-12-13, 02:38:20 to 02:39:14 (+0700), 54 s wall time, 6 workers
+Command:   python -m benchmark.run_puzzles alphabeta alphabeta_quiescence alphabeta_pesto master --workers 6
+Result:    Level 3 29/50 (58%, 95% Wilson CI 44-71), + PeSTO 32/50 (64%, 50-76),
+           + quiescence 38/50 (76%, 63-86), Level 4 40/50 (80%, 67-89).
+
+Checks (the engines are deterministic, so repeated pairs must give the same games):
+           Level 4 vs Level 3: 50/50 games identical (result, reason, length) to Experiment 4.
+           Level 3 + PeSTO vs Level 3: 50/50 games identical to Experiment 3.
+           Puzzles of Level 3 and Level 4: 50/50 identical (move and nodes) to Experiment 5.
+
+Tables and charts: python -m benchmark.analyze results/exp6_level4_parts.csv results/exp6_level4_puzzles.csv
+           -> results/analysis/exp6_level4_parts/ and results/analysis/exp6_level4_puzzles/
+Note:      the pairs table gives the score from Level 3's side (Engine A = Level 3):
+           41% = the version scored 59%, 9% = 91%, 3% = 97%.

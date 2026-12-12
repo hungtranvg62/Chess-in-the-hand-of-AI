@@ -106,11 +106,13 @@ Likely question: *Why openings?* Answer: our engines always play the same move, 
 
 **Experiment 5, puzzles (Harry):** "Out of 50 puzzles: Level 1 solved **20%**, Level 2 **54%**, Level 3 **58%**, Level 4 **80%**. The big jump is Level 4."
 
-**Experiment 3, evaluation (Tuấn):** **[NOT DONE YET]**: the same search with material, Simplified and PeSTO.
+**Experiment 3, evaluation (Tuấn):** "We kept Level 3's search and changed only the evaluation. Piece-square tables clearly help: Simplified beat material-only **66%** of the time, and PeSTO beat material **69%**. PeSTO against Simplified was **59%**, but with 50 games that difference is not certain."
 
-**Experiment 6, parts of Level 4 (Hưng):** **[NOT DONE YET]**: how much comes from quiescence and how much from PeSTO.
+**Experiment 6, parts of Level 4 (Hưng):** "Which part of Level 4 helps? Against Level 3, adding only **quiescence search** scored **91%**; adding only **PeSTO** scored **59%**; Level 4 with both scored **97%**. In the puzzles: Level 3 58%, + PeSTO 64%, + quiescence **76%**, Level 4 80%. So most of Level 4's strength comes from quiescence search."
 
 Likely question: *Why no Elo for some pairs?* Answer: when one side wins every game, the Elo gap is infinite, so we show the score instead.
+
+Likely question: *Why does quiescence help so much?* Answer: without it, the search stops in the middle of an exchange and misjudges the position (the horizon effect).
 
 ## 12. Demo (Hưng)
 
@@ -118,9 +120,9 @@ Likely question: *Why no Elo for some pairs?* Answer: when one side wins every g
 
 ## 13. Conclusion and limits (Hưng)
 
-"To conclude: each level is stronger than the one below, and each step comes from one known technique. Alpha-beta with move ordering made the search **87 times faster** with the same result. Quiescence search and PeSTO gave the biggest jump in strength.
+"To conclude: each level is stronger than the one below, and each step comes from one known technique. Alpha-beta with move ordering made the search **87 times faster** with the same result. Quiescence search gave the biggest jump in strength: alone it scored 91% against Level 3.
 Our limits: Python is slow, so the search reaches only about depth 4. We have no transposition table, and the evaluation does not look at pawn structure or king safety. These are our next steps. Thank you. We are happy to answer your questions."
 
 ---
 
-Sources of the numbers: Experiments 1–2 (`results/exp12_nodes.csv`), 4 (`results/exp4_levels.csv`) and 5 (`results/exp5_puzzles.csv`), all run on Hưng's laptop: Intel Core i5-11400H (6 cores, 12 threads), 16 GB RAM, Windows 11, Python 3.13.1, python-chess 1.11.2. Search depths are medians over games (see `results/exp4_run_info.txt`).
+Sources of the numbers: Experiments 1–2 (`results/exp12_nodes.csv`), 3 (`results/exp3_evaluation.csv`), 4 (`results/exp4_levels.csv`), 5 (`results/exp5_puzzles.csv`) and 6 (`results/exp6_level4_parts.csv`, `results/exp6_level4_puzzles.csv`), all run on Hưng's laptop: Intel Core i5-11400H (6 cores, 12 threads), 16 GB RAM, Windows 11, Python 3.13.1, python-chess 1.11.2. Search depths are medians over games (see `results/exp4_run_info.txt`).

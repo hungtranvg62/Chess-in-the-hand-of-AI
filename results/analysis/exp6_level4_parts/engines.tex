@@ -1,0 +1,17 @@
+\begin{table}[ht]
+\centering
+\caption{Score, Elo against the other engines, and search depth per engine}
+\label{tab:exp6_level4_parts:engines}
+\begin{adjustbox}{max width=\linewidth}
+\begin{tabular}{l r r r r r r r r r}
+\toprule
+Engine & Games & Points & Score \% & Elo vs rest & CI low & CI high & Median depth & Avg nodes/move & Avg s/move \\
+\midrule
+Level 3 (alpha-beta) & 150 & 26.50 & 17.70 & $-$267 & $-$346 & $-$207 & 4.29 & 23022 & 2.35 \\
+Level 3 + PeSTO & 50 & 29.50 & 59.00 & 63.23 & $-$26.01 & 162 & 4.31 & 23073 & 1.80 \\
+Level 3 + quiescence & 50 & 45.50 & 91.00 & 402 & 292 & 650 & 4.14 & 35069 & 3.57 \\
+Level 4 (master) & 50 & 48.50 & 97.00 & 604 & 440 & $+\infty$ & 3.78 & 35356 & 2.55 \\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\end{table}

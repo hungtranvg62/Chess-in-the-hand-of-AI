@@ -77,6 +77,16 @@ def test_every_pair_plays_every_opening_with_both_colours():
     assert [job.game for job in jobs] == list(range(1, 13))
 
 
+def test_vs_plays_only_against_one_engine():
+    engines = ["alphabeta_quiescence", "alphabeta_pesto", "master", "alphabeta"]
+    limits = rt.parse_limits(engines, [])
+    jobs = rt.make_schedule(engines, ["e4", "d4"], limits, vs="alphabeta")
+    assert len(jobs) == 3 * 2 * 2                          # 3 pairs x 2 openings x 2 colours
+    assert all("alphabeta" in (job.white, job.black) for job in jobs)
+    assert {job.white for job in jobs} == set(engines)     # both colours for every pair
+    assert [job.game for job in jobs] == list(range(1, 13))
+
+
 def test_limit_option_changes_one_engine():
     limits = rt.parse_limits(["alphabeta", "master"], ["master=nodes:30000"])
     assert limits["master"] == {"node_limit": 30000}

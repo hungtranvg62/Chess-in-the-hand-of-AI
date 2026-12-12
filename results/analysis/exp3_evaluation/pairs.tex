@@ -1,0 +1,16 @@
+\begin{table}[ht]
+\centering
+\caption{Results of each pair of engines (score from Engine A's side)}
+\label{tab:exp3_evaluation:pairs}
+\begin{adjustbox}{max width=\linewidth}
+\begin{tabular}{l l r r r r r r r r}
+\toprule
+Engine A & Engine B & Games & A wins & Draws & A losses & A score \% & Elo A-B & CI low & CI high \\
+\midrule
+Level 3 + material & Level 3 (alpha-beta) & 50 & 13 & 8 & 29 & 34.00 & $-$115 & $-$220 & $-$27.69 \\
+Level 3 + material & Level 3 + PeSTO & 50 & 12 & 7 & 31 & 31.00 & $-$139 & $-$250 & $-$50.08 \\
+Level 3 (alpha-beta) & Level 3 + PeSTO & 50 & 17 & 7 & 26 & 41.00 & $-$63.23 & $-$162 & 26.01 \\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\end{table}

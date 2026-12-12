@@ -170,7 +170,8 @@ LEVEL_NAMES = {
     "alphabeta": "Level 3 - Hard",
     "master": "Level 4 - Master",
 }
-HIDDEN_ENGINES = {"random_player"}                 # test engine, not for the demo
+# test engines and experiment versions (Experiments 3 and 6), not for the demo
+HIDDEN_ENGINES = {"random_player", "alphabeta_material", "alphabeta_pesto", "alphabeta_quiescence"}
 
 
 def display_name(name: str) -> str:

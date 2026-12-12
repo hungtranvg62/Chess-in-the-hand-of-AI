@@ -1,0 +1,36 @@
+Experiment 3: final run (results/exp3_evaluation.csv and results/exp3_evaluation.pgn)
+
+run_tournament.py writes results/tournament_<date-time>.csv and .pgn; the final files
+were renamed to exp3_evaluation.csv / .pgn, the names the report expects
+(docs/report/report.tex, top comment).
+
+Date:      2026-12-13, 01:02:45 to 01:51 (+0700), 48.4 min wall time
+Code:      main at 6a00a79, plus the new engine versions of Experiments 3 and 6
+           (engine/_variant.py, alphabeta_material.py, alphabeta_pesto.py,
+           alphabeta_quiescence.py; committed in the next pull request).
+           Level 3 (alphabeta.py) and Level 4 (master.py) are unchanged.
+Command:   python -m benchmark.run_tournament alphabeta_material alphabeta alphabeta_pesto --workers 11
+Engines:   the same Level 3 search (alpha-beta, MVV-LVA ordering, iterative deepening),
+           three evaluations: material (alphabeta_material), Simplified (alphabeta = Level 3),
+           PeSTO (alphabeta_pesto). Each version is a separate copy of alphabeta.py with
+           another evaluate(); tests/test_variants.py checks that each one gives the exact
+           minimax score of its evaluation.
+Games:     3 pairs x 25 openings x 2 colours = 150 games
+Limits:    26,000 nodes per move for all three; seed 1; adjudication on
+Machine:   Intel Core i5-11400H @ 2.70 GHz (6 cores, 12 threads), 16 GB RAM, Windows 11
+Software:  Python 3.13.1, python-chess 1.11.2
+Workers:   11, so the s/move column is measured with 11 games in parallel
+
+Result (score of the first engine, Elo with 95% CI):
+           Simplified vs material  +29 =8 -13  66%  Elo +115 (+28 to +220)
+           PeSTO vs material       +31 =7 -12  69%  Elo +139 (+50 to +250)
+           PeSTO vs Simplified     +26 =7 -17  59%  Elo  +63 (-26 to +162): not significant
+           Elo against the other two: material -127, Simplified +24, PeSTO +100.
+           Median depth: material 4.41, Simplified 4.26, PeSTO 4.12, with the same node budget
+           (the budget counts positions, not time; why the depth differs a little was not measured).
+           End of game: 114 adjudicated, 26 checkmate, 8 threefold repetition,
+           1 fifty-move rule, 1 insufficient material; 90.5 half-moves on average.
+
+Tables and charts: python -m benchmark.analyze results/exp3_evaluation.csv
+           -> results/analysis/exp3_evaluation/ (pairs, engines, elo, depth)
+Note:      in these tables "Level 3 (alpha-beta)" is Level 3 itself, i.e. the Simplified evaluation.

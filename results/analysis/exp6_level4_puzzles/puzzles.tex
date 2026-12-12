@@ -1,0 +1,17 @@
+\begin{table}[ht]
+\centering
+\caption{Experiment 5: WAC puzzles solved per engine (95\% CI)}
+\label{tab:exp6_level4_puzzles:puzzles}
+\begin{adjustbox}{max width=\linewidth}
+\begin{tabular}{l r r r r r r r r r}
+\toprule
+Engine & Puzzles & Solved & Solved \% & CI low \% & CI high \% & Node limit & Median depth & Avg nodes & Avg s \\
+\midrule
+Level 3 (alpha-beta) & 50 & 29 & 58.00 & 44.20 & 70.60 & 26000 & 4.00 & 21029 & 1.48 \\
+Level 3 + PeSTO & 50 & 32 & 64.00 & 50.10 & 75.90 & 26000 & 4.00 & 20676 & 1.13 \\
+Level 3 + quiescence & 50 & 38 & 76.00 & 62.60 & 85.70 & 40000 & 4.00 & 31141 & 2.10 \\
+Level 4 (master) & 50 & 40 & 80.00 & 67.00 & 88.80 & 40000 & 4.00 & 31075 & 1.60 \\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\end{table}
