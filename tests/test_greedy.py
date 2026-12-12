@@ -3,7 +3,7 @@ import chess
 
 from engine.greedy import search
 from engine.evaluation.material import evaluate
-
+from game.interface import MATE
 
 def test_returns_legal_move():
     board = chess.Board()
