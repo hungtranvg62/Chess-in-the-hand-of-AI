@@ -1,4 +1,4 @@
-"""Material count (owner: Matthias)."""
+"""Material count (owner: PLICHON Jacques (Level 1 - Easy))."""
 import chess
 
 VALUES = {
