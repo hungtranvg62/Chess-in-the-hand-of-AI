@@ -1,0 +1,152 @@
+% Report section: Level 3 (alpha-beta, move ordering) and Experiments 1-2
+% Author: LEBON-BARRE Harry. Needs \usepackage{booktabs,graphicx,amsmath}.
+% Figures: made by "python -m benchmark.analyze results/nodes.csv", in
+% results/analysis/nodes/ (nodes_vs_depth.pdf, branching_factor.pdf). From docs/report/,
+% add \graphicspath{{../../results/analysis/nodes/}} to the main file.
+
+\section{Level 3 (Hard): alpha-beta pruning and move ordering}
+
+\subsection{Alpha-beta pruning}
+Minimax (Level 2) visits every node of the game tree up to the search depth $d$, so its cost
+is $O(b^d)$ with $b \approx 35$ in chess. Alpha-beta pruning returns exactly the same value
+while skipping branches that cannot change the decision. Two bounds are carried down the tree:
+$\alpha$, the best score the side to move is already sure to get, and $\beta$, the best score
+the opponent is already sure to get. As soon as a move gives a score $\geq \beta$, the
+opponent will never allow this position, so the remaining moves are not searched (a
+\emph{cut-off}).
+
+We write the search in \emph{negamax} form: one function returns the score from the point of
+view of the side to move, and the score of a child is negated
+($\text{score} = -\text{search}(\text{child}, -\beta, -\alpha)$). This removes the separate
+MAX and MIN functions of the lecture pseudocode. Terminal positions follow the shared rules
+of the project: a checkmate at ply $p$ scores $-(\text{MATE}-p)$, so faster mates are
+preferred; stalemate, insufficient material and a repeated position score~0. At depth~0 the
+position is scored with the Simplified evaluation (material plus piece-square tables).
+
+\subsection{Move ordering}
+Alpha-beta prunes the most when the best move is searched first: in the best case it visits
+about $O(b^{d/2})$ nodes instead of $O(b^d)$. Moves are sorted before they are searched:
+\begin{enumerate}
+  \item the best move of the previous iteration (see below) first;
+  \item captures, by MVV-LVA (\emph{Most Valuable Victim -- Least Valuable Attacker}):
+        score $= 10 \times \text{value(victim)} - \text{value(attacker)}$, so
+        pawn takes queen comes before queen takes pawn;
+  \item promotions;
+  \item quiet moves.
+\end{enumerate}
+Checks are not tried first: \texttt{board.gives\_check()} costs about $4\,\mu$s per move in
+python-chess, which made the search more than twice slower than the nodes it saved.
+
+\subsection{Iterative deepening}
+Level 3 searches depth 1, then 2, then 3, and so on, until the time or node limit is reached.
+The best move of the last completed depth is kept if a deeper search is cut, so the engine
+always has a move, and that move is searched first at the next depth, which improves the
+ordering. In experiments the limit is a node budget (26\,000 nodes, about 2\,s per move),
+so results are identical on every laptop.
+
+\section{Experiments 1 and 2}
+
+\subsection{Setup}
+Both experiments use the same 50 test positions (\texttt{data/test\_positions.epd}):
+five well-known positions from the Chess Programming Wiki (start position, ``Kiwipete'' and
+three perft test positions) and 45 positions taken from reproducible games (fixed random
+seed): 15 opening, 20 middlegame and 15 endgame positions in total. Each position is searched
+at fixed depth $d = 1$ to $4$ by four searches, all with the Simplified evaluation and the
+same terminal rules:
+minimax (Level~2); alpha-beta without move ordering; alpha-beta with MVV-LVA ordering (Level 3 search
+at fixed depth); and alpha-beta with ordering and a transposition table (fresh table for
+each search). A node is counted at every call of the search function, plus the root.
+This gives 800 searches (\texttt{results/nodes.csv}), run with
+\texttt{python -m benchmark.run\_nodes}.
+
+The effective branching factor $b^*$ (lecture, slide 31) is the value that solves
+\[
+  N + 1 = 1 + b^* + (b^*)^2 + \dots + (b^*)^d ,
+\]
+where $N$ is the number of nodes below the root (nodes counted minus one) and $d$ the
+depth. It is found numerically (bisection); at depth~1, $b^*$ is exactly the number of
+legal moves.
+A smaller $b^*$ means a more efficient search.
+
+\subsection{Experiment 1: correctness}
+Alpha-beta must return exactly the minimax value. Table~\ref{tab:exp1} shows that this holds
+in all 600 comparisons (50 positions $\times$ 4 depths $\times$ 3 variants). The chosen move
+was also identical in every case except one position at depth~1, where two moves had the same
+score and the ordering made alpha-beta pick the other one; this is allowed.
+
+\begin{table}[h]
+\centering
+\begin{tabular}{lcccc}
+\toprule
+Search & $d=1$ & $d=2$ & $d=3$ & $d=4$ \\
+\midrule
+Alpha-beta (no ordering)       & 50/50 & 50/50 & 50/50 & 50/50 \\
+Alpha-beta + ordering          & 50/50 & 50/50 & 50/50 & 50/50 \\
+Alpha-beta + ordering + TT     & 50/50 & 50/50 & 50/50 & 50/50 \\
+\bottomrule
+\end{tabular}
+\caption{Experiment 1: positions where the score equals the minimax score.}
+\label{tab:exp1}
+\end{table}
+
+\subsection{Experiment 2: search efficiency}
+
+\begin{table}[h]
+\centering
+\begin{tabular}{lrrrr}
+\toprule
+Search ($d = 4$) & Nodes (geo.\ mean) & \% of minimax & Time (mean) & $b^*$ (mean) \\
+\midrule
+Minimax (Level 2)             & 504\,916 & 100\,\%  & 20.3 s & 27.2 \\
+Alpha-beta (no ordering)      &  18\,289 & 3.6\,\%  & 0.97 s & 11.9 \\
+Alpha-beta + ordering         &   5\,408 & 1.1\,\%  & 0.23 s &  8.5 \\
+Alpha-beta + ordering + TT    &   5\,034 & 1.0\,\%  & 0.21 s &  8.4 \\
+\bottomrule
+\end{tabular}
+\caption{Experiment 2: 50 positions at depth 4. Nodes: geometric mean, because node
+counts differ by orders of magnitude between positions.}
+\label{tab:exp2}
+\end{table}
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=0.55\textwidth]{nodes_vs_depth.pdf}
+\hfill
+\includegraphics[width=0.42\textwidth]{branching_factor.pdf}
+\caption{Experiment 2: nodes searched (geometric mean, log scale) for depth 1--4, and
+effective branching factor at depth 4.}
+\label{fig:exp2}
+\end{figure}
+
+Table~\ref{tab:exp2} and Figure~\ref{fig:exp2} answer research question~1.
+\begin{itemize}
+  \item \textbf{Alpha-beta alone} searches 28 times fewer nodes than minimax at depth~4
+        (3.6\,\%), and $b^*$ drops from 27 to 12. The saving grows with depth
+        (32\,\% of minimax at $d=2$, 13\,\% at $d=3$, 3.6\,\% at $d=4$), because each
+        cut-off removes a whole subtree.
+  \item \textbf{Move ordering} divides the nodes by a further 3.4 (1.1\,\% of minimax,
+        $b^* = 8.5$). Over the 50 positions, ordered alpha-beta searched between 10 and
+        845 times fewer nodes than minimax (median 79). Time follows nodes: 20.3\,s for
+        minimax against 0.23\,s, i.e.\ about 90 times faster.
+  \item \textbf{The transposition table} saves only 7\,\% more nodes at depth~4 in this setup.
+        At such a small fixed depth few positions are reached twice, and the table is empty
+        at the start of each search. In the game engine, where iterative deepening reuses
+        the table from one depth to the next, its gain is expected to be larger.
+\end{itemize}
+The gain holds in every phase of the game: at depth~4, minimax needs on average
+(arithmetic mean) 654\,617
+nodes in the opening, 1\,186\,700 in the middlegame and 301\,582 in the endgame, against
+8\,335, 9\,026 and 5\,098 for alpha-beta with ordering.
+
+In practice this is what makes Level~3 stronger than Level~2. With the Level~3 node budget
+(26\,000 nodes, about 2\,s), minimax can just finish depth~3 (25\,024 nodes on average),
+while Level~3 with iterative deepening reached depth~4.2 on average on the same 50 positions
+(depth~5 in 15 positions, 4 in 32, 3 in 3).
+
+\paragraph{Limits.} The positions in the middlegame come partly from random moves, so some
+are unbalanced; Python timings depend on the laptop (nodes do not). The ``minimax'' row is
+Level~2 itself, checked against a reference minimax in \texttt{run\_nodes.py} (same score
+and same node count). The transposition table is a small version written in
+\texttt{run\_nodes.py}; its key ignores the game history, so in theory a repetition draw
+found on one path could be reused on another (\emph{Graph History Interaction}). No result
+changed in our runs, since every score still matched minimax.
