@@ -1,0 +1,16 @@
+\begin{table}[ht]
+\centering
+\caption{Score, Elo against the other engines, and search depth per engine}
+\label{tab:exp3_evaluation:engines}
+\begin{adjustbox}{max width=\linewidth}
+\begin{tabular}{l r r r r r r r r r}
+\toprule
+Engine & Games & Points & Score \% & Elo vs rest & CI low & CI high & Median depth & Avg nodes/move & Avg s/move \\
+\midrule
+Level 3 + material & 100 & 32.50 & 32.50 & $-$127 & $-$199 & $-$63.94 & 4.41 & 23240 & 2.42 \\
+Level 3 (alpha-beta) & 100 & 53.50 & 53.50 & 24.36 & $-$38.76 & 89.14 & 4.26 & 22983 & 2.51 \\
+Level 3 + PeSTO & 100 & 64.00 & 64.00 & 99.95 & 36.91 & 170 & 4.12 & 23020 & 2.00 \\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\end{table}

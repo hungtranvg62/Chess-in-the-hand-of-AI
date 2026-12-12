@@ -1,0 +1,201 @@
+puzzle_id,engine,node_limit,best_moves,move_played,solved,depth,nodes,time
+WAC.001,alphabeta,26000,Qg6,Qg6,True,3,3410,0.198
+WAC.002,alphabeta,26000,Rxb2,Ke6,False,4,26000,1.384
+WAC.003,alphabeta,26000,Rg3,Rg3,True,4,26000,1.779
+WAC.004,alphabeta,26000,Qxh7+,Qxh7+,True,3,890,0.046
+WAC.005,alphabeta,26000,Qc4+,Qc4+,True,3,1326,0.066
+WAC.006,alphabeta,26000,Rb7,Rb7,True,6,16645,0.795
+WAC.007,alphabeta,26000,Ne3,Nxe5,False,4,26000,1.975
+WAC.008,alphabeta,26000,Rf7,Rf7,True,4,26000,1.687
+WAC.009,alphabeta,26000,Bh2+,Bh2+,True,4,25174,1.968
+WAC.010,alphabeta,26000,Rxh7,Rxh7,True,4,26000,1.953
+WAC.011,alphabeta,26000,Bxc6,Bxc6,True,4,26000,1.63
+WAC.012,alphabeta,26000,Qxf3+,Qxf3+,True,3,803,0.043
+WAC.013,alphabeta,26000,Qxf8+,Qg1,False,4,18586,1.33
+WAC.014,alphabeta,26000,Qxh7+,Bb5,False,4,17490,1.526
+WAC.015,alphabeta,26000,Rxb7,Rxb7,True,5,19665,1.345
+WAC.016,alphabeta,26000,Nc3,Nc3,True,4,26000,2.152
+WAC.017,alphabeta,26000,Ne5,Bf4,False,3,26000,2.05
+WAC.018,alphabeta,26000,Rh8,Kf1,False,5,26000,1.223
+WAC.019,alphabeta,26000,c6,Bg5,False,3,26000,2.247
+WAC.020,alphabeta,26000,Bb5,Bb5,True,4,26000,2.212
+WAC.021,alphabeta,26000,Qh6,Qxc3,False,4,26000,1.722
+WAC.022,alphabeta,26000,Ba2 Nxf7,Ba2,True,4,26000,2.241
+WAC.023,alphabeta,26000,g4,Qd3,False,4,25807,2.017
+WAC.024,alphabeta,26000,Bd4,Bd4,True,4,26000,1.771
+WAC.025,alphabeta,26000,Qh4+,Qh4+,True,8,22243,1.48
+WAC.026,alphabeta,26000,Bf5,Bf5,True,4,26000,1.916
+WAC.027,alphabeta,26000,Qf8+,Qf8+,True,3,1045,0.051
+WAC.028,alphabeta,26000,Qe1+,Qe1+,True,4,26000,1.769
+WAC.029,alphabeta,26000,c6,Bg5,False,4,14432,1.212
+WAC.030,alphabeta,26000,Nxd6,Nc3,False,4,13289,0.886
+WAC.031,alphabeta,26000,Qxa8 d6 dxe6 g3,dxe6,True,4,26000,1.639
+WAC.032,alphabeta,26000,Qd8+,h3,False,4,26000,1.886
+WAC.033,alphabeta,26000,Qe5+ Qf4,Qe5+,True,4,26000,1.586
+WAC.034,alphabeta,26000,Bg1,Bg1,True,4,26000,1.719
+WAC.035,alphabeta,26000,Rxh7+,Rb7,False,4,13741,0.906
+WAC.036,alphabeta,26000,Re1+,Qxd4+,False,4,26000,1.779
+WAC.037,alphabeta,26000,Nxd4+,Nab4,False,4,26000,1.914
+WAC.038,alphabeta,26000,Qd3 Rd8+,Rd8+,True,5,22504,1.488
+WAC.039,alphabeta,26000,Na4,Na4,True,4,26000,1.979
+WAC.040,alphabeta,26000,Rc8,Rxd4,False,4,26000,1.967
+WAC.041,alphabeta,26000,Ka5 Kc5 b7,Re7,False,5,14006,0.641
+WAC.042,alphabeta,26000,Ba5,Ba5,True,4,26000,2.144
+WAC.043,alphabeta,26000,Be7 Qxa8,Be7,True,4,26000,1.743
+WAC.044,alphabeta,26000,dxc4,Ba4,False,4,17455,1.6
+WAC.045,alphabeta,26000,Qxa1,Qxa1,True,4,26000,1.547
+WAC.046,alphabeta,26000,Nb5,Bb5,False,4,15333,1.237
+WAC.047,alphabeta,26000,Nxd4,Nxd4,True,4,26000,1.734
+WAC.048,alphabeta,26000,Rb4,Bf5,False,4,19142,1.314
+WAC.049,alphabeta,26000,Qxh7+,e5,False,5,25939,1.848
+WAC.050,alphabeta,26000,Rxb6+,Rxb6+,True,5,14526,0.891
+WAC.001,alphabeta_quiescence,40000,Qg6,Qg6,True,3,12789,0.793
+WAC.002,alphabeta_quiescence,40000,Rxb2,c3,False,4,40000,2.299
+WAC.003,alphabeta_quiescence,40000,Rg3,Rg3,True,4,40000,2.883
+WAC.004,alphabeta_quiescence,40000,Qxh7+,Qxh7+,True,1,97,0.005
+WAC.005,alphabeta_quiescence,40000,Qc4+,Qc4+,True,1,48,0.002
+WAC.006,alphabeta_quiescence,40000,Rb7,Rb7,True,6,26887,1.423
+WAC.007,alphabeta_quiescence,40000,Ne3,Ne3,True,4,40000,3.092
+WAC.008,alphabeta_quiescence,40000,Rf7,Rf7,True,4,40000,2.8
+WAC.009,alphabeta_quiescence,40000,Bh2+,Rxg4,False,3,40000,2.91
+WAC.010,alphabeta_quiescence,40000,Rxh7,Rxh7,True,4,20767,1.497
+WAC.011,alphabeta_quiescence,40000,Bxc6,Bxc6,True,4,21497,1.56
+WAC.012,alphabeta_quiescence,40000,Qxf3+,Qxf3+,True,3,3324,0.197
+WAC.013,alphabeta_quiescence,40000,Qxf8+,Qxf8+,True,4,40000,2.596
+WAC.014,alphabeta_quiescence,40000,Qxh7+,Qh6,False,3,40000,2.908
+WAC.015,alphabeta_quiescence,40000,Rxb7,Rxb7,True,5,27136,1.56
+WAC.016,alphabeta_quiescence,40000,Nc3,Nc3,True,4,40000,2.858
+WAC.017,alphabeta_quiescence,40000,Ne5,Ne5,True,3,40000,2.8
+WAC.018,alphabeta_quiescence,40000,Rh8,Kf1,False,6,33261,1.664
+WAC.019,alphabeta_quiescence,40000,c6,Nc4,False,3,40000,2.7
+WAC.020,alphabeta_quiescence,40000,Bb5,Bb5,True,4,40000,2.879
+WAC.021,alphabeta_quiescence,40000,Qh6,Qxc3,False,4,40000,2.697
+WAC.022,alphabeta_quiescence,40000,Ba2 Nxf7,Ba2,True,3,40000,3.109
+WAC.023,alphabeta_quiescence,40000,g4,Nxe6,False,3,40000,2.885
+WAC.024,alphabeta_quiescence,40000,Bd4,Bd4,True,4,40000,2.602
+WAC.025,alphabeta_quiescence,40000,Qh4+,Qh4+,True,8,22753,1.568
+WAC.026,alphabeta_quiescence,40000,Bf5,Bf5,True,3,40000,2.621
+WAC.027,alphabeta_quiescence,40000,Qf8+,Qf8+,True,1,319,0.024
+WAC.028,alphabeta_quiescence,40000,Qe1+,Qe1+,True,4,40000,2.657
+WAC.029,alphabeta_quiescence,40000,c6,c6,True,3,40000,3.008
+WAC.030,alphabeta_quiescence,40000,Nxd6,Nxd6,True,4,27429,1.941
+WAC.031,alphabeta_quiescence,40000,Qxa8 d6 dxe6 g3,d6,True,4,40000,2.509
+WAC.032,alphabeta_quiescence,40000,Qd8+,Qd8+,True,4,40000,2.598
+WAC.033,alphabeta_quiescence,40000,Qe5+ Qf4,g4,False,4,24917,1.673
+WAC.034,alphabeta_quiescence,40000,Bg1,Bg1,True,4,36988,2.246
+WAC.035,alphabeta_quiescence,40000,Rxh7+,Rf7,False,3,40000,2.728
+WAC.036,alphabeta_quiescence,40000,Re1+,Re1+,True,5,33658,2.122
+WAC.037,alphabeta_quiescence,40000,Nxd4+,Nxd4+,True,4,40000,2.531
+WAC.038,alphabeta_quiescence,40000,Qd3 Rd8+,Rd8+,True,5,29328,1.984
+WAC.039,alphabeta_quiescence,40000,Na4,Na4,True,4,24784,1.879
+WAC.040,alphabeta_quiescence,40000,Rc8,Rc8,True,4,40000,2.669
+WAC.041,alphabeta_quiescence,40000,Ka5 Kc5 b7,b7,True,5,23359,1.134
+WAC.042,alphabeta_quiescence,40000,Ba5,Ba5,True,4,33583,2.516
+WAC.043,alphabeta_quiescence,40000,Be7 Qxa8,Be7,True,4,31853,1.885
+WAC.044,alphabeta_quiescence,40000,dxc4,dxc4,True,4,32336,2.166
+WAC.045,alphabeta_quiescence,40000,Qxa1,Qxa1,True,4,40000,2.421
+WAC.046,alphabeta_quiescence,40000,Nb5,Bd3,False,3,40000,3.001
+WAC.047,alphabeta_quiescence,40000,Nxd4,Nxd4,True,4,26519,2.092
+WAC.048,alphabeta_quiescence,40000,Rb4,Rb7,False,3,40000,2.939
+WAC.049,alphabeta_quiescence,40000,Qxh7+,Nf5,False,4,20951,1.399
+WAC.050,alphabeta_quiescence,40000,Rxb6+,Rxb6+,True,3,2447,0.14
+WAC.001,alphabeta_pesto,26000,Qg6,Qg6,True,3,3410,0.173
+WAC.002,alphabeta_pesto,26000,Rxb2,h5,False,4,26000,1.271
+WAC.003,alphabeta_pesto,26000,Rg3,Rg3,True,4,26000,1.498
+WAC.004,alphabeta_pesto,26000,Qxh7+,Qxh7+,True,3,993,0.049
+WAC.005,alphabeta_pesto,26000,Qc4+,Qc4+,True,3,1279,0.052
+WAC.006,alphabeta_pesto,26000,Rb7,Rb7,True,6,17265,0.855
+WAC.007,alphabeta_pesto,26000,Ne3,Nxe5,False,4,26000,1.281
+WAC.008,alphabeta_pesto,26000,Rf7,Rf7,True,4,26000,1.28
+WAC.009,alphabeta_pesto,26000,Bh2+,Bh2+,True,4,18953,1.101
+WAC.010,alphabeta_pesto,26000,Rxh7,Rxh7,True,4,26000,1.373
+WAC.011,alphabeta_pesto,26000,Bxc6,Bxc6,True,4,26000,1.372
+WAC.012,alphabeta_pesto,26000,Qxf3+,Qxf3+,True,3,886,0.047
+WAC.013,alphabeta_pesto,26000,Qxf8+,Qe1,False,4,13490,0.735
+WAC.014,alphabeta_pesto,26000,Qxh7+,Bf6,False,4,16317,1.011
+WAC.015,alphabeta_pesto,26000,Rxb7,Rxb7,True,5,21998,1.094
+WAC.016,alphabeta_pesto,26000,Nc3,Nc3,True,4,26000,1.364
+WAC.017,alphabeta_pesto,26000,Ne5,Ba3,False,4,17455,1.129
+WAC.018,alphabeta_pesto,26000,Rh8,Kf1,False,5,26000,1.109
+WAC.019,alphabeta_pesto,26000,c6,Qc4,False,3,26000,1.428
+WAC.020,alphabeta_pesto,26000,Bb5,Bb5,True,4,26000,1.352
+WAC.021,alphabeta_pesto,26000,Qh6,Qxc3,False,4,26000,1.325
+WAC.022,alphabeta_pesto,26000,Ba2 Nxf7,Ba2,True,4,26000,1.511
+WAC.023,alphabeta_pesto,26000,g4,Qd3,False,4,24118,1.466
+WAC.024,alphabeta_pesto,26000,Bd4,Bd4,True,4,26000,1.297
+WAC.025,alphabeta_pesto,26000,Qh4+,Qh4+,True,8,15568,0.966
+WAC.026,alphabeta_pesto,26000,Bf5,Bf5,True,4,13556,0.808
+WAC.027,alphabeta_pesto,26000,Qf8+,Qf8+,True,3,972,0.052
+WAC.028,alphabeta_pesto,26000,Qe1+,Qe1+,True,4,26000,1.365
+WAC.029,alphabeta_pesto,26000,c6,Bg5,False,3,26000,1.726
+WAC.030,alphabeta_pesto,26000,Nxd6,Nc3,False,4,14279,0.863
+WAC.031,alphabeta_pesto,26000,Qxa8 d6 dxe6 g3,dxe6,True,4,13108,0.767
+WAC.032,alphabeta_pesto,26000,Qd8+,Qd8+,True,4,26000,1.52
+WAC.033,alphabeta_pesto,26000,Qe5+ Qf4,Qe5+,True,4,26000,1.407
+WAC.034,alphabeta_pesto,26000,Bg1,Bg1,True,4,26000,1.442
+WAC.035,alphabeta_pesto,26000,Rxh7+,Qb1,False,4,16737,1.059
+WAC.036,alphabeta_pesto,26000,Re1+,Re1+,True,4,26000,1.42
+WAC.037,alphabeta_pesto,26000,Nxd4+,Nxd4+,True,4,26000,1.416
+WAC.038,alphabeta_pesto,26000,Qd3 Rd8+,Rd8+,True,5,23488,1.2
+WAC.039,alphabeta_pesto,26000,Na4,Na4,True,4,26000,1.593
+WAC.040,alphabeta_pesto,26000,Rc8,h5,False,4,26000,1.5
+WAC.041,alphabeta_pesto,26000,Ka5 Kc5 b7,Re7,False,5,13803,0.591
+WAC.042,alphabeta_pesto,26000,Ba5,Ba5,True,4,26000,1.473
+WAC.043,alphabeta_pesto,26000,Be7 Qxa8,Be7,True,4,26000,1.345
+WAC.044,alphabeta_pesto,26000,dxc4,Ba4,False,4,22821,1.453
+WAC.045,alphabeta_pesto,26000,Qxa1,Qxa1,True,4,26000,1.25
+WAC.046,alphabeta_pesto,26000,Nb5,Bb5,False,3,26000,1.468
+WAC.047,alphabeta_pesto,26000,Nxd4,Nxd4,True,4,26000,1.312
+WAC.048,alphabeta_pesto,26000,Rb4,Be6,False,4,20738,1.168
+WAC.049,alphabeta_pesto,26000,Qxh7+,Nf5,False,4,26000,1.442
+WAC.050,alphabeta_pesto,26000,Rxb6+,Rxb6+,True,5,14547,0.816
+WAC.001,master,40000,Qg6,Qg6,True,3,11560,0.613
+WAC.002,master,40000,Rxb2,c3,False,5,27274,1.254
+WAC.003,master,40000,Rg3,Rg3,True,4,40000,2.076
+WAC.004,master,40000,Qxh7+,Qxh7+,True,1,98,0.007
+WAC.005,master,40000,Qc4+,Qc4+,True,1,48,0.002
+WAC.006,master,40000,Rb7,Rb7,True,6,28815,1.393
+WAC.007,master,40000,Ne3,Ne3,True,4,40000,2.02
+WAC.008,master,40000,Rf7,Rf7,True,4,40000,2.069
+WAC.009,master,40000,Bh2+,Bh2+,True,4,40000,1.979
+WAC.010,master,40000,Rxh7,Rxh7,True,4,40000,2.067
+WAC.011,master,40000,Bxc6,Bxc6,True,4,25352,1.457
+WAC.012,master,40000,Qxf3+,Qxf3+,True,3,2679,0.172
+WAC.013,master,40000,Qxf8+,Qxf8+,True,4,40000,2.079
+WAC.014,master,40000,Qxh7+,b4,False,3,40000,2.186
+WAC.015,master,40000,Rxb7,Rxb7,True,4,40000,2.07
+WAC.016,master,40000,Nc3,Nc3,True,4,40000,2.134
+WAC.017,master,40000,Ne5,Ne5,True,3,40000,2.08
+WAC.018,master,40000,Rh8,Kf1,False,6,33405,1.608
+WAC.019,master,40000,c6,c6,True,3,40000,2.085
+WAC.020,master,40000,Bb5,Bb5,True,4,40000,2.17
+WAC.021,master,40000,Qh6,Qxc3,False,4,40000,2.094
+WAC.022,master,40000,Ba2 Nxf7,Ba2,True,3,40000,2.14
+WAC.023,master,40000,g4,Nxe6,False,3,40000,2.034
+WAC.024,master,40000,Bd4,Bd4,True,4,40000,1.968
+WAC.025,master,40000,Qh4+,Qh4+,True,8,24691,1.456
+WAC.026,master,40000,Bf5,Bf5,True,3,40000,2.049
+WAC.027,master,40000,Qf8+,Qf8+,True,1,315,0.019
+WAC.028,master,40000,Qe1+,Qe1+,True,4,40000,2.007
+WAC.029,master,40000,c6,Rbd1,False,3,40000,2.032
+WAC.030,master,40000,Nxd6,Nxd6,True,4,28051,1.431
+WAC.031,master,40000,Qxa8 d6 dxe6 g3,d6,True,4,20817,1.019
+WAC.032,master,40000,Qd8+,Qd8+,True,4,40000,1.965
+WAC.033,master,40000,Qe5+ Qf4,Qf4,True,4,28136,1.432
+WAC.034,master,40000,Bg1,Bg1,True,4,38096,1.747
+WAC.035,master,40000,Rxh7+,Rf7,False,3,40000,2.117
+WAC.036,master,40000,Re1+,Re1+,True,5,35925,1.647
+WAC.037,master,40000,Nxd4+,Nxd4+,True,4,40000,1.975
+WAC.038,master,40000,Qd3 Rd8+,Rd8+,True,5,21036,1.068
+WAC.039,master,40000,Na4,Na4,True,4,22074,1.202
+WAC.040,master,40000,Rc8,Rc8,True,5,38750,2.159
+WAC.041,master,40000,Ka5 Kc5 b7,b7,True,5,25064,1.206
+WAC.042,master,40000,Ba5,Ba5,True,4,33303,1.951
+WAC.043,master,40000,Be7 Qxa8,Be7,True,4,33940,1.872
+WAC.044,master,40000,dxc4,dxc4,True,4,29034,1.536
+WAC.045,master,40000,Qxa1,Qxa1,True,4,40000,1.996
+WAC.046,master,40000,Nb5,Bd3,False,3,40000,2.073
+WAC.047,master,40000,Nxd4,Nxd4,True,4,20645,1.22
+WAC.048,master,40000,Rb4,Bb7,False,3,40000,1.848
+WAC.049,master,40000,Qxh7+,Nf5,False,4,20872,1.093
+WAC.050,master,40000,Rxb6+,Rxb6+,True,3,3757,0.181

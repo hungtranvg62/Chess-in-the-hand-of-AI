@@ -13,6 +13,7 @@ Examples:
     python -m benchmark.run_tournament greedy minimax alphabeta master --workers 8
     python -m benchmark.run_tournament alphabeta master --max-openings 2 --workers 1
     python -m benchmark.run_tournament alphabeta master --limit master=nodes:30000
+    python -m benchmark.run_tournament alphabeta_quiescence alphabeta_pesto master --vs alphabeta
 """
 from __future__ import annotations
 
@@ -46,6 +47,10 @@ DEFAULT_LIMITS = {
     "minimax": {"depth": 3},               # Level 2: fixed depth 3 (plan, Section 7)
     "alphabeta": {"node_limit": 26_000},   # Level 3
     "master": {"node_limit": 40_000},      # Level 4
+    # Versions for Experiments 3 and 6: the budget of the code they come from.
+    "alphabeta_material": {"node_limit": 26_000},     # Level 3 search + material
+    "alphabeta_pesto": {"node_limit": 26_000},        # Level 3 search + PeSTO
+    "alphabeta_quiescence": {"node_limit": 40_000},   # Level 4 code + Simplified
 }
 
 # Adjudication (plan, Section 12): stop a game early when the result is clear.
@@ -115,10 +120,18 @@ class Job:
 
 
 def make_schedule(engines: list[str], openings: list[str], limits: dict,
-                  seed: int = 1, adjudicate: bool = True) -> list[Job]:
-    """Every pair of engines, every opening, both colours."""
+                  seed: int = 1, adjudicate: bool = True, vs: str | None = None) -> list[Job]:
+    """Every pair of engines, every opening, both colours.
+
+    With vs, only the pairs (engine, vs): each engine plays that one opponent
+    (Experiment 6: each version of Level 4 against Level 3).
+    """
+    if vs is None:
+        pairs = list(itertools.combinations(engines, 2))
+    else:
+        pairs = [(name, vs) for name in engines if name != vs]
     jobs = []
-    for first, second in itertools.combinations(engines, 2):
+    for first, second in pairs:
         for opening_id, opening in enumerate(openings, start=1):
             for white, black in ((first, second), (second, first)):
                 jobs.append(Job(len(jobs) + 1, opening_id, opening, white, black,
@@ -294,7 +307,11 @@ def main(argv=None) -> None:
                         help="play every game to the end (draw after 300 half-moves)")
     parser.add_argument("--seed", type=int, default=1, help="seed for random choices")
     parser.add_argument("--out", type=Path, default=RESULTS_DIR, help="folder for CSV and PGN")
+    parser.add_argument("--vs", help="play only against this engine, e.g. alphabeta "
+                        "(Experiment 6); it is added to the engines if missing")
     args = parser.parse_args(argv)
+    if args.vs and args.vs not in args.engines:
+        args.engines.append(args.vs)
 
     if len(args.engines) < 2 or len(set(args.engines)) != len(args.engines):
         raise SystemExit("give at least two different engines, each one only once")
@@ -312,14 +329,14 @@ def main(argv=None) -> None:
         raise SystemExit(f"problem in the opening file: {error}")
     limits = parse_limits(args.engines, args.limit)
     jobs = make_schedule(args.engines, openings, limits, args.seed,
-                         adjudicate=not args.no_adjudication)
+                         adjudicate=not args.no_adjudication, vs=args.vs)
 
     args.out.mkdir(parents=True, exist_ok=True)
     stamp = time.strftime("%Y%m%d-%H%M%S")
     csv_path = args.out / f"tournament_{stamp}.csv"
     pgn_path = args.out / f"tournament_{stamp}.pgn"
     print(f"{len(jobs)} games: {', '.join(args.engines)}; {len(openings)} openings x 2 colours; "
-          f"{args.workers} workers")
+          f"{args.workers} workers" + (f"; only against {args.vs}" if args.vs else ""))
     for name in args.engines:
         print(f"  {name}: {limits[name] or 'no limit'}")
 

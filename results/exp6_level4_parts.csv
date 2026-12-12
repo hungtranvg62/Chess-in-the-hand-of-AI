@@ -1,0 +1,151 @@
+game,opening_id,opening,white,black,result,reason,plies,white_depth,black_depth,white_nodes,black_nodes,white_time,black_time,seconds
+5,3,e4 e5 Nf3 Nc6 d4 exd4 Nxd4 Nf6,alphabeta_quiescence,alphabeta,1-0,adjudicated,22,3.91,4.45,35756,23904,3.823,2.813,73.0
+7,4,e4 e5 Nf3 Nf6 Nxe5 d6 Nf3 Nxe4,alphabeta_quiescence,alphabeta,1-0,adjudicated,24,4.0,4.33,33899,23290,3.867,2.882,81.0
+11,6,e4 c5 Nf3 d6 d4 cxd4 Nxd4 Nf6 Nc3 a6,alphabeta_quiescence,alphabeta,1-0,adjudicated,32,3.88,4.25,36192,24619,4.03,2.842,110.0
+2,1,e4 e5 Nf3 Nc6 Bb5 a6,alphabeta,alphabeta_quiescence,1/2-1/2,threefold_repetition,33,4.06,629.06,25454,34804,3.018,3.865,113.2
+3,2,e4 e5 Nf3 Nc6 Bc4 Bc5,alphabeta_quiescence,alphabeta,1-0,adjudicated,40,3.7,4.1,34503,23581,3.796,2.824,132.4
+6,3,e4 e5 Nf3 Nc6 d4 exd4 Nxd4 Nf6,alphabeta,alphabeta_quiescence,0-1,adjudicated,45,4.3,4.32,24336,36344,2.639,3.894,146.4
+1,1,e4 e5 Nf3 Nc6 Bb5 a6,alphabeta_quiescence,alphabeta,1-0,adjudicated,54,4.33,4.26,35029,24176,3.934,2.683,178.7
+4,2,e4 e5 Nf3 Nc6 Bc4 Bc5,alphabeta,alphabeta_quiescence,0-1,adjudicated,75,4.16,3.92,22938,32906,2.538,3.518,226.6
+13,7,e4 c5 Nf3 Nc6 d4 cxd4 Nxd4 g6,alphabeta_quiescence,alphabeta,1-0,adjudicated,56,4.04,4.39,34316,23951,3.688,2.638,177.2
+15,8,e4 e6 d4 d5 Nc3 Nf6,alphabeta_quiescence,alphabeta,1-0,adjudicated,50,3.48,4.08,38219,22675,4.074,2.678,168.8
+14,7,e4 c5 Nf3 Nc6 d4 cxd4 Nxd4 g6,alphabeta,alphabeta_quiescence,0-1,adjudicated,73,4.51,4.83,22770,33700,2.262,3.252,200.8
+8,4,e4 e5 Nf3 Nf6 Nxe5 d6 Nf3 Nxe4,alphabeta,alphabeta_quiescence,0-1,checkmate,112,4.34,4.34,21949,34353,2.213,3.399,314.3
+19,10,e4 d5 exd5 Qxd5 Nc3 Qa5,alphabeta_quiescence,alphabeta,1-0,checkmate,41,3.24,4.0,30373,20909,3.346,2.49,120.1
+9,5,e4 e5 f4 exf4 Nf3 g5,alphabeta_quiescence,alphabeta,0-1,adjudicated,119,4.5,4.54,35903,23618,3.622,2.438,361.2
+16,8,e4 e6 d4 d5 Nc3 Nf6,alphabeta,alphabeta_quiescence,0-1,adjudicated,73,4.16,4.06,23421,38611,2.516,4.032,238.3
+12,6,e4 c5 Nf3 d6 d4 cxd4 Nxd4 Nf6 Nc3 a6,alphabeta,alphabeta_quiescence,0-1,adjudicated,135,4.46,4.42,23607,34300,2.348,3.27,378.9
+17,9,e4 c6 d4 d5 Nc3 dxe4 Nxe4 Bf5,alphabeta_quiescence,alphabeta,1-0,adjudicated,102,4.02,4.51,35406,23022,3.635,2.576,316.8
+10,5,e4 e5 f4 exf4 Nf3 g5,alphabeta,alphabeta_quiescence,1-0,adjudicated,160,4.3,4.79,24072,36772,2.356,3.638,479.6
+23,12,e4 Nf6 e5 Nd5 d4 d6,alphabeta_quiescence,alphabeta,1-0,checkmate,61,3.58,3.9,34285,22165,3.669,2.591,191.5
+20,10,e4 d5 exd5 Qxd5 Nc3 Qa5,alphabeta,alphabeta_quiescence,0-1,adjudicated,89,4.2,4.41,24544,34595,2.494,3.441,263.7
+26,13,d4 d5 c4 e6 Nc3 Nf6,alphabeta,alphabeta_quiescence,0-1,checkmate,50,3.8,3.44,22298,32377,2.589,3.555,153.6
+29,15,d4 d5 c4 c6 Nf3 Nf6 Nc3 dxc4,alphabeta_quiescence,alphabeta,1-0,adjudicated,32,3.56,4.19,36270,23713,3.991,2.696,107.0
+27,14,d4 d5 c4 dxc4 Nf3 Nf6,alphabeta_quiescence,alphabeta,1-0,adjudicated,48,3.33,4.0,35145,22884,3.805,2.712,156.4
+18,9,e4 c6 d4 d5 Nc3 dxe4 Nxe4 Bf5,alphabeta,alphabeta_quiescence,1/2-1/2,adjudicated,160,4.62,4.62,23495,35053,2.259,3.264,442.0
+31,16,d4 d5 Bf4 Nf6 e3 e6,alphabeta_quiescence,alphabeta,1-0,adjudicated,32,3.94,3.94,34938,23705,3.811,2.693,104.1
+24,12,e4 Nf6 e5 Nd5 d4 d6,alphabeta,alphabeta_quiescence,0-1,adjudicated,101,4.57,4.54,23389,35344,2.321,3.413,289.1
+25,13,d4 d5 c4 e6 Nc3 Nf6,alphabeta_quiescence,alphabeta,1-0,adjudicated,114,4.09,4.32,36784,23590,3.354,2.256,319.8
+21,11,e4 d6 d4 Nf6 Nc3 g6,alphabeta_quiescence,alphabeta,1-0,adjudicated,150,4.96,4.97,35301,23354,3.309,2.254,417.3
+30,15,d4 d5 c4 c6 Nf3 Nf6 Nc3 dxc4,alphabeta,alphabeta_quiescence,0-1,adjudicated,65,4.0,3.53,23554,33296,2.656,3.377,195.7
+34,17,d4 Nf6 c4 g6 Nc3 Bg7 e4 d6,alphabeta,alphabeta_quiescence,0-1,adjudicated,31,3.94,3.67,23962,35546,2.778,3.778,101.1
+28,14,d4 d5 c4 dxc4 Nf3 Nf6,alphabeta,alphabeta_quiescence,0-1,adjudicated,85,4.3,4.02,22625,36044,2.34,3.522,248.6
+22,11,e4 d6 d4 Nf6 Nc3 g6,alphabeta,alphabeta_quiescence,1/2-1/2,adjudicated,160,4.14,4.51,24110,36148,2.514,3.525,483.2
+35,18,d4 Nf6 c4 g6 Nc3 d5,alphabeta_quiescence,alphabeta,1-0,adjudicated,66,3.76,4.21,36053,21138,3.589,2.198,191.0
+37,19,d4 Nf6 c4 e6 Nc3 Bb4,alphabeta_quiescence,alphabeta,1-0,adjudicated,64,4.06,4.56,35926,23630,3.485,2.339,186.4
+40,20,d4 Nf6 c4 e6 Nf3 b6,alphabeta,alphabeta_quiescence,0-1,adjudicated,61,3.9,3.5,23993,36394,2.711,3.797,198.0
+36,18,d4 Nf6 c4 g6 Nc3 d5,alphabeta,alphabeta_quiescence,0-1,adjudicated,103,4.29,4.25,22474,35940,2.236,3.44,291.7
+42,21,d4 Nf6 c4 e6 g3 d5 Bg2 Be7,alphabeta,alphabeta_quiescence,0-1,adjudicated,75,4.68,4.59,23088,32753,2.322,3.243,208.3
+32,16,d4 d5 Bf4 Nf6 e3 e6,alphabeta,alphabeta_quiescence,0-1,adjudicated,141,4.8,4.87,22781,33699,2.334,3.394,403.3
+44,22,d4 Nf6 c4 c5 d5 e6 Nc3 exd5 cxd5 d6,alphabeta,alphabeta_quiescence,0-1,checkmate,52,3.73,3.42,23341,33923,2.76,3.724,168.6
+39,20,d4 Nf6 c4 e6 Nf3 b6,alphabeta_quiescence,alphabeta,1-0,adjudicated,96,4.38,4.6,35349,23897,3.579,2.537,293.6
+33,17,d4 Nf6 c4 g6 Nc3 Bg7 e4 d6,alphabeta_quiescence,alphabeta,1/2-1/2,adjudicated,160,4.42,4.91,34388,22741,3.266,2.367,450.8
+51,1,e4 e5 Nf3 Nc6 Bb5 a6,alphabeta_pesto,alphabeta,0-1,checkmate,38,4.05,3.95,22514,21621,1.727,2.123,73.2
+48,24,c4 e5 Nc3 Nf6 Nf3 Nc6,alphabeta,alphabeta_quiescence,0-1,adjudicated,49,4.12,3.42,24164,33956,2.73,3.467,151.5
+45,23,d4 f5 g3 Nf6 Bg2 g6,alphabeta_quiescence,alphabeta,1-0,checkmate,101,4.45,4.74,32035,22186,3.029,2.159,262.5
+49,25,Nf3 d5 g3 Nf6 Bg2 e6,alphabeta_quiescence,alphabeta,1-0,adjudicated,56,3.75,4.29,36111,22447,3.544,2.448,167.8
+41,21,d4 Nf6 c4 e6 g3 d5 Bg2 Be7,alphabeta_quiescence,alphabeta,1-0,adjudicated,130,4.26,4.54,36916,23551,3.561,2.405,387.9
+43,22,d4 Nf6 c4 c5 d5 e6 Nc3 exd5 cxd5 d6,alphabeta_quiescence,alphabeta,1-0,adjudicated,106,4.19,4.6,35445,21983,3.541,2.301,309.7
+38,19,d4 Nf6 c4 e6 Nc3 Bb4,alphabeta,alphabeta_quiescence,1/2-1/2,adjudicated,160,4.44,4.5,23183,34747,2.247,3.221,437.5
+59,5,e4 e5 f4 exf4 Nf3 g5,alphabeta_pesto,alphabeta,0-1,checkmate,24,4.25,3.67,18098,18735,1.527,2.085,43.4
+55,3,e4 e5 Nf3 Nc6 d4 exd4 Nxd4 Nf6,alphabeta_pesto,alphabeta,1-0,checkmate,47,3.83,4.26,23406,21430,1.768,2.051,89.6
+53,2,e4 e5 Nf3 Nc6 Bc4 Bc5,alphabeta_pesto,alphabeta,1-0,adjudicated,62,4.03,4.61,25760,22374,1.977,2.24,130.8
+46,23,d4 f5 g3 Nf6 Bg2 g6,alphabeta,alphabeta_quiescence,0-1,adjudicated,115,4.26,4.19,22575,35106,2.256,3.351,321.9
+52,1,e4 e5 Nf3 Nc6 Bb5 a6,alphabeta,alphabeta_pesto,0-1,adjudicated,95,4.71,4.47,23196,22947,2.248,1.824,193.7
+57,4,e4 e5 Nf3 Nf6 Nxe5 d6 Nf3 Nxe4,alphabeta_pesto,alphabeta,1-0,adjudicated,64,3.97,4.16,23771,21890,1.904,2.315,135.0
+47,24,c4 e5 Nc3 Nf6 Nf3 Nc6,alphabeta_quiescence,alphabeta,1-0,adjudicated,120,4.62,4.8,35551,22794,3.285,2.159,326.7
+58,4,e4 e5 Nf3 Nf6 Nxe5 d6 Nf3 Nxe4,alphabeta,alphabeta_pesto,1-0,adjudicated,108,5.24,5.37,22511,22014,2.041,1.672,200.6
+54,2,e4 e5 Nf3 Nc6 Bc4 Bc5,alphabeta,alphabeta_pesto,1-0,checkmate,121,4.33,4.27,22017,23354,2.276,1.933,254.8
+63,7,e4 c5 Nf3 Nc6 d4 cxd4 Nxd4 g6,alphabeta_pesto,alphabeta,1-0,adjudicated,70,4.31,4.8,24158,22944,1.809,2.158,138.9
+56,3,e4 e5 Nf3 Nc6 d4 exd4 Nxd4 Nf6,alphabeta,alphabeta_pesto,1-0,adjudicated,148,4.99,5.16,22701,23132,2.087,1.807,288.3
+66,8,e4 e6 d4 d5 Nc3 Nf6,alphabeta,alphabeta_pesto,0-1,adjudicated,67,4.29,3.97,23742,24844,2.402,1.91,144.7
+67,9,e4 c6 d4 d5 Nc3 dxe4 Nxe4 Bf5,alphabeta_pesto,alphabeta,1-0,adjudicated,46,3.87,4.04,23873,22791,2.002,2.494,103.4
+50,25,Nf3 d5 g3 Nf6 Bg2 e6,alphabeta,alphabeta_quiescence,0-1,adjudicated,153,4.81,4.68,23276,36663,2.269,3.464,438.0
+60,5,e4 e5 f4 exf4 Nf3 g5,alphabeta,alphabeta_pesto,1-0,checkmate,135,4.24,4.15,23263,24260,2.213,1.886,276.9
+61,6,e4 c5 Nf3 d6 d4 cxd4 Nxd4 Nf6 Nc3 a6,alphabeta_pesto,alphabeta,0-1,adjudicated,135,4.4,4.34,23581,24350,1.828,2.175,270.1
+64,7,e4 c5 Nf3 Nc6 d4 cxd4 Nxd4 g6,alphabeta,alphabeta_pesto,1-0,adjudicated,114,4.6,4.72,22261,22374,2.072,1.746,217.7
+62,6,e4 c5 Nf3 d6 d4 cxd4 Nxd4 Nf6 Nc3 a6,alphabeta,alphabeta_pesto,1/2-1/2,insufficient_material,151,5.54,5.55,22527,22337,2.048,1.745,286.6
+74,12,e4 Nf6 e5 Nd5 d4 d6,alphabeta,alphabeta_pesto,1-0,checkmate,45,3.96,4.14,21380,22923,2.233,1.819,91.4
+65,8,e4 e6 d4 d5 Nc3 Nf6,alphabeta_pesto,alphabeta,1-0,adjudicated,152,4.43,4.54,22620,23478,1.786,2.256,307.3
+76,13,d4 d5 c4 e6 Nc3 Nf6,alphabeta,alphabeta_pesto,0-1,adjudicated,51,3.96,4.0,23499,23774,2.398,1.899,109.9
+68,9,e4 c6 d4 d5 Nc3 dxe4 Nxe4 Bf5,alphabeta,alphabeta_pesto,0-1,adjudicated,113,4.42,4.41,23729,23431,2.287,1.856,234.4
+75,13,d4 d5 c4 e6 Nc3 Nf6,alphabeta_pesto,alphabeta,1-0,adjudicated,60,4.0,3.97,23907,22700,1.967,2.381,130.5
+73,12,e4 Nf6 e5 Nd5 d4 d6,alphabeta_pesto,alphabeta,1-0,adjudicated,82,4.39,4.51,22538,22229,1.774,2.192,162.7
+83,17,d4 Nf6 c4 g6 Nc3 Bg7 e4 d6,alphabeta_pesto,alphabeta,1/2-1/2,threefold_repetition,10,3.8,3.8,22253,22592,1.841,2.526,21.8
+71,11,e4 d6 d4 Nf6 Nc3 g6,alphabeta_pesto,alphabeta,1/2-1/2,threefold_repetition,109,4.73,4.83,22931,23528,1.784,2.194,216.7
+72,11,e4 d6 d4 Nf6 Nc3 g6,alphabeta,alphabeta_pesto,1-0,adjudicated,104,4.48,4.63,22988,22300,2.148,1.714,200.9
+70,10,e4 d5 exd5 Qxd5 Nc3 Qa5,alphabeta,alphabeta_pesto,0-1,adjudicated,117,4.69,4.64,23747,23393,2.211,1.798,234.8
+80,15,d4 d5 c4 c6 Nf3 Nf6 Nc3 dxc4,alphabeta,alphabeta_pesto,1-0,checkmate,59,3.67,3.93,21482,21251,2.272,1.715,117.9
+82,16,d4 d5 Bf4 Nf6 e3 e6,alphabeta,alphabeta_pesto,1-0,adjudicated,50,3.96,4.08,24060,22098,2.509,1.733,106.1
+69,10,e4 d5 exd5 Qxd5 Nc3 Qa5,alphabeta_pesto,alphabeta,1/2-1/2,adjudicated,160,4.4,4.62,23753,23251,1.834,2.193,322.2
+77,14,d4 d5 c4 dxc4 Nf3 Nf6,alphabeta_pesto,alphabeta,1/2-1/2,threefold_repetition,120,4.4,4.53,23405,23835,1.8,2.103,234.3
+84,17,d4 Nf6 c4 g6 Nc3 Bg7 e4 d6,alphabeta,alphabeta_pesto,0-1,adjudicated,65,3.94,3.88,23582,23796,2.388,1.831,137.4
+78,14,d4 d5 c4 dxc4 Nf3 Nf6,alphabeta,alphabeta_pesto,0-1,adjudicated,127,5.06,5.06,23042,23610,2.095,1.763,245.2
+79,15,d4 d5 c4 c6 Nf3 Nf6 Nc3 dxc4,alphabeta_pesto,alphabeta,1-0,adjudicated,120,4.18,4.38,23633,23984,1.762,2.211,238.5
+91,21,d4 Nf6 c4 e6 g3 d5 Bg2 Be7,alphabeta_pesto,alphabeta,0-1,adjudicated,41,3.81,3.8,23152,22480,1.891,2.534,90.4
+85,18,d4 Nf6 c4 g6 Nc3 d5,alphabeta_pesto,alphabeta,0-1,adjudicated,113,4.32,4.43,22597,23609,1.698,2.154,217.5
+90,20,d4 Nf6 c4 e6 Nf3 b6,alphabeta,alphabeta_pesto,0-1,adjudicated,85,4.14,4.21,21952,23468,2.099,1.756,164.0
+81,16,d4 d5 Bf4 Nf6 e3 e6,alphabeta_pesto,alphabeta,0-1,adjudicated,160,4.44,4.47,23180,23659,1.797,2.144,315.4
+89,20,d4 Nf6 c4 e6 Nf3 b6,alphabeta_pesto,alphabeta,1-0,checkmate,103,3.98,4.25,22922,21613,1.817,2.231,208.3
+86,18,d4 Nf6 c4 g6 Nc3 d5,alphabeta,alphabeta_pesto,0-1,adjudicated,143,4.36,4.21,22438,22747,2.168,1.79,283.2
+88,19,d4 Nf6 c4 e6 Nc3 Bb4,alphabeta,alphabeta_pesto,0-1,checkmate,128,5.09,5.16,21977,21157,2.019,1.596,231.4
+87,19,d4 Nf6 c4 e6 Nc3 Bb4,alphabeta_pesto,alphabeta,1-0,adjudicated,160,4.53,4.46,23460,23705,1.846,2.185,322.6
+92,21,d4 Nf6 c4 e6 g3 d5 Bg2 Be7,alphabeta,alphabeta_pesto,0-1,adjudicated,109,4.95,4.91,22618,23038,2.056,1.688,204.3
+98,24,c4 e5 Nc3 Nf6 Nf3 Nc6,alphabeta,alphabeta_pesto,0-1,adjudicated,57,4.24,4.04,24568,24237,2.606,1.913,129.2
+95,23,d4 f5 g3 Nf6 Bg2 g6,alphabeta_pesto,alphabeta,1-0,adjudicated,108,4.65,4.85,22510,23110,1.674,2.149,206.5
+100,25,Nf3 d5 g3 Nf6 Bg2 e6,alphabeta,alphabeta_pesto,1-0,adjudicated,58,4.24,4.1,24164,24008,2.439,1.818,123.5
+101,1,e4 e5 Nf3 Nc6 Bb5 a6,master,alphabeta,1-0,adjudicated,48,4.58,4.33,33056,24301,2.387,2.344,113.6
+103,2,e4 e5 Nf3 Nc6 Bc4 Bc5,master,alphabeta,1-0,adjudicated,38,3.79,4.32,35788,22299,2.612,2.364,94.6
+102,1,e4 e5 Nf3 Nc6 Bb5 a6,alphabeta,master,0-1,adjudicated,39,4.15,3.84,23091,36521,2.447,2.712,100.5
+94,22,d4 Nf6 c4 c5 d5 e6 Nc3 exd5 cxd5 d6,alphabeta,alphabeta_pesto,1-0,adjudicated,152,4.42,4.45,22525,23340,2.075,1.823,296.4
+104,2,e4 e5 Nf3 Nc6 Bc4 Bc5,alphabeta,master,0-1,adjudicated,33,3.88,3.25,23645,36884,2.673,2.762,89.7
+107,4,e4 e5 Nf3 Nf6 Nxe5 d6 Nf3 Nxe4,master,alphabeta,1-0,adjudicated,30,3.53,4.0,35031,22858,2.561,2.506,76.0
+93,22,d4 Nf6 c4 c5 d5 e6 Nc3 exd5 cxd5 d6,alphabeta_pesto,alphabeta,1/2-1/2,adjudicated,160,4.46,4.59,23310,23291,1.848,2.228,326.1
+106,3,e4 e5 Nf3 Nc6 d4 exd4 Nxd4 Nf6,alphabeta,master,0-1,checkmate,46,4.22,3.65,22117,32483,2.423,2.359,110.0
+96,23,d4 f5 g3 Nf6 Bg2 g6,alphabeta,alphabeta_pesto,1/2-1/2,adjudicated,160,4.46,4.36,23177,23036,2.073,1.779,308.2
+99,25,Nf3 d5 g3 Nf6 Bg2 e6,alphabeta_pesto,alphabeta,1-0,adjudicated,132,4.24,4.45,22702,22248,1.705,2.05,247.9
+97,24,c4 e5 Nc3 Nf6 Nf3 Nc6,alphabeta_pesto,alphabeta,1-0,adjudicated,160,4.58,4.72,22743,23916,1.778,2.228,320.6
+105,3,e4 e5 Nf3 Nc6 d4 exd4 Nxd4 Nf6,master,alphabeta,1-0,adjudicated,64,4.03,4.56,36998,23261,2.715,2.227,158.2
+112,6,e4 c5 Nf3 d6 d4 cxd4 Nxd4 Nf6 Nc3 a6,alphabeta,master,0-1,adjudicated,31,3.69,3.53,25173,38397,2.697,2.79,85.0
+108,4,e4 e5 Nf3 Nf6 Nxe5 d6 Nf3 Nxe4,alphabeta,master,0-1,checkmate,62,4.16,3.74,22272,33003,2.283,2.365,144.1
+109,5,e4 e5 f4 exf4 Nf3 g5,master,alphabeta,1-0,adjudicated,56,3.61,4.25,36341,21646,2.67,2.463,143.7
+110,5,e4 e5 f4 exf4 Nf3 g5,alphabeta,master,0-1,adjudicated,49,4.28,3.38,23698,36745,2.588,2.635,128.0
+111,6,e4 c5 Nf3 d6 d4 cxd4 Nxd4 Nf6 Nc3 a6,master,alphabeta,1-0,adjudicated,62,3.65,4.1,36188,22599,2.657,2.344,155.1
+115,8,e4 e6 d4 d5 Nc3 Nf6,master,alphabeta,1-0,checkmate,65,3.55,4.0,32551,23152,2.435,2.489,160.0
+119,10,e4 d5 exd5 Qxd5 Nc3 Qa5,master,alphabeta,1-0,adjudicated,46,4.09,4.26,36652,22815,2.723,2.279,115.1
+116,8,e4 e6 d4 d5 Nc3 Nf6,alphabeta,master,0-1,adjudicated,69,4.09,3.68,23716,35426,2.523,2.585,176.2
+120,10,e4 d5 exd5 Qxd5 Nc3 Qa5,alphabeta,master,1-0,checkmate,59,3.87,3.97,22864,33906,2.26,2.518,140.8
+113,7,e4 c5 Nf3 Nc6 d4 cxd4 Nxd4 g6,master,alphabeta,1-0,adjudicated,92,4.2,4.63,36162,22924,2.695,2.158,223.3
+122,11,e4 d6 d4 Nf6 Nc3 g6,alphabeta,master,0-1,checkmate,60,3.93,3.2,21165,31522,2.346,2.345,140.8
+121,11,e4 d6 d4 Nf6 Nc3 g6,master,alphabeta,1-0,adjudicated,76,4.21,4.5,33775,21925,2.482,2.144,175.8
+124,12,e4 Nf6 e5 Nd5 d4 d6,alphabeta,master,0-1,adjudicated,45,4.13,3.77,23644,35655,2.593,2.727,119.7
+114,7,e4 c5 Nf3 Nc6 d4 cxd4 Nxd4 g6,alphabeta,master,0-1,adjudicated,125,4.21,4.03,23568,36554,2.199,2.72,307.2
+118,9,e4 c6 d4 d5 Nc3 dxe4 Nxe4 Bf5,alphabeta,master,0-1,adjudicated,105,4.4,4.35,23758,34848,2.352,2.668,263.5
+125,13,d4 d5 c4 e6 Nc3 Nf6,master,alphabeta,1-0,adjudicated,58,3.76,4.03,34137,23571,2.479,2.454,143.1
+117,9,e4 c6 d4 d5 Nc3 dxe4 Nxe4 Bf5,master,alphabeta,1-0,adjudicated,110,3.89,4.27,35213,23986,2.573,2.417,274.5
+127,14,d4 d5 c4 dxc4 Nf3 Nf6,master,alphabeta,1-0,adjudicated,54,3.26,3.81,37823,21821,2.855,2.489,144.3
+128,14,d4 d5 c4 dxc4 Nf3 Nf6,alphabeta,master,0-1,adjudicated,59,4.33,4.21,23465,37433,2.326,2.865,152.9
+130,15,d4 d5 c4 c6 Nf3 Nf6 Nc3 dxc4,alphabeta,master,0-1,checkmate,48,3.62,3.29,23594,32818,2.61,2.405,120.4
+129,15,d4 d5 c4 c6 Nf3 Nf6 Nc3 dxc4,master,alphabeta,1-0,adjudicated,52,3.15,4.04,37750,23332,2.654,2.667,138.4
+123,12,e4 Nf6 e5 Nd5 d4 d6,master,alphabeta,1-0,adjudicated,108,3.91,4.43,37781,23484,2.792,2.397,280.3
+134,17,d4 Nf6 c4 g6 Nc3 Bg7 e4 d6,alphabeta,master,0-1,adjudicated,41,4.1,3.7,22483,34492,2.549,2.647,106.5
+135,18,d4 Nf6 c4 g6 Nc3 d5,master,alphabeta,1-0,adjudicated,46,3.91,4.7,37939,22084,2.85,2.227,116.8
+126,13,d4 d5 c4 e6 Nc3 Nf6,alphabeta,master,0-1,adjudicated,111,4.75,4.62,23121,34665,2.208,2.626,268.1
+132,16,d4 d5 Bf4 Nf6 e3 e6,alphabeta,master,0-1,adjudicated,75,4.45,4.22,24200,35483,2.324,2.597,184.4
+137,19,d4 Nf6 c4 e6 Nc3 Bb4,master,alphabeta,1-0,adjudicated,60,3.8,4.17,35334,23162,2.616,2.425,151.3
+140,20,d4 Nf6 c4 e6 Nf3 b6,alphabeta,master,1/2-1/2,threefold_repetition,40,3.9,1503.1,22634,31733,2.632,2.372,100.1
+133,17,d4 Nf6 c4 g6 Nc3 Bg7 e4 d6,master,alphabeta,1-0,adjudicated,78,3.79,4.38,36924,23037,2.72,2.274,194.8
+138,19,d4 Nf6 c4 e6 Nc3 Bb4,alphabeta,master,0-1,adjudicated,69,4.29,4.0,22776,34667,2.315,2.521,166.8
+141,21,d4 Nf6 c4 e6 g3 d5 Bg2 Be7,master,alphabeta,1-0,checkmate,53,3.37,4.0,33951,20004,2.537,2.23,126.5
+144,22,d4 Nf6 c4 c5 d5 e6 Nc3 exd5 cxd5 d6,alphabeta,master,0-1,adjudicated,23,4.5,3.73,25874,38509,2.887,2.946,67.1
+136,18,d4 Nf6 c4 g6 Nc3 d5,alphabeta,master,0-1,adjudicated,97,4.45,4.21,22593,35932,2.206,2.622,234.0
+146,23,d4 f5 g3 Nf6 Bg2 g6,alphabeta,master,0-1,adjudicated,31,3.69,3.53,24004,38468,2.64,2.859,85.1
+139,20,d4 Nf6 c4 e6 Nf3 b6,master,alphabeta,1-0,adjudicated,94,3.91,4.13,35936,22967,2.671,2.315,234.4
+131,16,d4 d5 Bf4 Nf6 e3 e6,master,alphabeta,1-0,adjudicated,148,4.19,4.64,36052,23615,2.573,2.097,345.6
+147,24,c4 e5 Nc3 Nf6 Nf3 Nc6,master,alphabeta,1-0,checkmate,65,3.39,4.03,32014,20499,2.117,2.036,135.0
+143,22,d4 Nf6 c4 c5 d5 e6 Nc3 exd5 cxd5 d6,master,alphabeta,1-0,checkmate,81,3.27,3.88,35611,21782,2.394,2.188,185.7
+150,25,Nf3 d5 g3 Nf6 Bg2 e6,alphabeta,master,0-1,checkmate,48,4.0,3.46,21276,30054,1.812,1.774,86.1
+142,21,d4 Nf6 c4 e6 g3 d5 Bg2 Be7,alphabeta,master,0-1,adjudicated,101,4.45,4.34,22908,35502,1.943,2.324,215.3
+149,25,Nf3 d5 g3 Nf6 Bg2 e6,master,alphabeta,1-0,adjudicated,64,3.41,4.09,35775,22418,1.928,1.796,119.2
+148,24,c4 e5 Nc3 Nf6 Nf3 Nc6,alphabeta,master,0-1,adjudicated,77,4.51,3.97,23176,36167,1.797,1.993,145.8
+145,23,d4 f5 g3 Nf6 Bg2 g6,master,alphabeta,1-0,checkmate,95,3.62,4.26,35168,23530,1.945,1.896,182.5

@@ -1,0 +1,4 @@
+Engine A,Engine B,Games,A wins,Draws,A losses,A score %,Elo A-B,CI low,CI high
+Level 3 (alpha-beta),Level 3 + PeSTO,50,17,7,26,41.0,-63.22726196896347,-161.80272609187523,26.009933374777116
+Level 3 (alpha-beta),Level 3 + quiescence,50,2,5,43,9.0,-401.91955315270746,-649.6536323160406,-292.2464054421091
+Level 3 (alpha-beta),Level 4 (master),50,1,1,48,3.0,-603.860191818633,-inf,-440.3056756979269
