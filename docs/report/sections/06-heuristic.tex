@@ -25,8 +25,22 @@ be run with each of them (Experiment~3).
 % ---------------------------------------------------------------------
 \subsection{Evaluation 1: material (Level 1)}
 \label{sec:material}
-\todo{Jacques}{The piece values and why the king is not counted. One example position with
-its score.}
+The material evaluation only counts the pieces. It uses the classical values in centipawns
+of the Simplified evaluation \cite{cpw-simplified}, shown below: a minor piece is worth about
+three pawns, a rook five and a queen nine. White pieces count as positive and Black pieces as
+negative, so the score is from White's side; Level~1 multiplies it by $-1$ when Black is to
+move (Algorithm~1).
+
+The king is not counted. Each side always has exactly one king, so a value for the king would
+be added on both sides and cancel out, and the game ends by checkmate before a king can ever
+be captured. Checkmate is scored separately, with the mate score (Section~\ref{sec:level1}).
+
+For example, in the position \code{6k1/8/4p3/3p4/8/8/8/3Q2K1 w} (White: king and queen;
+Black: king and two pawns), the score is $900 - 2 \times 100 = +700$. After Qxd5 it is $+800$,
+which is why Level~1 plays this move; after the reply exd5 it is $-100$. The material
+evaluation is very fast, but it does not see where the pieces stand: a knight in a corner is
+worth as much as a knight in the centre. The Simplified evaluation adds this
+(Section~\ref{sec:simplified}).
 
 \begin{center}
 \begin{tabular}{l c c c c c c}
