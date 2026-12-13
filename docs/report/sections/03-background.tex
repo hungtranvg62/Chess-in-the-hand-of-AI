@@ -9,14 +9,48 @@ $\text{value}(s) = \max_a -\text{value}(\textsc{Result}(s,a))$ \cite{cpw-negamax
 Cost: $O(b^d)$ positions. A small example tree in a figure would help.}
 
 \subsection{Alpha-beta pruning}
-\todo{Harry}{The meaning of $\alpha$ and $\beta$, when a branch is cut, and why the result is
-the same as minimax. Best case $O(b^{d/2})$ with perfect move ordering, worst case $O(b^d)$
-(Knuth and Moore \cite{knuth}). Use the same example tree as above and mark the cut branches.}
+Alpha-beta pruning \cite{knuth,aima} returns the same value as minimax, but it skips the
+branches that cannot change the decision. Two bounds are passed down the tree: $\alpha$, the
+best score that MAX is already sure to get on the path to the current node, and $\beta$, the
+best score that MIN is already sure to get. A node whose value falls outside the window
+$(\alpha, \beta)$ is never reached in a game between two good players, because one of them
+already has a better choice higher in the tree. So as soon as $\alpha \geq \beta$ in a node,
+its remaining moves are not searched: this is a \emph{cut-off}.
+
+Figure~\ref{fig:alphabeta-tree} shows this on the example tree. After the first MIN node,
+MAX is sure to get 3, so $\alpha = 3$. In the second MIN node, the first leaf gives 2: MIN can
+already keep this node at 2 or less, and MAX will never choose it, so the leaves 4 and 6 are
+not searched. The value of the root is still 3, the minimax value. This holds in general: a
+cut-off only removes moves that would not be chosen, so alpha-beta always returns exactly the
+minimax value. Experiment~1 (Section~\ref{sec:exp1}) checks this on our engine.
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=0.85\linewidth]{figures/alphabeta_tree.pdf}
+\caption{Alpha-beta on the example tree. The dashed leaves are never searched; the root
+value is 3, as with minimax.}
+\label{fig:alphabeta-tree}
+\end{figure}
+
+How much is cut depends on the order of the moves. If the best move is always searched first,
+alpha-beta visits about $O(b^{d/2})$ positions instead of $O(b^d)$ \cite{knuth}: in the same
+time it can search about twice as deep. If the best move always comes last, nothing is cut
+and the cost stays $O(b^d)$. In chess $b$ is about 35 on average \cite{cpw-branching}, so the
+order of the moves makes a very large difference (Section~\ref{sec:exp2}).
 
 \subsection{Effective branching factor}
-\todo{Harry}{Definition from the slides: $N + 1 = 1 + b^* + (b^*)^2 + \dots + (b^*)^d$, where
-$N$ is the number of positions searched and $d$ the depth. We solve it for $b^*$ by bisection
-(\code{benchmark/analyze.py}). A smaller $b^*$ means a more efficient search.}
+To compare searches of different depths with one number, we use the effective branching
+factor $b^*$ \cite{slides,aima}. If a search to depth $d$ visits $N$ positions below the root,
+$b^*$ is the branching factor that a uniform tree of depth $d$ would need to contain the same
+number of positions:
+\[
+  N + 1 = 1 + b^* + (b^*)^2 + \dots + (b^*)^d .
+\]
+This equation has no closed form for $d > 2$, so \code{benchmark/analyze.py} solves it for
+$b^*$ by bisection. At depth~1, $b^*$ is exactly the number of legal moves. Minimax prunes
+nothing, so its $b^*$ stays close to the number of legal moves at every depth; alpha-beta
+lowers it, and with perfect move ordering it gets close to $\sqrt{b}$ \cite{knuth}. A smaller
+$b^*$ means a more efficient search.
 
 \subsection{Related work}
 \todo{Hưng}{Short history: Shannon \cite{shannon}, Chess 4.5 and iterative deepening
