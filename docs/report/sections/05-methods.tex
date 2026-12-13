@@ -27,10 +27,28 @@ level before it, so the levels form a ladder. Every level uses the same interfac
 % ---------------------------------------------------------------------
 \subsection{Level 1 (Easy): greedy search}
 \label{sec:level1}
-\todo{Jacques}{How it works, why ties are broken at random (with a fixed seed in the
-experiments, so games can be replayed), and its weakness: it never looks at the opponent's
-reply. Say that it checks mate in one but ignores stalemate on purpose (the plan keeps
-Level 1 simple).}
+Level~1 looks only one half-move ahead (Algorithm~1, \code{engine/greedy.py}). It plays each
+legal move on a copy of the board, scores the position after it with the material evaluation
+(Section~\ref{sec:material}), and keeps the move with the best score for the side to move. A
+move that gives checkmate scores $\mathit{MATE} - 1$, more than any material gain, so Level~1
+always plays a mate in one when it has one. This is a greedy choice in the sense of the course
+\cite{slides,aima}: take the best immediate gain and never look further.
+
+Many moves often get the same score, for example every quiet move when no capture is possible.
+Level~1 then picks one of the best moves at random; otherwise it would always play the first
+one in the order of python-chess and repeat the same game. In the experiments the random
+generator has a fixed seed (1, Section~\ref{sec:setup}), so every run gives the same games and
+any game can be replayed.
+
+The weakness of Level~1 is that it never looks at the opponent's reply. With White king g1
+and queen d1 against Black king g8 and pawns d5 and e6 (the example of
+Section~\ref{sec:material}), it plays Qxd5 because it wins a pawn, and loses the queen to exd5; Levels 2, 3 and~4 avoid this move. In puzzle WAC.001 it takes a knight with Nxc6,
+while Levels 2 to~4 play Qg6, which mates in two. Level~1 also checks only checkmate after a
+move, not stalemate: a move that leaves the opponent no legal move while not in check is scored
+by material like any other, so in a won endgame Level~1 can give stalemate and throw away the
+win. This is on purpose: the plan keeps Level~1 as simple as possible, and the stronger levels
+use the full rules for the end of the game (Section~\ref{sec:level3}). In the tournament
+Level~1 beat only the random player (Section~\ref{sec:exp4}).
 
 \begin{pseudocode}{Algorithm 1: Greedy search (Level 1)}
 function GREEDY(board)
