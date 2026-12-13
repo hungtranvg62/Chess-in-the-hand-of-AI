@@ -1,0 +1,61 @@
+% Architecture of the code (Section 4.1). Source of figures/architecture.pdf, drawn from the
+% code on main (the old Mermaid file of the proposal is not in the repository).
+% Build: xelatex architecture.tex   (in docs/report/figures/)
+\documentclass[border=4pt]{standalone}
+\usepackage{tikz}
+\usetikzlibrary{positioning,arrows.meta,fit}
+\definecolor{hustred}{HTML}{BE1E2D}
+\definecolor{hustdark}{HTML}{8E1520}
+\definecolor{hustgray}{HTML}{6B6B6B}
+\definecolor{card}{HTML}{F4F1EE}
+\begin{document}
+\begin{tikzpicture}[
+  font=\sffamily\small,
+  box/.style={draw=hustdark, fill=card, rounded corners=3pt, align=center, inner sep=5pt,
+              minimum height=13mm},
+  core/.style={draw=hustred, fill=hustred, text=white, rounded corners=3pt, align=center,
+               inner sep=5pt, minimum height=12mm},
+  eng/.style={draw=hustdark, fill=white, rounded corners=3pt, align=center, inner sep=4pt,
+              minimum height=12mm, text width=25mm},
+  arr/.style={-{Stealth[length=2.5mm]}, thick, hustdark},
+  note/.style={font=\sffamily\scriptsize, text=hustgray, align=center}]
+
+\node[box, text width=48mm] (ui) at (-3.4,0)
+  {\textbf{User interface} \\ \texttt{ui/app.py} (Pygame): board, buttons, evaluation bar};
+\node[box, text width=48mm] (bench) at (3.4,0)
+  {\textbf{Experiment scripts} \\ \texttt{benchmark/}: tournaments, puzzles, node counts, analysis};
+
+\node[box, text width=118mm] (game) at (0,-2.0)
+  {\textbf{Game logic} \texttt{game/game.py}: \texttt{Game} (legal-move check, undo, threefold repetition,
+   50-move rule, PGN), \texttt{EnginePlayer}, \texttt{play\_game()}};
+
+\node[core, text width=118mm] (iface) at (0,-3.85)
+  {\textbf{Shared engine interface} \texttt{game/interface.py}:
+   \texttt{search(board, time\_limit, depth, node\_limit)} $\rightarrow$ (move, stats) \\
+   \texttt{Limits}, \texttt{is\_terminal()}, \texttt{terminal\_score()}, \texttt{MATE}};
+
+\node[eng] (l1) at (-4.65,-5.85) {\textbf{Level 1} \\ \texttt{greedy.py}};
+\node[eng] (l2) at (-1.55,-5.85) {\textbf{Level 2} \\ \texttt{minimax.py}};
+\node[eng] (l3) at ( 1.55,-5.85) {\textbf{Level 3} \\ \texttt{alphabeta.py} \\ \texttt{ordering.py}};
+\node[eng] (l4) at ( 4.65,-5.85) {\textbf{Level 4} \\ \texttt{master.py}};
+
+\node[box, text width=118mm, minimum height=10mm] (eval) at (0,-7.55)
+  {\textbf{Evaluation functions} \texttt{engine/evaluation/}: \texttt{material.py} (L1),
+   \texttt{simplified.py} (L2, L3), \texttt{pesto.py} (L4)};
+
+\node[box, text width=48mm, minimum height=10mm] (chess) at (0,-9.1)
+  {\textbf{python-chess}: board, move generation, rules};
+
+\draw[arr] (ui) -- (ui |- game.north);
+\draw[arr] (bench) -- (bench |- game.north);
+\draw[arr] (game) -- node[right, note] {one call per move, on a copy of the board} (iface);
+\foreach \l in {l1,l2,l3,l4} {
+  \draw[arr] (iface.south -| \l) -- (\l);
+  \draw[arr] (\l) -- (\l |- eval.north);
+}
+\draw[arr] (eval) -- (chess);
+\draw[arr, dashed, hustgray] (bench.east) to[out=-30, in=30, looseness=0.9]
+  node[pos=0.25, right, note] {puzzles and\\node counts}
+  ([yshift=1mm]iface.east);
+\end{tikzpicture}
+\end{document}

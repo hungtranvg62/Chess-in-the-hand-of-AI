@@ -3,9 +3,22 @@
 \label{sec:architecture}
 
 \subsection{Overview}
-\todo{Hưng}{Export \code{docs/proposal/system\_design.mmd} as a PDF (for example with
-\code{mmdc -i system\_design.mmd -o system\_design.pdf}) and save it as
-\code{figures/architecture.pdf}. Then explain each box in one or two sentences.}
+Figure~\ref{fig:architecture} shows how the code is organised; the arrows go from the caller to
+the code it uses. The \textbf{user interface} (\code{ui/}) is the Pygame window where a person plays
+or watches two levels play (Figure~\ref{fig:ui}). The \textbf{experiment scripts}
+(\code{benchmark/}) play tournaments without a screen, run the puzzles, count the positions
+searched, and turn the CSV files into the tables and charts of Section~\ref{sec:results}. Both
+use the same \textbf{game logic} (\code{game/game.py}), so a game follows the same rules in the
+app and in the experiments. The game logic asks an engine for a move through the \textbf{shared
+engine interface} (\code{game/interface.py}), one function that every level provides.
+
+Below the interface, each \textbf{level} is one file in \code{engine/} with its own
+\code{search()}, and each level imports one of the three \textbf{evaluation functions} of
+\code{engine/evaluation/} (Section~\ref{sec:heuristic}). All of them build on
+\textbf{python-chess} \cite{pychess}, which gives the board, the legal moves and the rules; we did
+not write move generation ourselves. The engines know nothing about the window or the
+experiments, so a level can be tested alone, and the puzzle and node-count scripts call
+\code{search()} directly, without a game.
 
 \begin{figure}[ht]
 \centering
@@ -32,6 +45,8 @@ same engine interface.}
 \code{engine/minimax.py} & Level 2 (Medium) & Tuấn \\
 \code{engine/alphabeta.py}, \code{ordering.py} & Level 3 (Hard) & Harry \\
 \code{engine/master.py} & Level 4 (Master) & Hưng \\
+\code{engine/random\_player.py} & Random baseline & Hưng \\
+\code{engine/alphabeta\_*.py}, \code{\_variant.py} & Versions of Level 3 for Experiments 3 and 6 & Hưng \\
 \code{engine/evaluation/} & Material, Simplified, PeSTO evaluation & Jacques, Tuấn, Hưng \\
 \code{ui/} & Pygame user interface & Yanis \\
 \code{benchmark/} & Matches, tournaments, node counts, puzzles, analysis & Hưng, Harry, Jacques \\
@@ -39,17 +54,47 @@ same engine interface.}
 \end{tabularx}
 \end{table}
 
-\todo{Hưng}{Check the owner column against the final code before submitting.}
+The owner is the member who wrote the module; it is also named at the top of each file.
 
 \subsection{Shared engine interface}
-\todo{Hưng}{Why one interface: every level can be swapped in the UI and in the experiments.
-Describe the limits (time, depth, node budget), the statistics each engine returns, and the
-shared helpers (\code{is\_terminal}, \code{terminal\_score}).}
+Every engine provides the same function, \code{search()}, with four arguments: the board and three
+limits (\code{time\_limit}, \code{depth}, \code{node\_limit}). It returns the chosen move and a
+dictionary of statistics (Table~\ref{tab:io}). Because the shape is the same, any level can be plugged into the app or into a tournament without changing
+any other code: the menu of the app lists every module of \code{engine/} that has a
+\code{search()} function, and the experiment scripts take the engine names on the command line.
+The test file \code{test\_engine\_contract.py} checks every engine against the rules of the
+interface: it works on \code{board.copy()} and never changes the caller's board, it returns no
+move when the game is over, and it reports the same statistics.
+
+A search can have three limits: a time per move (used in the app), a maximum depth, and a node
+budget, the number of positions searched (used in the experiments, Section~\ref{sec:setup}). The
+class \code{Limits} enforces them: \code{check()} is called in every position and stops the search
+when a limit is reached (it reads the clock only every 1\,024 positions, because reading the clock
+is slow in Python), and \code{deeper\_ok()} tells iterative deepening not to start a new depth
+when half of the budget is already used. The statistics are the positions searched (\code{nodes},
+and \code{qnodes} for quiescence search), the depth reached, the time, the score in centipawns from
+White's side, and \code{tt\_hits}, which stays 0 because no level uses a transposition table
+(Section~\ref{sec:tt}). The helpers \code{is\_terminal()} and \code{terminal\_score()}, with the
+mate value $\mathit{MATE} = 100\,000$, make all levels agree on the end of the game inside the
+search (Section~\ref{sec:level3}).
 
 \subsection{Game logic and draw rules}
-\todo{Hưng}{How \code{Game} wraps python-chess: legal-move check (\code{board.push()} alone does
-not check it), undo, threefold repetition and the 50-move rule checked by our own code, PGN
-export.}
+The class \code{Game} runs one game on top of a python-chess board \cite{pychess}.
+\code{Game.play()} takes a move as a python-chess \code{Move}, in UCI (\code{e2e4}) or in SAN
+(\code{Nf3}), and refuses it if it is not legal: \code{board.push()} alone does not check this,
+so a wrong move from the app or from a buggy engine would silently corrupt the game. An engine
+never receives the real board: \code{EnginePlayer} gives it a copy. \code{undo()} takes moves back,
+but never before the start position or the opening line, and \code{to\_pgn()} writes the game in
+PGN; every tournament saves its games as PGN next to the CSV file.
+
+python-chess's \code{is\_game\_over()} sees the rules that end a game by themselves: checkmate,
+stalemate, insufficient material, the 75-move rule and fivefold repetition. Threefold repetition
+and the 50-move rule are draws that a player may claim, so \code{Game} checks them itself and
+ends the game when they have really happened: a position for the third time, or 100 half-moves
+without a capture or a pawn move. (\code{is\_game\_over(claim\_draw=True)} would end the game one
+move too early, as soon as a player \emph{could} claim the draw.) Finally, \code{play\_game()}
+plays a whole game between two engines without a screen, with the early end described in
+Section~\ref{sec:setup}, and is used by every tournament.
 
 \subsection{User interface}
 The application is a single window written with Pygame~\cite{pygame}
