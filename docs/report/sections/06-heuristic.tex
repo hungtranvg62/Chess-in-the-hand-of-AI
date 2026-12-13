@@ -64,10 +64,39 @@ function EVALUATE-MATERIAL(board)
 % ---------------------------------------------------------------------
 \subsection{Evaluation 2: Simplified Evaluation Function (Levels 2 and 3)}
 \label{sec:simplified}
-\todo{Tuấn}{Material plus one piece-square table per piece, by Tomasz Michniewski
-\cite{cpw-simplified}. Explain the rules behind the values ($B > N > 3P$, $B + N = R + 1.5P$,
-$Q + P = 2R$), show one table (the knight) as a figure or heat map, the two king tables and
-the endgame rule. Explain \code{square XOR 56} \cite{cpw-flip}.}
+The Simplified Evaluation Function of Tomasz Michniewski \cite{cpw-simplified} adds one
+piece-square table per piece to the material: a bonus or penalty, in centipawns, for each square
+the piece stands on. Its piece values follow three rules: a bishop is worth a little more than a
+knight, and a minor piece more than three pawns ($B > N > 3P$: $330 > 320 > 300$); a bishop and a
+knight are worth a rook and one and a half pawns ($B + N = R + 1.5P$: $650 = 500 + 150$); and a
+queen and a pawn are worth two rooks ($Q + P = 2R$: $1000 = 1000$). The rules stop the engine
+from making bad trades, such as giving two minor pieces for a rook and a pawn.
+
+The tables encode simple chess advice. Figure~\ref{fig:knight-pst} shows the knight table: a
+knight in the centre attacks up to eight squares and gets $+20$, while a knight in a corner
+attacks only two and gets $-50$. Pawns get a bonus as they advance, and rooks on the seventh
+rank. The king has two tables. In the middlegame it should stay safe behind its pawns after
+castling ($+30$ on g1 or b1) and avoid the centre ($-50$). In the endgame, with few pieces left,
+the king becomes an active piece and the table rewards the centre instead ($+40$). The program
+uses the endgame table when neither side has a queen, or when each side that has a queen has no
+rook and at most one minor piece (\code{is\_endgame()}).
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=0.45\linewidth]{figures/knight_pst.pdf}
+\caption{Knight table of the Simplified evaluation, from White's side (rank~8 on top):
+red is a bonus, blue a penalty.}
+\label{fig:knight-pst}
+\end{figure}
+
+The tables are written as one reads a board, with rank~8 on top, so index~0 is a8. python-chess
+numbers the squares the other way: a1 is 0 and h8 is 63. For a White piece, the index is
+therefore \code{square XOR 56}, which flips the rank and keeps the file: a white knight on g1
+(square 6) reads index $6 \oplus 56 = 62$, the bottom row of the table, $-40$. For a Black piece the
+square is used directly, which mirrors the table from Black's side \cite{cpw-flip}. So one table
+serves both colours, and the evaluation is symmetric: swapping the colours flips the sign of
+the score. The start position scores exactly~0. Against the material evaluation, this small
+change won 66\% of the games with the same search (Experiment~3, Section~\ref{sec:exp3}).
 
 \[
 \mathrm{eval}_{\text{simplified}}(s) = \sum_{p \,\in\, \text{white}} \bigl(V(p) + \mathrm{PST}_p[\,\mathrm{sq}(p) \oplus 56\,]\bigr)

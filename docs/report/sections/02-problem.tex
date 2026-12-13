@@ -32,16 +32,50 @@ games against a person and against each other.}
 \end{table}
 
 \subsection{Formulation as a game-search problem}
-\todo{Tuấn}{Give the six parts of a game from AIMA chapter 5 \cite{aima} and the course
-slides \cite{slides}, each with its meaning in chess:
-initial state $S_0$, \textsc{Player}$(s)$, \textsc{Actions}$(s)$, \textsc{Result}$(s,a)$,
-\textsc{Terminal-Test}$(s)$, \textsc{Utility}$(s,p)$. Say which python-chess function gives
-each one, and how mate is scored: a mate found at ply $p$ scores $\mathit{MATE} - p$ with
-$\mathit{MATE} = 100\,000$, so the engine prefers the fastest mate.}
+We formulate chess as a game-search problem with the six parts of a game of AIMA chapter~5
+\cite{aima} and the course slides \cite{slides}. Table~\ref{tab:formulation} gives the meaning of
+each part in chess and the python-chess function \cite{pychess} that computes it.
+
+\begin{table}[ht]
+\centering
+\caption{Chess as a game-search problem}
+\label{tab:formulation}
+\begin{tabularx}{\linewidth}{l X l}
+\toprule
+\textbf{Part} & \textbf{Meaning in chess} & \textbf{In our code} \\
+\midrule
+$S_0$ & The start position, or any position given as a FEN string & \code{chess.Board(fen)} \\
+\textsc{Player}$(s)$ & The side to move: White or Black & \code{board.turn} \\
+\textsc{Actions}$(s)$ & The legal moves in $s$ & \code{board.legal\_moves} \\
+\textsc{Result}$(s,a)$ & The position after move $a$ & \code{board.push(a)} \\
+\textsc{Terminal-Test}$(s)$ & Checkmate or a draw (stalemate, insufficient material, 75-move rule,
+  fivefold repetition) & \code{is\_terminal()} \\
+\textsc{Utility}$(s,p)$ & Win, loss or draw for player $p$ & \code{terminal\_score()} \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\code{board.push(a)} changes the board in place, and \code{board.pop()} takes the move back, so
+the search walks the tree on one board. \code{is\_terminal()} and \code{terminal\_score()} are
+in \code{game/interface.py} and are shared by Levels 2 to~4. Inside the search,
+\code{is\_terminal()} also counts a position that already appeared as a draw (Section~\ref{sec:level3}).
+The utility is from White's side: a draw scores 0, and a checkmate found at ply $p$ (half-moves
+from the root) scores $\mathit{MATE} - p$ for the winner, with $\mathit{MATE} = 100\,000$. A
+mate found sooner has a larger score, so the engine prefers the fastest mate, and when it is
+lost it prefers the longest defence.
 
 \subsection{Model}
-\todo{Tuấn}{Chess is a two-player, zero-sum, deterministic game with perfect information.
-The model is the game tree: nodes are positions, edges are moves. Give the size: branching
-factor $b \approx 35$, so a full tree of depth $d$ has about $b^d$ positions. Explain why we
-cannot search to the end and need a depth limit plus a heuristic evaluation
-(Section~\ref{sec:heuristic}).}
+Chess is a two-player, zero-sum, deterministic game with perfect information \cite{aima}:
+one player's win is the other player's loss, there is no chance, and both players see the whole
+board. Such a game is modelled as a game tree. Each node is a position and each edge is a move;
+the root is the current position, and the levels of the tree alternate between White and Black.
+
+The tree grows very fast. A chess position has about 35 legal moves on average
+\cite{cpw-branching}; our 50 test positions have 27.6 on average, fewer because many of them are
+endgames (Section~\ref{sec:exp2}). A full tree of depth $d$ has about $b^d$ positions: with
+$b = 27.6$ and $d = 4$ half-moves, $27.6^4 \approx 580\,000$, and plain minimax indeed searched
+504\,916 positions at depth~4 in Experiment~2. A whole game lasts dozens of moves, and Shannon
+estimated the number of possible games at about $10^{120}$ \cite{shannon}. So no program can
+search to the end of the game. Like every chess program, our engines search only to a depth
+limit, and at the limit they estimate the position with a heuristic evaluation function
+(Section~\ref{sec:heuristic}).
