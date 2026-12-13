@@ -52,6 +52,40 @@ not check it), undo, threefold repetition and the 50-move rule checked by our ow
 export.}
 
 \subsection{User interface}
-\todo{Yanis}{Screens and features: choosing the level and colour, move highlighting,
-promotion menu, evaluation bar, the panel with depth and positions searched. Add one screenshot
-(\code{figures/ui.png}).}
+The application is a single window written with Pygame~\cite{pygame}
+(\code{python -m ui.app}, Figure~\ref{fig:ui}). The board is on the left and a control panel on
+the right. The \emph{White} and \emph{Black} buttons each cycle through \emph{Human} and the four
+levels, from \emph{Level 1 -- Easy} to \emph{Level 4 -- Master}, so the player chooses both the
+level and the colour, and can also let two levels play each other. The menu is filled from the
+shared engine interface: every module in \code{engine/} with a \code{search()} function appears
+in it, so a level shows up as soon as it is merged. A third button sets the thinking time of the
+engines (1, 2 or 5 seconds per move). The engine searches in a background thread on a copy of
+the board, so the window never freezes, and its answer is ignored if the player presses
+\emph{New game} or \emph{Undo} in the meantime.
+
+A move is made by clicking a piece and then a target square, or by dragging the piece. The
+selected piece and the last move are highlighted, legal moves are shown as dots (rings for
+captures), and a king in check gets a red glow. The moves are checked by the shared \code{Game}
+class, which uses python-chess~\cite{pychess}. When a pawn reaches the last rank, a small menu
+lets the player choose a queen, rook, bishop or knight.
+
+The bar on the left of the board shows the score of the last engine move, from White's point of
+view: White's share of the bar is $0.5 + 0.5\tanh(s/400)$, where $s$ is the score in centipawns,
+and a forced mate is shown as ``M$n$''. Because the engine's score belongs to the position before
+its move, a mate score is moved one ply closer once the move is played. Under the buttons, the
+panel shows the last engine move with its search depth, the number of positions searched, the
+time taken and the score, then the pieces each side has captured with the material lead, and the
+list of moves. Small extras make the demo easier to follow: a sound for each kind of move, a short
+slide animation, an end-of-game screen, four board themes, \emph{Undo} and \emph{Flip}. Finally,
+\code{python -m ui.app --fen "<FEN>"} starts from a chosen position, which we use for the demo
+cases (Section~\ref{sec:demo}).
+
+\begin{figure}[ht]
+\centering
+\IfFileExists{figures/ui.png}{\includegraphics[width=0.85\linewidth]{figures/ui.png}}{%
+\missing{figures/ui.png}{screenshot of the app}}
+\caption{The application: a human (White) plays against Level 4 (Black). The selected knight
+shows its legal moves, the last move is highlighted, and the panel shows the depth, the number of
+positions searched and the score of Level 4's last move. The evaluation bar is on the left.}
+\label{fig:ui}
+\end{figure}

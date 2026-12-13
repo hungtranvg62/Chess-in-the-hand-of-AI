@@ -10,8 +10,36 @@ recording of the demo and say how to run each case (Appendix~\ref{app:run}).}
 \noindent\textbf{Video:} \todoinline{Hưng}{link to the screen recording}
 
 \subsection{The application}
-\todo{Yanis}{Two or three screenshots of the app: the level menu, a game in progress with the
-evaluation bar and the search panel, and the end of a game. Save them in \code{figures/}.}
+All the cases below are played in the application described in Section~\ref{sec:architecture}.
+Figure~\ref{fig:demo-app} shows its three main moments. At the start (a), the \emph{White} and
+\emph{Black} buttons choose who plays each side: \emph{Human} or one of the four levels. During a
+game (b), here Level 4 against Level 3, the status line shows which engine is thinking, the panel
+shows the depth, the number of positions searched and the score of the last move, and the bar on
+the left follows the evaluation. At the end (c), a result screen gives the winner and the reason;
+a click on the board hides it to look at the final position.
+
+\begin{figure}[ht]
+\centering
+\begin{minipage}{0.49\linewidth}\centering
+\IfFileExists{figures/ui_menu.png}{\includegraphics[width=\linewidth]{figures/ui_menu.png}}{%
+\missing{figures/ui_menu.png}{screenshot of the start screen}}\\[2pt]
+\small (a) Start: choosing the players
+\end{minipage}\hfill
+\begin{minipage}{0.49\linewidth}\centering
+\IfFileExists{figures/ui_game.png}{\includegraphics[width=\linewidth]{figures/ui_game.png}}{%
+\missing{figures/ui_game.png}{screenshot of a game in progress}}\\[2pt]
+\small (b) Level 4 against Level 3
+\end{minipage}\\[8pt]
+\begin{minipage}{0.49\linewidth}\centering
+\IfFileExists{figures/ui_end.png}{\includegraphics[width=\linewidth]{figures/ui_end.png}}{%
+\missing{figures/ui_end.png}{screenshot of the end of a game}}\\[2pt]
+\small (c) End of the game
+\end{minipage}
+\caption{The application during the demo: (a) the start screen, where the \emph{White} and
+\emph{Black} buttons choose a human or a level; (b) a game between two engines, with the
+evaluation bar and the search panel; (c) the end of the game, with the result screen.}
+\label{fig:demo-app}
+\end{figure}
 
 \subsection{AI against a human}
 \begin{table}[ht]
