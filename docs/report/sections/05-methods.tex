@@ -85,9 +85,22 @@ function MINIMAX(board, depth, maximizing, ply)
 \label{sec:level3}
 
 \subsubsection{Alpha-beta in negamax form}
-\todo{Harry}{Our code uses the negamax form (\code{engine/alphabeta.py}):
-\code{score = -search(..., -beta, -alpha)}. Explain why the result equals minimax
-(checked by Experiment~1).}
+Algorithm~3 is written like the lecture, with separate MAX and MIN branches. The code of
+Level~3, in \code{engine/alphabeta.py}, uses the shorter negamax form \cite{cpw-negamax}: one function
+returns the score from the point of view of the side to move, and the score of a child is
+negated, with the window negated and swapped:
+\[
+  \text{score} = -\,\textsc{Search}(\text{child},\ \text{depth}-1,\ -\beta,\ -\alpha).
+\]
+This is the same algorithm, because chess is zero-sum: a position worth $v$ for one side is
+worth $-v$ for the other, and $\max(a, b) = -\min(-a, -b)$. The two branches of Algorithm~3
+become one, and so do the two cut-off tests (\code{alpha >= beta}). At depth~0 the Simplified
+evaluation, which is from White's point of view, is negated when Black is to move. The root
+(\code{\_search\_root}) is the same loop, but it also keeps the best move, not only the score.
+
+Since a cut-off only skips moves that cannot change the result
+(Section~\ref{sec:background}), the score at the root is exactly the minimax score at the same
+depth. Experiment~1 (Section~\ref{sec:exp1}) checks this on 50 positions at depths 1 to~4.
 
 \begin{pseudocode}{Algorithm 3: Alpha-beta pruning (Level 3)}
 function ALPHA-BETA(board, depth, alpha, beta, maximizing, ply)
@@ -118,10 +131,26 @@ function ALPHA-BETA(board, depth, alpha, beta, maximizing, ply)
 \end{pseudocode}
 
 \subsubsection{Move ordering (MVV-LVA)}
-\todo{Harry}{The order: best move of the previous depth, then captures by MVV-LVA
-(Most Valuable Victim, Least Valuable Attacker) \cite{cpw-ordering}, then promotions, then
-quiet moves. Why checks are not tried first (\code{gives\_check} is slow in Python; give the
-measured number).}
+Alpha-beta cuts the most when the best move comes first (Section~\ref{sec:background}). So
+before a position is searched, its legal moves are sorted by the score of Algorithm~4, highest
+first (\code{engine/ordering.py}):
+\begin{enumerate}
+  \item the best move of the previous depth of iterative deepening (at the root only);
+  \item captures, by MVV-LVA (Most Valuable Victim, Least Valuable Attacker)
+        \cite{cpw-ordering}: the most valuable victim first and, for the same victim, the
+        least valuable attacker first ($10 \times \text{victim} - \text{attacker}$), so
+        ``pawn takes queen'' comes before ``queen takes pawn''. A capture by a cheap piece is
+        rarely a bad move, so it often refutes the opponent's last move and causes a cut-off;
+  \item promotions (a capture that promotes gets both bonuses);
+  \item quiet moves, in the order given by python-chess.
+\end{enumerate}
+Inside the tree the order has no memory of earlier searches: Level~3 has no transposition
+table, no killer moves and no history heuristic \cite{schaeffer}.
+
+Checks are not tried first, although they also cause many cut-offs. The test
+\code{board.gives\_check()} of python-chess costs 17.1\,\textmu s per move on our test laptop, so about
+0.5\,ms for the 27.6 legal moves of an average test position, a cost paid again in every
+position that is searched. So checks stay with the quiet moves.
 
 \begin{pseudocode}{Algorithm 4: Move ordering with MVV-LVA}
 VALUE = {pawn: 1, knight: 3, bishop: 3, rook: 5, queen: 9, king: 0}
@@ -140,9 +169,28 @@ function ORDER-MOVES(board, firstMove)
 \end{pseudocode}
 
 \subsubsection{Iterative deepening}
-\todo{Harry}{Search depth 1, 2, 3, \dots{} until the limit; keep the move of the last finished
-depth \cite{slate,cpw-id}. Explain the node budget used in the experiments
-(Section~\ref{sec:setup}) and why the engine searches on a copy of the board.}
+Level~3 does not search one fixed depth. Like Chess~4.5 \cite{slate,cpw-id}, it searches
+depth~1, then 2, then 3, and so on, until its limit is reached (Algorithm~5). Each finished
+depth gives a best move. If the limit stops a depth in the middle, that depth is thrown away
+and the move of the last finished depth is played, so the engine always has a move ready. The
+shallow searches cost little, because each new depth costs about $b^*$ times more than the
+one before (Section~\ref{sec:exp2}), and they help: the best move of depth $d$ is searched
+first at depth $d + 1$, which gives the root a good move order.
+
+The loop stops in three cases: a depth was cut by the limit; a mate was found (a deeper
+search cannot find a better result); or more than half of the budget is already used after a
+finished depth, since the next depth would cost several times more and would almost surely not
+finish (\code{Limits.deeper\_ok}). In the game the limit is a time per move. In the
+experiments it is a \emph{node budget}: 26\,000 positions per move for Level~3, about 2\,s
+on the test laptop (Table~\ref{tab:limits}). Positions searched do not depend on the speed of
+the computer, so every run gives the same games (Section~\ref{sec:setup}).
+
+The engine always searches on a copy of the board (\code{board.copy()}). When the limit is
+reached, the search is stopped by an exception (\code{SearchTimeout}) raised deep inside the
+recursion, so the moves pushed on the way down are never popped. On a copy this does not
+matter; on the real game board it would leave a wrong position. For the same reason, the
+side to move is read before the search starts. The copy also makes sure that an engine can
+never change the game by mistake.
 
 \begin{pseudocode}{Algorithm 5: Iterative deepening}
 function ITERATIVE-DEEPENING(board, limits)
@@ -242,6 +290,22 @@ function NEGAMAX-TT(board, depth, alpha, beta, ply)
 
 % ---------------------------------------------------------------------
 \subsection{Special cases}
-\todo{Harry}{Checkmate scores $-(\mathit{MATE} - \mathit{ply})$, so a faster mate is better;
-stalemate and draw rules give 0; a repeated position inside the search counts as a draw;
-a mate found stops iterative deepening early.}
+Terminal positions are scored exactly, before the depth test. The rules are shared by
+Levels 2, 3 and~4 (\code{game/interface.py}):
+\begin{itemize}
+  \item \textbf{Checkmate:} the side to move is mated and scores $-(\mathit{MATE} - \mathit{ply})$,
+        where $\mathit{MATE} = 100\,000$ and $\mathit{ply}$ is the distance from the root. A
+        shorter mate has a larger value, so the engine plays the fastest mate and, when it is
+        lost, the longest defence.
+  \item \textbf{Draws:} stalemate, insufficient material, the 75-move rule and fivefold
+        repetition score~0.
+  \item \textbf{Repetition inside the search:} a position that already appeared, in the game
+        or in the current line, counts as a draw (\code{board.is\_repetition(2)}). This is
+        not done at the root, which must still return a move. Without this rule the engine
+        could repeat moves in a won position, or miss that the opponent can force a draw by
+        repetition. python-chess's \code{is\_game\_over()} only sees fivefold repetition, and
+        \code{can\_claim\_draw()} is too slow to call in every position.
+  \item \textbf{Mate found:} when the root score is a mate score
+        ($|\text{score}| \geq \mathit{MATE} - 100$), iterative deepening stops: a deeper
+        search cannot find a better result.
+\end{itemize}

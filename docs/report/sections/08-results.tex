@@ -13,8 +13,14 @@ to the research question.}
 \subsection{Experiment 1: alpha-beta gives the same result as minimax}
 \label{sec:exp1}
 \resulttable{exp12_nodes}{exp1_same_score}
-\todo{Harry}{The share of positions where both give the same score must be 100\%. If a move
-differs, explain that two moves had the same score.}
+Table~\ref{tab:exp12_nodes:exp1_same_score} shows that the three alpha-beta searches return
+exactly the minimax score in all 50 positions at every depth from 1 to~4: 600 comparisons out
+of 600 (100\%). The move was also the same everywhere except in one case: position
+\code{middlegame-08} at depth~1, where minimax plays Qxf6 and alpha-beta with ordering plays
+exd4. Both moves have the same score ($-245$). When several moves are equally good, each search
+keeps the first one it meets, and move ordering changes which one comes first. This is
+expected: alpha-beta guarantees the minimax value, not the same choice between equal moves.
+So the pruning and the negamax form of Level~3 are correct (research question~1).
 
 \FloatBarrier   % keep the tables of the experiment above in its own subsection
 % ---------------------------------------------------------------------
@@ -24,9 +30,37 @@ differs, explain that two moves had the same score.}
 \resultfig{exp12_nodes}{nodes_vs_depth}{Positions searched per depth (log scale). Lower is better.}
 \resultfig{exp12_nodes}{branching_factor}{Effective branching factor $b^*$ at the deepest
 depth. Lower means a more efficient search.}
-\todo{Harry}{How many times fewer positions alpha-beta searches, and how much move ordering adds.
-Compare $b^*$ with the theory: about 35 for minimax and close to $\sqrt{35} \approx 6$ for
-perfect ordering \cite{knuth}.}
+\paragraph{Pruning.} Alpha-beta without ordering searches 18\,289 positions at depth~4
+(geometric mean), and minimax 504\,916: 28 times fewer (3.6\%). The saving grows with
+the depth (32\% of minimax at depth~2, 13\% at depth~3, 3.6\% at depth~4,
+Figure~\ref{fig:exp12_nodes:nodes_vs_depth}), because each cut-off removes a whole subtree,
+and these subtrees get bigger with depth.
+
+\paragraph{Move ordering.} MVV-LVA divides the number of positions by 3.4 again: 5\,408 at
+depth~4, 1.1\% of minimax, or 93 times fewer. Over the 50 positions, ordered alpha-beta searched
+between 10 and 845 times fewer positions than minimax (median 79). The time follows the
+positions: at depth~4 the mean time is 59.3\,s for minimax, 2.86\,s for alpha-beta, 0.68\,s with
+ordering and 0.61\,s with the transposition table, so ordered alpha-beta is 87 times faster
+than minimax. The transposition table (a small one written only for this experiment, empty at
+the start of each search) saves only 7\% more positions at depth~4: at such a small depth few
+positions are reached twice. Level~3 therefore does without one (Section~\ref{sec:tt}).
+
+\paragraph{Effective branching factor and theory.} At depth~1, $b^*$ is the number of legal
+moves: 27.6 on average in our 50 positions, fewer than the usual 35 \cite{cpw-branching},
+partly because 15 of them are endgames, with few pieces left. Minimax keeps $b^* = 27.2$ at depth~4, close to the
+number of moves, as expected since it prunes nothing. With perfect ordering, alpha-beta would
+get close to $\sqrt{27.6} \approx 5.3$ \cite{knuth}
+(Figure~\ref{fig:exp12_nodes:branching_factor}). Alpha-beta without ordering reaches 11.9, and
+with MVV-LVA 8.5: a large step towards the ideal, but not perfect ordering. MVV-LVA only sorts
+the captures; it knows nothing about the best quiet move, and only the root uses the best move
+of the previous depth.
+
+In practice this is what lets Level~3 search deeper than Level~2 in the same time. With its
+budget of 26\,000 positions, Level~3 reached a median depth of 4 in the puzzles of
+Experiment~5, while Level~2 needed 50\,150 positions on average for its fixed depth of~3
+(Table~\ref{tab:exp5_puzzles:puzzles}). Each technique answers research question~2 with a
+clear gain: pruning gives the most, ordering multiplies it, and a transposition table adds
+little at these depths.
 
 \FloatBarrier   % keep the tables of the experiment above in its own subsection
 % ---------------------------------------------------------------------
@@ -57,8 +91,35 @@ gaps with their intervals. Link the depth chart to Experiment~2.}
 \resulttable{exp5_puzzles}{puzzles}
 \resultfig{exp5_puzzles}{solve_rate}{Experiment 5: share of the 50 WAC puzzles solved, with 95\%
 Wilson intervals.}
-\todo{Harry}{Solve rate per level. Show one puzzle that Level 4 solves and Level 3 misses,
-and explain why (often quiescence).}
+The puzzles are the first 50 positions (WAC.001 to WAC.050) of ``Win at Chess''
+\cite{wac}, taken unchanged from the revised file \code{tests/wacnew.epd} of the Arasan chess
+engine, last changed in commit 207a883 (13 May 2013) \cite{arasan}. A puzzle is solved when
+the move played is one of the best moves given in the file. The levels solve 10, 27, 29 and
+40 puzzles out of 50 (20\%, 54\%, 58\% and 80\%,
+Table~\ref{tab:exp5_puzzles:puzzles} and Figure~\ref{fig:exp5_puzzles:solve_rate}). Each level
+solves more than the level below, so the answer to research question~5 is yes, with one
+caveat: with only 50 puzzles, the 95\% intervals of Level~2 (40--67\%) and Level~3 (44--71\%)
+overlap a lot, so this gap is not significant. The jump to Level~4 is clearer (67--89\%). Every
+puzzle solved by Level~3 is also solved by Level~4, which solves 11 more.
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=0.42\linewidth]{figures/wac013.pdf}
+\caption{Puzzle WAC.013, White to move. The solution is Qxf8+ Kxf8 Nd7+, a fork of the king
+and the queen on e5.}
+\label{fig:wac013}
+\end{figure}
+
+Puzzle WAC.013 (Figure~\ref{fig:wac013}) shows the main difference. With the same node
+budgets as in the tournaments, Level~3 plays Qg1 (score $-380$), while Level~4 plays Qxf8+,
+with the line Qxf8+ Kxf8 Nd7+ Ke7 Nxe5 (score $+163$). White gives the queen for a rook, and
+gets it back because the knight check on d7 also attacks the black queen on e5. Level~3 reaches
+depth~4, so its search ends after Nd7+ Ke7: it evaluates a position where White is a queen
+for a rook down, and does not see that the queen on e5 can now be taken. This is the horizon
+effect \cite{cpw-qs}: the capture that decides the line is one move beyond the search depth.
+Level~4 does not stop there. Its quiescence search (Section~\ref{sec:level4}) keeps searching
+captures, finds Nxe5 and gets the right score. Level~1 also plays Qxf8+, but only because it
+wins a rook one half-move ahead: it sees neither the recapture nor the fork.
 
 \FloatBarrier   % keep the tables of the experiment above in its own subsection
 % ---------------------------------------------------------------------
@@ -68,5 +129,28 @@ and explain why (often quiescence).}
 \resultfig{exp6_level4_parts}{elo}{Experiment 6: score of each Level 4 version against
 Level 3, as an Elo difference with 95\% intervals.}
 \resulttable{exp6_level4_puzzles}{puzzles}
-\todo{Harry}{The jump from Level 3 to Level 4: how much comes from quiescence search and how much
-from PeSTO. The versions are written by Hưng; name them here.}
+To find where the jump from Level~3 to Level~4 comes from, Hưng wrote two versions in between:
+\code{engine/alphabeta\_quiescence.py} (``Level~3 + quiescence'', the code of Level~4 with the
+Simplified evaluation of Level~3) and \code{engine/alphabeta\_pesto.py} (``Level~3 + PeSTO'',
+the code of Level~3 with the PeSTO evaluation of Level~4). Each version plays 50 games against
+Level~3 (25 openings, both colours), with the node budget of the code it comes from: 26\,000
+positions without quiescence and 40\,000 with it, so about the same time per move (2\,s). The
+table gives the score from Level~3's side: 9\% for Level~3 means the version scored 91\%.
+
+Quiescence search gives most of the gain. Level~3 + quiescence scores 91\% against Level~3
+(43 wins, 5 draws, 2 losses), an Elo difference of $+402$ (95\% interval $+292$ to $+650$).
+Level~3 + PeSTO scores 59\% (26 wins, 7 draws, 17 losses), $+63$ Elo ($-26$ to $+162$): the
+interval contains 0, so 50 games cannot show that PeSTO alone helps. Level~4, with both parts,
+scores 97\% (48 wins, 1 draw, 1 loss), $+604$ Elo; the upper bound of its interval is infinite,
+because a score this close to 100\% cannot be bounded from above with 50 games
+(Figure~\ref{fig:exp6_level4_parts:elo}). The puzzles agree
+(Table~\ref{tab:exp6_level4_puzzles:puzzles}): Level~3 solves 58\%, + PeSTO 64\%,
++ quiescence 76\% and Level~4 80\%.
+
+So about two thirds of Level~4's Elo gain over Level~3 (402 of 604) and most of its extra
+puzzles come from quiescence search; PeSTO adds a smaller part on top. This matches
+Experiment~5: the main weakness of Level~3 is the horizon effect, which loses material at once
+in tactical positions, and a better evaluation cannot fix a score that is wrong because a
+capture is still pending. The gain does not come from a deeper search: Level~4 reaches a
+slightly lower median depth than Level~3 (3.78 against 4.29), because many of its positions are
+spent in quiescence (research question~6).

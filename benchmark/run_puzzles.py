@@ -7,7 +7,8 @@ best moves (bm) given in the EPD file.
 Puzzle file: data/wac.epd = WAC.001 to WAC.050, the first 50 lines, unchanged, of
 "wacnew.epd" (Win At Chess, revised version with some extra accepted moves) from the Arasan
 chess engine repository: https://github.com/jdart1/arasan-chess/blob/master/tests/wacnew.epd
-(commit 99b7d6a, 2026-12-11). Original test suite: Fred Reinfeld, "Win at Chess" (1958).
+(the file last changed in Arasan commit 207a883, 2013-05-13).
+Original test suite: Fred Reinfeld, "Win at Chess" (1958).
 
 Usage (from the repository root):
 
