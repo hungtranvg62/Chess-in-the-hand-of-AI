@@ -8,7 +8,7 @@ The kind of each CSV file is found from its columns (formats on the task page):
     game, opening_id, opening, white, black, result, reason, plies, white_depth, ...
 - nodes (Experiments 1, 2), written by run_nodes.py:
     position_id, fen, algorithm, depth, score, move, nodes, time
-- puzzles (Experiment 5), written by run_puzzles.py:
+- puzzles (Experiments 5 and 6), written by run_puzzles.py:
     puzzle_id, engine, node_limit, best_moves, move_played, solved, depth, nodes, time
 
 Usage:
@@ -435,7 +435,7 @@ def analyze_nodes(frame: pd.DataFrame, folder: Path) -> list[str]:
             f"{sorted(int(d) for d in frame['depth'].unique())}"]
 
 
-# --- puzzles: Experiment 5 ---
+# --- puzzles: Experiments 5 and 6 ---
 
 def analyze_puzzles(frame: pd.DataFrame, folder: Path) -> list[str]:
     frame = frame.assign(solved=frame["solved"].map(as_bool))
@@ -454,7 +454,8 @@ def analyze_puzzles(frame: pd.DataFrame, folder: Path) -> list[str]:
                 row[title] = round(float(value), 2)
         rows.append(row)
     table = pd.DataFrame(rows)
-    save_table(table, folder, "puzzles", "Experiment 5: WAC puzzles solved per engine (95% CI)")
+    # No experiment number in the caption: Experiments 5 and 6 both use this table.
+    save_table(table, folder, "puzzles", "WAC puzzles solved per engine (95% CI)")
     percent = list(table["Solved %"])
     errors = [[p - lo for p, lo in zip(percent, table["CI low %"])],
               [hi - p for p, hi in zip(percent, table["CI high %"])]]
