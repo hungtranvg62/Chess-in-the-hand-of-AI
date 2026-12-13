@@ -55,8 +55,25 @@ function GREEDY(board)
 % ---------------------------------------------------------------------
 \subsection{Level 2 (Medium): minimax}
 \label{sec:level2}
-\todo{Tuấn}{Depth 3, the Simplified evaluation, how mate and draws are scored, and the cost
-$O(b^d)$. Use the small example tree from Section~\ref{sec:background}.}
+Level~2 (\code{engine/minimax.py}) is the minimax of Algorithm~2 with a fixed depth of 3
+half-moves and the Simplified evaluation (Section~\ref{sec:simplified}). White is MAX and Black is
+MIN, as in the example tree of Figure~\ref{fig:minimax-tree}, so all scores are from White's side,
+the same side as the evaluation. At the root, Level~2 searches every legal move and keeps the best
+one for the side to move. The root counts as one position in the statistics, as in the other
+levels.
+
+Terminal positions are scored before the depth test, with the shared rules of
+\code{game/interface.py}: a checkmate at ply $p$ scores $\pm(\mathit{MATE} - p)$, so Level~2 plays
+the fastest mate; stalemate, insufficient material, the 75-move rule, fivefold repetition and a
+position repeated in the current line score~0.
+
+Minimax costs $O(b^d)$. At depth~3, Level~2 searched 39\,874 positions per move on average in the
+tournament of Experiment~4 (4.4\,s per move, Table~\ref{tab:exp4_levels:engines}). One more
+half-move is too much: at depth~4, minimax searches 504\,916 positions (Experiment~2) and takes
+59.3\,s per move. This is why Level~2 stays at depth~3, and why Level~3 adds alpha-beta pruning
+(Section~\ref{sec:level3}). Level~2 is also the reference for the other searches: its unit tests
+compare its score with a plain minimax written separately (\code{tests/test\_minimax.py}), and
+Experiment~1 checks that alpha-beta gives the same scores as Level~2.
 
 \begin{pseudocode}{Algorithm 2: Minimax (Level 2)}
 function MINIMAX(board, depth, maximizing, ply)

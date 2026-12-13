@@ -3,10 +3,44 @@
 \label{sec:background}
 
 \subsection{Minimax and negamax}
-\todo{Tuấn}{Minimax as in the slides \cite{slides} and AIMA \cite{aima}: MAX picks the
-highest value, MIN the lowest. Then negamax, the shorter form we use in the code:
-$\text{value}(s) = \max_a -\text{value}(\textsc{Result}(s,a))$ \cite{cpw-negamax}.
-Cost: $O(b^d)$ positions. A small example tree in a figure would help.}
+Minimax \cite{slides,aima} gives a value to each position of the game tree. The two players are
+MAX and MIN; in our code White is MAX and Black is MIN, so all values are from White's side. A
+terminal position gets its utility, a position at the depth limit gets the evaluation, and the
+other positions get their value from their children:
+\[
+\textsc{Minimax}(s) =
+\begin{cases}
+  \textsc{Utility}(s) \text{ or } \textsc{Eval}(s) & \text{if $s$ is terminal or at the depth limit,} \\
+  \max_{a} \textsc{Minimax}(\textsc{Result}(s,a)) & \text{if \textsc{Player}$(s)$ = MAX,} \\
+  \min_{a} \textsc{Minimax}(\textsc{Result}(s,a)) & \text{if \textsc{Player}$(s)$ = MIN.}
+\end{cases}
+\]
+MAX plays the move that leads to the child with the highest value. Minimax assumes that the
+opponent always plays its best reply: the value is what MAX is sure to get whatever MIN does.
+
+Figure~\ref{fig:minimax-tree} shows a small example tree, the one of the slides and AIMA
+\cite{slides,aima}. Each MIN node takes the lowest value of its leaves (3, 2 and 2), and the
+root takes the highest of these, 3: MAX plays the first move. The same tree is used for
+alpha-beta in the next subsection.
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=0.85\linewidth]{figures/minimax_tree.pdf}
+\caption{Minimax on the example tree: the values go up from the leaves to the root.}
+\label{fig:minimax-tree}
+\end{figure}
+
+Negamax \cite{cpw-negamax} is a shorter form of the same algorithm. Chess is zero-sum, so a
+position worth $v$ for one player is worth $-v$ for the other, and $\max(a, b) = -\min(-a, -b)$.
+If every value is given from the point of view of the side to move, one rule covers both
+players:
+\[
+\textsc{Negamax}(s) = \max_{a} \; -\textsc{Negamax}(\textsc{Result}(s,a)).
+\]
+Levels 3 and~4 use negamax (Section~\ref{sec:level3}); Level~2 keeps the two-branch form of the
+slides. Both forms visit every node of the tree, so minimax costs $O(b^d)$ positions. Since it
+searches depth-first, it needs memory only for the current path and its moves, $O(bd)$
+\cite{aima}.
 
 \subsection{Alpha-beta pruning}
 Alpha-beta pruning \cite{knuth,aima} returns the same value as minimax, but it skips the

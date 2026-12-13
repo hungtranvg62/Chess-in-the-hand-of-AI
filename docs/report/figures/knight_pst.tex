@@ -1,0 +1,93 @@
+% Knight piece-square table of the Simplified evaluation (Section 6.4), as a heat map.
+% Source of figures/knight_pst.pdf; values copied from engine/evaluation/simplified.py.
+% Build: xelatex knight_pst.tex
+\documentclass[border=4pt]{standalone}
+\usepackage{tikz}
+\definecolor{hustred}{HTML}{BE1E2D}
+\definecolor{hustgray}{HTML}{6B6B6B}
+\definecolor{negblue}{HTML}{3B6EA8}
+\begin{document}
+\begin{tikzpicture}[x=9mm,y=9mm,font=\sffamily\small]
+\fill[negblue!55!white] (0,7) rectangle ++(1,1); \node at (0.5,7.5) {-50};
+\fill[negblue!44!white] (1,7) rectangle ++(1,1); \node at (1.5,7.5) {-40};
+\fill[negblue!33!white] (2,7) rectangle ++(1,1); \node at (2.5,7.5) {-30};
+\fill[negblue!33!white] (3,7) rectangle ++(1,1); \node at (3.5,7.5) {-30};
+\fill[negblue!33!white] (4,7) rectangle ++(1,1); \node at (4.5,7.5) {-30};
+\fill[negblue!33!white] (5,7) rectangle ++(1,1); \node at (5.5,7.5) {-30};
+\fill[negblue!44!white] (6,7) rectangle ++(1,1); \node at (6.5,7.5) {-40};
+\fill[negblue!55!white] (7,7) rectangle ++(1,1); \node at (7.5,7.5) {-50};
+\fill[negblue!44!white] (0,6) rectangle ++(1,1); \node at (0.5,6.5) {-40};
+\fill[negblue!22!white] (1,6) rectangle ++(1,1); \node at (1.5,6.5) {-20};
+\fill[hustred!0!white] (2,6) rectangle ++(1,1); \node at (2.5,6.5) {0};
+\fill[hustred!0!white] (3,6) rectangle ++(1,1); \node at (3.5,6.5) {0};
+\fill[hustred!0!white] (4,6) rectangle ++(1,1); \node at (4.5,6.5) {0};
+\fill[hustred!0!white] (5,6) rectangle ++(1,1); \node at (5.5,6.5) {0};
+\fill[negblue!22!white] (6,6) rectangle ++(1,1); \node at (6.5,6.5) {-20};
+\fill[negblue!44!white] (7,6) rectangle ++(1,1); \node at (7.5,6.5) {-40};
+\fill[negblue!33!white] (0,5) rectangle ++(1,1); \node at (0.5,5.5) {-30};
+\fill[hustred!0!white] (1,5) rectangle ++(1,1); \node at (1.5,5.5) {0};
+\fill[hustred!27!white] (2,5) rectangle ++(1,1); \node at (2.5,5.5) {10};
+\fill[hustred!41!white] (3,5) rectangle ++(1,1); \node at (3.5,5.5) {15};
+\fill[hustred!41!white] (4,5) rectangle ++(1,1); \node at (4.5,5.5) {15};
+\fill[hustred!27!white] (5,5) rectangle ++(1,1); \node at (5.5,5.5) {10};
+\fill[hustred!0!white] (6,5) rectangle ++(1,1); \node at (6.5,5.5) {0};
+\fill[negblue!33!white] (7,5) rectangle ++(1,1); \node at (7.5,5.5) {-30};
+\fill[negblue!33!white] (0,4) rectangle ++(1,1); \node at (0.5,4.5) {-30};
+\fill[hustred!13!white] (1,4) rectangle ++(1,1); \node at (1.5,4.5) {5};
+\fill[hustred!41!white] (2,4) rectangle ++(1,1); \node at (2.5,4.5) {15};
+\fill[hustred!55!white] (3,4) rectangle ++(1,1); \node at (3.5,4.5) {20};
+\fill[hustred!55!white] (4,4) rectangle ++(1,1); \node at (4.5,4.5) {20};
+\fill[hustred!41!white] (5,4) rectangle ++(1,1); \node at (5.5,4.5) {15};
+\fill[hustred!13!white] (6,4) rectangle ++(1,1); \node at (6.5,4.5) {5};
+\fill[negblue!33!white] (7,4) rectangle ++(1,1); \node at (7.5,4.5) {-30};
+\fill[negblue!33!white] (0,3) rectangle ++(1,1); \node at (0.5,3.5) {-30};
+\fill[hustred!0!white] (1,3) rectangle ++(1,1); \node at (1.5,3.5) {0};
+\fill[hustred!41!white] (2,3) rectangle ++(1,1); \node at (2.5,3.5) {15};
+\fill[hustred!55!white] (3,3) rectangle ++(1,1); \node at (3.5,3.5) {20};
+\fill[hustred!55!white] (4,3) rectangle ++(1,1); \node at (4.5,3.5) {20};
+\fill[hustred!41!white] (5,3) rectangle ++(1,1); \node at (5.5,3.5) {15};
+\fill[hustred!0!white] (6,3) rectangle ++(1,1); \node at (6.5,3.5) {0};
+\fill[negblue!33!white] (7,3) rectangle ++(1,1); \node at (7.5,3.5) {-30};
+\fill[negblue!33!white] (0,2) rectangle ++(1,1); \node at (0.5,2.5) {-30};
+\fill[hustred!13!white] (1,2) rectangle ++(1,1); \node at (1.5,2.5) {5};
+\fill[hustred!27!white] (2,2) rectangle ++(1,1); \node at (2.5,2.5) {10};
+\fill[hustred!41!white] (3,2) rectangle ++(1,1); \node at (3.5,2.5) {15};
+\fill[hustred!41!white] (4,2) rectangle ++(1,1); \node at (4.5,2.5) {15};
+\fill[hustred!27!white] (5,2) rectangle ++(1,1); \node at (5.5,2.5) {10};
+\fill[hustred!13!white] (6,2) rectangle ++(1,1); \node at (6.5,2.5) {5};
+\fill[negblue!33!white] (7,2) rectangle ++(1,1); \node at (7.5,2.5) {-30};
+\fill[negblue!44!white] (0,1) rectangle ++(1,1); \node at (0.5,1.5) {-40};
+\fill[negblue!22!white] (1,1) rectangle ++(1,1); \node at (1.5,1.5) {-20};
+\fill[hustred!0!white] (2,1) rectangle ++(1,1); \node at (2.5,1.5) {0};
+\fill[hustred!13!white] (3,1) rectangle ++(1,1); \node at (3.5,1.5) {5};
+\fill[hustred!13!white] (4,1) rectangle ++(1,1); \node at (4.5,1.5) {5};
+\fill[hustred!0!white] (5,1) rectangle ++(1,1); \node at (5.5,1.5) {0};
+\fill[negblue!22!white] (6,1) rectangle ++(1,1); \node at (6.5,1.5) {-20};
+\fill[negblue!44!white] (7,1) rectangle ++(1,1); \node at (7.5,1.5) {-40};
+\fill[negblue!55!white] (0,0) rectangle ++(1,1); \node at (0.5,0.5) {-50};
+\fill[negblue!44!white] (1,0) rectangle ++(1,1); \node at (1.5,0.5) {-40};
+\fill[negblue!33!white] (2,0) rectangle ++(1,1); \node at (2.5,0.5) {-30};
+\fill[negblue!33!white] (3,0) rectangle ++(1,1); \node at (3.5,0.5) {-30};
+\fill[negblue!33!white] (4,0) rectangle ++(1,1); \node at (4.5,0.5) {-30};
+\fill[negblue!33!white] (5,0) rectangle ++(1,1); \node at (5.5,0.5) {-30};
+\fill[negblue!44!white] (6,0) rectangle ++(1,1); \node at (6.5,0.5) {-40};
+\fill[negblue!55!white] (7,0) rectangle ++(1,1); \node at (7.5,0.5) {-50};
+\draw[hustgray] (0,0) grid (8,8);
+\node[text=hustgray] at (0.5,-0.35) {a};
+\node[text=hustgray] at (1.5,-0.35) {b};
+\node[text=hustgray] at (2.5,-0.35) {c};
+\node[text=hustgray] at (3.5,-0.35) {d};
+\node[text=hustgray] at (4.5,-0.35) {e};
+\node[text=hustgray] at (5.5,-0.35) {f};
+\node[text=hustgray] at (6.5,-0.35) {g};
+\node[text=hustgray] at (7.5,-0.35) {h};
+\node[text=hustgray] at (-0.35,0.5) {1};
+\node[text=hustgray] at (-0.35,1.5) {2};
+\node[text=hustgray] at (-0.35,2.5) {3};
+\node[text=hustgray] at (-0.35,3.5) {4};
+\node[text=hustgray] at (-0.35,4.5) {5};
+\node[text=hustgray] at (-0.35,5.5) {6};
+\node[text=hustgray] at (-0.35,6.5) {7};
+\node[text=hustgray] at (-0.35,7.5) {8};
+\end{tikzpicture}
+\end{document}
