@@ -87,7 +87,19 @@ lowers it, and with perfect move ordering it gets close to $\sqrt{b}$ \cite{knut
 $b^*$ means a more efficient search.
 
 \subsection{Related work}
-\todo{Hưng}{Short history: Shannon \cite{shannon}, Chess 4.5 and iterative deepening
-\cite{slate}, the history of search enhancements \cite{schaeffer}, modern engines such as
-Stockfish. One paragraph on why we do not use Monte Carlo tree search or neural networks
-(course topic, no training data, time). We compare only with baselines (Section~\ref{sec:setup}).}
+Shannon proposed in 1950 the plan that chess programs still follow: search a tree of moves to a
+limited depth with minimax, and estimate the positions at the end with an evaluation function
+\cite{shannon}. Knuth and Moore analysed alpha-beta pruning and its best case \cite{knuth}. Chess~4.5
+made iterative deepening standard, using each depth to order the moves of the next \cite{slate}, and
+Schaeffer measured how much search enhancements such as transposition tables, killer moves and the
+history heuristic add \cite{schaeffer}. With these ideas and special hardware, Deep Blue beat the
+world champion Garry Kasparov in 1997 \cite{deepblue}. Modern engines such as Stockfish still use
+alpha-beta search, with many more enhancements; since version~12 (2020) Stockfish evaluates
+positions with an efficiently updatable neural network (NNUE) \cite{stockfish}.
+
+AlphaZero took another path: it learns its evaluation and its choice of moves by self-play with a
+neural network, and searches with Monte Carlo tree search instead of alpha-beta \cite{alphazero}. We
+use neither Monte Carlo tree search nor neural networks: the topic of the course is adversarial
+search with minimax and alpha-beta \cite{slides}, we have no training data, and training needs
+computing power and time that we do not have. For the same reason we compare our levels only with
+baselines, not with such engines (Section~\ref{sec:setup}).

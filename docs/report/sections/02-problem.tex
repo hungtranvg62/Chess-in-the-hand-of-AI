@@ -3,12 +3,21 @@
 \label{sec:problem}
 
 \subsection{Problem}
-\todo{Hưng}{In one paragraph: given a chess position, choose a good legal move within a
-limit (time, depth or number of positions searched). The same engines must also play full
-games against a person and against each other.}
+Given a chess position, an engine must choose a good legal move within a limit: a time per move,
+a maximum depth, or a maximum number of positions searched. ``Good'' cannot be measured directly
+in one position, so we measure it in two ways: by games between the engines
+(Experiment~4) and by tactical puzzles with a known best move (Experiment~5). The same engines must
+also play complete games, against a person in the application and against each other in the
+experiments, so they must handle every legal position, including check, promotion and the end of
+the game.
 
 \subsection{Input and output}
-\todo{Hưng}{Describe the interface every engine follows (\code{game/interface.py}).}
+Every engine follows the same interface, defined in \code{game/interface.py}
+(Table~\ref{tab:io}): one function \code{search()} that takes the board and up to three limits and
+returns the chosen move and a dictionary of statistics. The limits can be combined, and the search
+stops at the first one reached. An engine works on a copy of the board, returns no move when the
+game is over, and gives its score in centipawns from White's side. Section~\ref{sec:architecture}
+explains how the application and the experiments use this interface.
 
 \begin{table}[ht]
 \centering

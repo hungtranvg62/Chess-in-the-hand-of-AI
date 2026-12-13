@@ -5,9 +5,14 @@
 \section{Results}
 \label{sec:results}
 
-\todo{Hưng}{Start with a short summary of the main findings (3--4 sentences, with numbers),
-then one subsection per experiment: the table or chart, then what it shows, then the answer
-to the research question.}
+Alpha-beta returned the minimax score in all 600 comparisons, and with move ordering it searched
+93 times fewer positions than minimax at depth~4 and ran 87 times faster (Experiments 1 and~2).
+Every level beat every lower level and the random player: Level~3 scored 85\% against Level~2 and
+Level~4 97\% against Level~3 (Experiment~4), and the share of puzzles solved rose from 20\% for
+Level~1 to 80\% for Level~4 (Experiment~5). With the same search, piece-square tables are worth
+about 100~Elo (Experiment~3), but most of Level~4's strength comes from quiescence search, which
+alone scored 91\% against Level~3 (Experiment~6). Each subsection below gives the table or chart,
+what it shows, and the answer to its research question.
 
 % ---------------------------------------------------------------------
 \subsection{Experiment 1: alpha-beta gives the same result as minimax}

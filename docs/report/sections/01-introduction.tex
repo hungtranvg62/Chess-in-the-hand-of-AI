@@ -3,26 +3,48 @@
 \label{sec:introduction}
 
 \subsection{Motivation}
-\todo{Hưng}{Why chess is a classic test problem for adversarial search (Shannon 1950
-\cite{shannon}; AIMA chapter 5 \cite{aima}). Why we use only classical search and no machine
-learning: the course topic is adversarial search \cite{slides}.}
+Chess has been a test problem for artificial intelligence since Shannon's paper of 1950, which
+proposed to search a tree of moves to a limited depth and to score the positions at the end with
+an evaluation function \cite{shannon}. The rules are exact, the problem is easy to state, and the
+quality of a program can be measured by letting it play. Chess is also the classic example of
+adversarial search: two players, zero-sum, perfect information, and a game tree far too large to
+search completely \cite{aima} (Section~\ref{sec:problem}). This makes it a good project for our
+course, whose topic is adversarial search \cite{slides}. We therefore use only classical search
+(minimax, alpha-beta and their known improvements) with hand-written evaluation functions. The
+strongest programs today also use machine learning (Section~\ref{sec:background}), but this is
+outside the course, and we have neither training data nor the time to train.
 
 \subsection{Goals}
-\todo{Hưng}{The product: a chess app where a person plays against four AI levels
-(Easy, Medium, Hard, Master), and where two AIs can play each other. Each level adds one
-known technique, so the levels also form a step-by-step experiment.}
+Our goal is a chess application where a person plays against four AI levels, Easy, Medium, Hard
+and Master, and where two levels can also play each other. Each level adds one known technique to
+the level before it (Section~\ref{sec:methods}). So the levels are both a product, a choice of
+difficulty for the player, and a step-by-step experiment: comparing two neighbouring levels
+measures what one technique adds.
 
 \subsection{Research questions}
-\todo{Hưng}{List the questions the experiments answer, each with the experiment number:
+The experiments of Section~\ref{sec:results} answer six research questions:
 \begin{itemize}
   \item RQ1: Does alpha-beta return the same result as minimax? (Experiment~1)
   \item RQ2: How many positions does each technique save? (Experiment~2)
   \item RQ3: How much of the playing strength comes from the evaluation function? (Experiment~3)
-  \item RQ4: Is each level stronger than the level below it, and the baselines? (Experiment~4)
+  \item RQ4: Is each level stronger than the level below it, and than the baselines? (Experiment~4)
   \item RQ5: Does each level solve more tactical puzzles? (Experiment~5)
   \item RQ6: Which part of Level~4 causes its jump in strength? (Experiment~6)
-\end{itemize}}
+\end{itemize}
 
 \subsection{Contributions and outline}
-\todo{Hưng}{Short list of what we built (game logic, four engines, three evaluation functions,
-benchmark tools, user interface). Then one sentence per section of this report.}
+We built the game logic on top of python-chess, with draw rules and undo
+(Section~\ref{sec:architecture}); four engines that share one interface (Section~\ref{sec:methods});
+three evaluation functions, material, Simplified and PeSTO (Section~\ref{sec:heuristic}); benchmark
+tools for tournaments, puzzles and node counts, with a script that makes every table and chart of
+this report (Section~\ref{sec:setup}); and a Pygame application (Section~\ref{sec:architecture}).
+
+Section~\ref{sec:problem} states the problem and formulates chess as a game-search problem.
+Section~\ref{sec:background} explains minimax, alpha-beta and the effective branching factor, and
+related work. Section~\ref{sec:architecture} describes the architecture of the code,
+Section~\ref{sec:methods} the four levels and Section~\ref{sec:heuristic} the evaluation functions.
+Section~\ref{sec:setup} gives the data and the setup of the experiments, and
+Section~\ref{sec:results} their results. Section~\ref{sec:demo} shows the demonstration,
+Section~\ref{sec:discussion} discusses the results and their limits, and
+Section~\ref{sec:conclusion} concludes. The appendices give the role of each member and the
+commands to run the code.
