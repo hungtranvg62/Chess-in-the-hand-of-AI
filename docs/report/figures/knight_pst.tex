@@ -72,7 +72,8 @@
 \fill[negblue!33!white] (5,0) rectangle ++(1,1); \node at (5.5,0.5) {-30};
 \fill[negblue!44!white] (6,0) rectangle ++(1,1); \node at (6.5,0.5) {-40};
 \fill[negblue!55!white] (7,0) rectangle ++(1,1); \node at (7.5,0.5) {-50};
-\draw[hustgray] (0,0) grid (8,8);
+\draw[white, line width=0.8pt, step=1] (0,0) grid (8,8);   % cell borders (step=1 = one 9 mm cell)
+\draw[hustgray] (0,0) rectangle (8,8);
 \node[text=hustgray] at (0.5,-0.35) {a};
 \node[text=hustgray] at (1.5,-0.35) {b};
 \node[text=hustgray] at (2.5,-0.35) {c};

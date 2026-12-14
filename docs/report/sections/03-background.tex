@@ -18,17 +18,9 @@ other positions get their value from their children:
 MAX plays the move that leads to the child with the highest value. Minimax assumes that the
 opponent always plays its best reply: the value is what MAX is sure to get whatever MIN does.
 
-Figure~\ref{fig:minimax-tree} shows a small example tree, the one of the slides and AIMA
-\cite{slides,aima}. Each MIN node takes the lowest value of its leaves (3, 2 and 2), and the
-root takes the highest of these, 3: MAX plays the first move. The same tree is used for
-alpha-beta in the next subsection.
-
-\begin{figure}[ht]
-\centering
-\includegraphics[width=0.85\linewidth]{figures/minimax_tree.pdf}
-\caption{Minimax on the example tree: the values go up from the leaves to the root.}
-\label{fig:minimax-tree}
-\end{figure}
+Figure~\ref{fig:alphabeta-tree} (next subsection) shows a small example tree, the one of the
+slides and AIMA \cite{slides,aima}. With minimax, each MIN node takes the lowest value of its
+leaves (3, 2 and 2), and the root takes the highest of these, 3: MAX plays the first move.
 
 Negamax \cite{cpw-negamax} is a shorter form of the same algorithm. Chess is zero-sum, so a
 position worth $v$ for one player is worth $-v$ for the other, and $\max(a, b) = -\min(-a, -b)$.
@@ -91,7 +83,7 @@ Shannon proposed in 1950 the plan that chess programs still follow: search a tre
 limited depth with minimax, and estimate the positions at the end with an evaluation function
 \cite{shannon}. Knuth and Moore analysed alpha-beta pruning and its best case \cite{knuth}. Chess~4.5
 made iterative deepening standard, using each depth to order the moves of the next \cite{slate}, and
-Schaeffer measured how much search enhancements such as transposition tables, killer moves and the
+Schaeffer measured how much search enhancements such as killer moves and the
 history heuristic add \cite{schaeffer}. With these ideas and special hardware, Deep Blue beat the
 world champion Garry Kasparov in 1997 \cite{deepblue}. Modern engines such as Stockfish still use
 alpha-beta search, with many more enhancements; since version~12 (2020) Stockfish evaluates

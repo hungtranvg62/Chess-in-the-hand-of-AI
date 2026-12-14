@@ -20,10 +20,10 @@ one line per game in a CSV file and every move in a PGN file.
 \toprule
 \textbf{Data} & \textbf{What and where from} & \textbf{Size} & \textbf{Used in} \\
 \midrule
-Openings & Short opening lines in SAN, \code{data/openings.txt}; source: Lichess \cite{lichess-openings} & 25 lines lines & Exp.~3, 4, 6 \\
+Openings & Short opening lines in SAN, \code{data/openings.txt}; source: Lichess \cite{lichess-openings} & 25 lines & Exp.~3, 4, 6 \\
 Test positions & Positions for counting searched nodes (\code{run\_nodes.py}) & 50 & Exp.~1, 2 \\
 WAC puzzles & ``Win at Chess'' tactical test suite \cite{wac}, first 50 & 50 & Exp.~5, 6 \\
-Simulated games & Games played by the engines, saved as CSV and PGN & 800 games games & Exp.~3, 4, 6 \\
+Simulated games & Games played by the engines, saved as CSV and PGN & 800 games & Exp.~3, 4, 6 \\
 \bottomrule
 \end{tabularx}
 \end{table}
@@ -37,8 +37,8 @@ an opening may give to one side, and the advantage of moving first.
 
 \subsection{Baselines}
 \label{sec:baselines}
-As the lecturer asked, we compare only with baselines, not with outside engines. The
-\textbf{random player} (\code{engine/random\_player.py}) picks any legal move: it is the floor,
+We compare our levels only with baselines and with each other. The
+\textbf{random player} picks any legal move (\code{engine/random\_player.py}): it is the floor,
 and any engine that searches must beat it, so a loss would point to a bug. \textbf{Level~1}
 (greedy) is the simplest engine that cares about material; it shows what looking further ahead
 adds. For each level, the \textbf{level just below} differs by one technique
@@ -53,8 +53,8 @@ by seconds (Table~\ref{tab:limits}). This has three advantages: the positions se
 depend on the computer, so the results are the same on any laptop; games can run in parallel
 without one game slowing down the search of another; and every game can be replayed exactly. The
 budgets were chosen to give about 2 seconds per move on the reference laptop: in Experiment~4,
-Level~3 took 2.76\,s and Level~4 2.85\,s per move, with 11 games in parallel
-(Table~\ref{tab:exp4_levels:engines}). Level~2 has a fixed depth of~3 instead (4.39\,s per move),
+Level~3 took 2.76\,s and Level~4 2.85\,s per move, with 11 games in parallel.
+Level~2 has a fixed depth of~3 instead (4.39\,s per move),
 and the budget of Level~4 includes its quiescence positions (Section~\ref{sec:level4}).
 
 \begin{table}[ht]
@@ -107,51 +107,13 @@ median depth shows how far each engine looks with its budget.
         deepening runs until the node budget ends (depth 10{,}001 in one game of Experiment~4).
 \end{itemize}
 
-\subsection{Experiments}
-\begin{table}[ht]
-\centering
-\caption{The six experiments. The CSV name is the file in \code{results/} that
-\code{benchmark/analyze.py} reads to make the tables and charts.}
-\label{tab:experiments}
-\small
-\begin{tabularx}{\linewidth}{c >{\raggedright\arraybackslash}p{2.4cm} X l}
-\toprule
-\textbf{\#} & \textbf{Question} & \textbf{Setup} & \textbf{CSV} \\
-\midrule
-1 & Is alpha-beta correct? & Minimax vs alpha-beta, same evaluation, depth 1--4, 50 positions & \code{exp12\_nodes} \\
-2 & How much does each technique save? & Minimax, alpha-beta, alpha-beta + ordering, depth 1--4 & \code{exp12\_nodes} \\
-3 & How much does the evaluation matter? & Level 3 search with material, Simplified, PeSTO; same node budget & \code{exp3\_evaluation} \\
-4 & Is each level stronger? & Random, Levels 1--4: every pair, all openings, both colours & \code{exp4\_levels} \\
-5 & Does each level solve more tactics? & 50 WAC puzzles per level & \code{exp5\_puzzles} \\
-6 & Which part of Level 4 helps? & Level 3, + quiescence, + PeSTO, Level 4: games against Level 3 and puzzles & \code{exp6\_level4\_parts} \\
-\bottomrule
-\end{tabularx}
-\end{table}
-
-\FloatBarrier   % keep the experiments table under its own heading
 \subsection{Hardware and software}
 All final results were measured on one laptop, so their times can be compared: an Intel Core
 i5-11400H at 2.70\,GHz (6 cores, 12 threads) with 16\,GB of RAM, Windows~11, Python~3.13.1 and
 python-chess~1.11.2 \cite{pychess}. Positions searched, scores and moves do not depend on the
 machine, because the experiments use node budgets and a fixed random seed (1); only the times do.
 Several searches ran in parallel, one per worker process, so the times per move were measured
-under that load. Table~\ref{tab:runs} lists the final runs.
+under that load. Each run also saved its exact command, for example
+in \code{results/exp4\_run\_info.txt}.
 
-\begin{table}[ht]
-\centering
-\caption{Final runs on the reference laptop.}
-\label{tab:runs}
-\small
-\begin{tabular}{l l r r}
-\toprule
-\textbf{Experiment} & \textbf{Date} & \textbf{Workers} & \textbf{Wall time} \\
-\midrule
-1--2 (nodes) & 2026-12-12 & 6 & 9.2 min \\
-3 (evaluations, 150 games) & 2026-12-13 & 11 & 48.4 min \\
-4 (levels, 500 games) & 2026-12-12 & 11 & 49.9 min \\
-5 (puzzles) & 2026-12-13 & 6 & 75 s \\
-6 (Level 4 parts, 150 games) & 2026-12-13 & 11 & 46.9 min \\
-6 (Level 4 parts, puzzles) & 2026-12-13 & 6 & 54 s \\
-\bottomrule
-\end{tabular}
-\end{table}
+\FloatBarrier   % keep the experiments table inside this section

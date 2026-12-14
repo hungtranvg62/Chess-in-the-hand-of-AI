@@ -51,8 +51,7 @@
 \titleformat{\subsubsection}{\normalsize\bfseries\color{hustdark}}{\thesubsubsection}{0.8em}{}
 
 % ---------- Header and footer ----------
-% FOOTER: the lecturer asked for the footer of the course template. Replace the two
-% \fancyfoot lines below with the template's footer when we have it.
+% Footer: the university name and the page number.
 \pagestyle{fancy}
 \fancyhf{}
 \fancyhead[L]{\small\color{hustred}Chess in the Hand of AI}
@@ -90,7 +89,7 @@
 \renewcommand{\arraystretch}{1.25}
 
 % TODO boxes: \todo{owner}{what to write}. Turn them all off with \showtodosfalse.
-\newif\ifshowtodos \showtodostrue
+\newif\ifshowtodos \showtodosfalse
 \newcommand{\todo}[2]{\ifshowtodos\par\noindent\fcolorbox{hustgray}{hustpink}{%
   \parbox{\dimexpr\linewidth-2\fboxsep-2\fboxrule}{\small\color{hustdark}%
   \textbf{TODO (#1):} #2}}\par\medskip\fi}
@@ -108,7 +107,7 @@
 \newcommand{\runanalyze}{run the experiment, then \code{python -m benchmark.analyze}}
 % \resultfig{experiment folder}{chart name}{caption}
 \newcommand{\resultfig}[3]{\begin{figure}[ht]\centering
-  \IfFileExists{\analysis/#1/#2.pdf}{\includegraphics[width=0.85\linewidth]{\analysis/#1/#2.pdf}}{\missing{#1/#2.pdf}{\runanalyze}}
+  \IfFileExists{\analysis/#1/#2.pdf}{\includegraphics[width=0.62\linewidth]{\analysis/#1/#2.pdf}}{\missing{#1/#2.pdf}{\runanalyze}}
   \caption{#3}\label{fig:#1:#2}\end{figure}}
 % \resulttable{experiment folder}{table name}  (the .tex file has its own caption and label)
 \newcommand{\resulttable}[2]{\IfFileExists{\analysis/#1/#2.tex}{\input{\analysis/#1/#2.tex}}{\missing{#1/#2.tex}{\runanalyze}}}
@@ -134,7 +133,7 @@
 \vspace{0.4cm}
 {\large A chess app with four AI levels, built only with classical search\par}
 \vspace{0.4cm}
-{\bfseries\large\color{hustdark} Final report\par}
+{\bfseries\large\color{hustdark} Final report \quad$\cdot$\quad Group 8\par}
 \vspace{1.2cm}
 
 {\bfseries\color{hustred} Supervisor\par}
@@ -148,7 +147,7 @@
 \toprule
 \textbf{Name} & \textbf{Student ID} \\
 \midrule
-Trần Vương Hưng (leader) & 20225496 \\
+Trần Vương Hưng & 20225496 \\
 Trần Ngọc Tuấn & 20235568 \\
 LEBON-BARRÉ Dominique Hubert Harry & 20260088S \\
 PLICHON Matthias Eskandar Jacques & 20260096S \\
@@ -160,7 +159,7 @@ BEN SIMON Joseph Yves Yanis & 20260090S \\
 {\color{hustgray} Hanoi, December 2026\par}
 \end{titlepage}
 
-% =====================================================================
+% Second page: the abstract and the app (Figure 1). No table of contents, to save space.
 \begin{abstract}
 \noindent
 This report presents \emph{Chess in the Hand of AI}, a chess application where a person plays
@@ -168,17 +167,24 @@ against four AI levels built only with classical adversarial search. Each level 
 technique: Level~1 is greedy, Level~2 uses minimax at depth~3, Level~3 alpha-beta with move ordering
 and iterative deepening, and Level~4 adds quiescence search and the tapered PeSTO evaluation. All
 levels share one engine interface, used by the Pygame application and by our experiment scripts.
-In six experiments, alpha-beta returned the minimax score in all 600 comparisons while searching
+In six experiments, alpha-beta returned the minimax score in all 400 comparisons while searching
 93 times fewer positions at depth~4; every level beat every lower level and a random player in 500
 games, and Level~4 scored 97\% against Level~3; the levels solved 20\%, 54\%, 58\% and 80\% of 50
 tactical puzzles; and most of Level~4's strength came from quiescence search. The code is available
 at \url{https://github.com/hungtranvg62/Chess-in-the-hand-of-AI}.
 \end{abstract}
 
-\vspace{0.5cm}
-\setcounter{tocdepth}{2}
-\tableofcontents
-\newpage
+\begin{figure}[h!]
+\centering
+\includegraphics[width=0.9\linewidth]{figures/teaser.pdf}
+\caption{Our application (\code{python -m ui.app}): a human (White) plays against Level~4
+(Black). \textbf{(1)}~Evaluation bar, from White's side (here $+0.1$). \textbf{(2)}~Last move,
+exd5. \textbf{(3)}~The selected knight and its legal moves (dots). \textbf{(4)}~Who plays each
+side, a human or one of the four levels, and the thinking time. \textbf{(5)}~New game, undo,
+flip, board theme and sound. \textbf{(6)}~The last engine move: depth, positions searched, time
+and score. \textbf{(7)}~Captured pieces. \textbf{(8)}~Move list.}
+\label{fig:ui}
+\end{figure}
 
 \input{sections/01-introduction}
 \input{sections/02-problem}
@@ -189,13 +195,9 @@ at \url{https://github.com/hungtranvg62/Chess-in-the-hand-of-AI}.
 \input{sections/07-setup}
 \input{sections/08-results}
 \input{sections/09-demonstration}
-\input{sections/10-discussion}
 \input{sections/11-conclusion}
+\input{sections/A-team}   % Section 11: team roles, before the references
 
 \input{references}
-
-\appendix
-\input{sections/A-team}
-\input{sections/B-how-to-run}
 
 \end{document}

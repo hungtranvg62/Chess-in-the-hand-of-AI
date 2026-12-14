@@ -31,7 +31,7 @@ evaluation function (Section~\ref{sec:heuristic}).
 % ---------------------------------------------------------------------
 \subsection{Level 1 (Easy): greedy search}
 \label{sec:level1}
-Level~1 looks only one half-move ahead (Algorithm~1, \code{engine/greedy.py}). It plays each
+Level~1 looks only one half-move ahead (\code{engine/greedy.py}). It plays each
 legal move on a copy of the board, scores the position after it with the material evaluation
 (Section~\ref{sec:material}), and keeps the move with the best score for the side to move. A
 move that gives checkmate scores $\mathit{MATE} - 1$, more than any material gain, so Level~1
@@ -54,77 +54,31 @@ win. This is on purpose: the plan keeps Level~1 as simple as possible, and the s
 use the full rules for the end of the game (Section~\ref{sec:level3}). In the tournament
 Level~1 beat only the random player (Section~\ref{sec:exp4}).
 
-\begin{pseudocode}{Algorithm 1: Greedy search (Level 1)}
-function GREEDY(board)
-    sign <- +1 if White is to move, else -1      // score from the mover's view
-    bestScore <- -inf
-    bestMoves <- empty list
-    for each move in LEGAL-MOVES(board) do
-        make move
-        if board is checkmate then
-            score <- MATE                        // always play mate in 1
-        else
-            score <- sign * EVALUATE-MATERIAL(board)
-        undo move
-        if score > bestScore then
-            bestScore <- score
-            bestMoves <- [move]
-        else if score = bestScore then
-            add move to bestMoves                // keep all equally good moves
-    return a random move from bestMoves          // random tie-break
-\end{pseudocode}
-
 % ---------------------------------------------------------------------
 \subsection{Level 2 (Medium): minimax}
 \label{sec:level2}
-Level~2 (\code{engine/minimax.py}) is the minimax of Algorithm~2 with a fixed depth of 3
-half-moves and the Simplified evaluation (Section~\ref{sec:simplified}). White is MAX and Black is
-MIN, as in the example tree of Figure~\ref{fig:minimax-tree}, so all scores are from White's side,
-the same side as the evaluation. At the root, Level~2 searches every legal move and keeps the best
-one for the side to move. The root counts as one position in the statistics, as in the other
-levels.
-
-Terminal positions are scored before the depth test, with the shared rules of
-\code{game/interface.py}: a checkmate at ply $p$ scores $\pm(\mathit{MATE} - p)$, so Level~2 plays
-the fastest mate; stalemate, insufficient material, the 75-move rule, fivefold repetition and a
-position repeated in the current line score~0.
+Level~2 (\code{engine/minimax.py}) is the minimax of Section~\ref{sec:background} with a fixed
+depth of 3 half-moves and the Simplified evaluation (Section~\ref{sec:simplified}). White is MAX
+and Black is MIN, as in the example tree of Figure~\ref{fig:alphabeta-tree}, so all scores are
+from White's side, the same side as the evaluation. At the root, Level~2 searches every legal move
+and keeps the best one for the side to move. Terminal positions are scored before the depth test,
+with the rules shared by Levels 2 to~4 (Section~\ref{sec:special}).
 
 Minimax costs $O(b^d)$. At depth~3, Level~2 searched 39\,874 positions per move on average in the
-tournament of Experiment~4 (4.4\,s per move, Table~\ref{tab:exp4_levels:engines}). One more
+tournament of Experiment~4 (4.4\,s per move). One more
 half-move is too much: at depth~4, minimax searches 504\,916 positions (Experiment~2) and takes
 59.3\,s per move. This is why Level~2 stays at depth~3, and why Level~3 adds alpha-beta pruning
 (Section~\ref{sec:level3}). Level~2 is also the reference for the other searches: its unit tests
 compare its score with a plain minimax written separately (\code{tests/test\_minimax.py}), and
 Experiment~1 checks that alpha-beta gives the same scores as Level~2.
 
-\begin{pseudocode}{Algorithm 2: Minimax (Level 2)}
-function MINIMAX(board, depth, maximizing, ply)
-    if game is over or (ply > 0 and position is repeated) then
-        return TERMINAL-SCORE(board, ply)         // exact result: mate or draw
-    if depth = 0 then
-        return EVALUATE(board)                    // guess at the leaf
-    if maximizing then                            // White = MAX
-        value <- -inf
-        for each move in LEGAL-MOVES(board) do
-            make move
-            value <- max(value, MINIMAX(board, depth - 1, false, ply + 1))
-            undo move
-        return value
-    else                                          // Black = MIN
-        value <- +inf
-        for each move in LEGAL-MOVES(board) do
-            make move
-            value <- min(value, MINIMAX(board, depth - 1, true, ply + 1))
-            undo move
-        return value
-\end{pseudocode}
-
 % ---------------------------------------------------------------------
 \subsection{Level 3 (Hard): alpha-beta with move ordering and iterative deepening}
 \label{sec:level3}
 
 \subsubsection{Alpha-beta in negamax form}
-Algorithm~3 is written like the lecture, with separate MAX and MIN branches. The code of
+Algorithm~1 is written like the lecture, with separate MAX and MIN branches; without the two
+cut-off lines it is exactly the minimax of Level~2. The code of
 Level~3, in \code{engine/alphabeta.py}, uses the shorter negamax form \cite{cpw-negamax}: one function
 returns the score from the point of view of the side to move, and the score of a child is
 negated, with the window negated and swapped:
@@ -132,7 +86,7 @@ negated, with the window negated and swapped:
   \text{score} = -\,\textsc{Search}(\text{child},\ \text{depth}-1,\ -\beta,\ -\alpha).
 \]
 This is the same algorithm, because chess is zero-sum: a position worth $v$ for one side is
-worth $-v$ for the other, and $\max(a, b) = -\min(-a, -b)$. The two branches of Algorithm~3
+worth $-v$ for the other, and $\max(a, b) = -\min(-a, -b)$. The two branches of Algorithm~1
 become one, and so do the two cut-off tests (\code{alpha >= beta}). At depth~0 the Simplified
 evaluation, which is from White's point of view, is negated when Black is to move. The root
 (\code{\_search\_root}) is the same loop, but it also keeps the best move, not only the score.
@@ -141,7 +95,7 @@ Since a cut-off only skips moves that cannot change the result
 (Section~\ref{sec:background}), the score at the root is exactly the minimax score at the same
 depth. Experiment~1 (Section~\ref{sec:exp1}) checks this on 50 positions at depths 1 to~4.
 
-\begin{pseudocode}{Algorithm 3: Alpha-beta pruning (Level 3)}
+\begin{pseudocode}{Algorithm 1: Alpha-beta pruning (Level 3)}
 function ALPHA-BETA(board, depth, alpha, beta, maximizing, ply)
     if game is over or (ply > 0 and position is repeated) then
         return TERMINAL-SCORE(board, ply)
@@ -171,8 +125,8 @@ function ALPHA-BETA(board, depth, alpha, beta, maximizing, ply)
 
 \subsubsection{Move ordering (MVV-LVA)}
 Alpha-beta cuts the most when the best move comes first (Section~\ref{sec:background}). So
-before a position is searched, its legal moves are sorted by the score of Algorithm~4, highest
-first (\code{engine/ordering.py}):
+before a position is searched, its legal moves are sorted by a score, highest first
+(\code{engine/ordering.py}):
 \begin{enumerate}
   \item the best move of the previous depth of iterative deepening (at the root only);
   \item captures, by MVV-LVA (Most Valuable Victim, Least Valuable Attacker)
@@ -183,33 +137,17 @@ first (\code{engine/ordering.py}):
   \item promotions (a capture that promotes gets both bonuses);
   \item quiet moves, in the order given by python-chess.
 \end{enumerate}
-Inside the tree the order has no memory of earlier searches: Level~3 has no transposition
-table, no killer moves and no history heuristic \cite{schaeffer}.
+Inside the tree the order has no memory of earlier searches: Level~3 has no killer moves
+and no history heuristic \cite{schaeffer}.
 
 Checks are not tried first, although they also cause many cut-offs. The test
 \code{board.gives\_check()} of python-chess costs 17.1\,\textmu s per move on our test laptop, so about
 0.5\,ms for the 27.6 legal moves of an average test position, a cost paid again in every
 position that is searched. So checks stay with the quiet moves.
 
-\begin{pseudocode}{Algorithm 4: Move ordering with MVV-LVA}
-VALUE = {pawn: 1, knight: 3, bishop: 3, rook: 5, queen: 9, king: 0}
-
-function MOVE-SCORE(board, move, firstMove)
-    if move = firstMove then return 100000       // best move found before: try it first
-    score <- 0
-    if move is a capture then
-        score <- 10000 + 10 * VALUE[victim] - VALUE[attacker]
-    if move is a promotion then
-        score <- score + 9000 + VALUE[new piece]
-    return score
-
-function ORDER-MOVES(board, firstMove)
-    return LEGAL-MOVES(board) sorted by MOVE-SCORE, highest first
-\end{pseudocode}
-
 \subsubsection{Iterative deepening}
 Level~3 does not search one fixed depth. Like Chess~4.5 \cite{slate,cpw-id}, it searches
-depth~1, then 2, then 3, and so on, until its limit is reached (Algorithm~5). Each finished
+depth~1, then 2, then 3, and so on, until its limit is reached (Algorithm~2). Each finished
 depth gives a best move. If the limit stops a depth in the middle, that depth is thrown away
 and the move of the last finished depth is played, so the engine always has a move ready. The
 shallow searches cost little, because each new depth costs about $b^*$ times more than the
@@ -231,7 +169,7 @@ matter; on the real game board it would leave a wrong position. For the same rea
 side to move is read before the search starts. The copy also makes sure that an engine can
 never change the game by mistake.
 
-\begin{pseudocode}{Algorithm 5: Iterative deepening}
+\begin{pseudocode}{Algorithm 2: Iterative deepening}
 function ITERATIVE-DEEPENING(board, limits)
     board <- copy of board                   // never search on the real board
     bestMove <- first move of ORDER-MOVES(board)   // always have a move ready
@@ -254,8 +192,8 @@ function ITERATIVE-DEEPENING(board, limits)
 \subsubsection{The horizon effect}
 A search to a fixed depth cannot see what happens just after its last move: this is the
 \emph{horizon effect} \cite{cpw-qs}. When the depth limit falls in the middle of an exchange, the
-evaluation counts a capture but not the recapture. Figure~\ref{fig:horizon} shows our example
-(demo case E6, Section~\ref{sec:demo}). At depth~1, Level~3 plays Qxd5: after this move the
+evaluation counts a capture but not the recapture. Figure~\ref{fig:horizon} shows an example.
+At depth~1, Level~3 plays Qxd5: after this move the
 evaluation sees White a pawn up, and the reply exd5, which wins the queen, is one half-move
 behind the horizon. At the same depth, Level~4 plays Qd4, because its quiescence search plays the
 captures out and sees exd5. With more time Level~3 searches deeper and avoids this trap too, but
@@ -271,7 +209,7 @@ the queen to exd5; Level~4 plays Qd4.}
 \end{figure}
 
 \subsubsection{Quiescence search}
-Quiescence search \cite{beal,cpw-qs} (Algorithm~6) replaces the evaluation at depth~0. It keeps
+Quiescence search \cite{beal,cpw-qs} (Algorithm~3) replaces the evaluation at depth~0. It keeps
 searching, but only captures, until the position is quiet, so the score is never taken in the
 middle of an exchange. The side to move does not have to capture: the evaluation of the position
 as it is, the \emph{stand pat} score, is a lower bound, and if it already reaches $\beta$ the
@@ -283,7 +221,7 @@ stop. Positions searched in quiescence count in the node budget, which is why Le
 (Table~\ref{tab:limits}). Level~4 therefore reaches a slightly smaller depth than Level~3
 (median 3.65 against 4.0 in Experiment~4), and is still much stronger (Section~\ref{sec:exp4}).
 
-\begin{pseudocode}{Algorithm 6: Quiescence search (negamax form)}
+\begin{pseudocode}{Algorithm 3: Quiescence search (negamax form)}
 function QUIESCENCE(board, alpha, beta, ply)
     if ply >= MAX_PLY then return EVALUATE-SIDE(board)    // safety stop
     if side to move is in check then
@@ -307,53 +245,8 @@ function QUIESCENCE(board, alpha, beta, ply)
 Level 4 uses the PeSTO evaluation; it is described in detail in Section~\ref{sec:pesto}.
 
 % ---------------------------------------------------------------------
-\subsection{Transposition table: planned, not used}
-\label{sec:tt}
-The proposal planned a transposition table for Level~4 \cite{cpw-tt,zobrist}: a hash table, keyed
-by the Zobrist hash of the position, that stores the score and the best move of each position
-already searched, so a position reached by another move order is not searched twice
-(Algorithm~7). \textbf{Our final Level~4 does not use one}: \code{engine/tt.py} is empty, and
-\code{tt\_hits} is always~0. It is the part with the most risks of bugs: a score stored after a
-cut-off is only a bound and needs the right flag, a mate score depends on the ply where it was
-found, and with repetition the score of a position depends on the path to it, not only on the
-position. With the time left we preferred a correct engine. Experiment~2 suggests that the loss is
-small at our depths: a small table written only for that experiment saved just 7\% of the
-positions at depth~4 (Section~\ref{sec:exp2}). Algorithm~7 shows what it would add; it is the first
-item of our future work (Section~\ref{sec:conclusion}).
-
-\begin{pseudocode}{Algorithm 7: Alpha-beta with a transposition table (planned, not used)}
-function NEGAMAX-TT(board, depth, alpha, beta, ply)
-    if game is over or (ply > 0 and position is repeated) then
-        return -(MATE - ply) if checkmated, else 0     // score for the side to move
-    if depth = 0 then return QUIESCENCE(board, alpha, beta, ply)
-    key <- ZOBRIST-HASH(board)
-    alpha0 <- alpha                          // keep the old alpha for the flag
-    entry <- TT[key]
-    ttMove <- entry.move if entry exists, else none
-    if entry exists and entry.depth >= depth then
-        if entry.flag = EXACT then return entry.score
-        if entry.flag = LOWER then alpha <- max(alpha, entry.score)
-        if entry.flag = UPPER then beta <- min(beta, entry.score)
-        if alpha >= beta then return entry.score
-    best <- -inf
-    for each move in ORDER-MOVES(board, ttMove) do
-        make move
-        score <- -NEGAMAX-TT(board, depth - 1, -beta, -alpha, ply + 1)
-        undo move
-        if score > best then
-            best <- score
-            bestMove <- move
-        alpha <- max(alpha, best)
-        if alpha >= beta then break
-    if best <= alpha0 then flag <- UPPER
-    else if best >= beta then flag <- LOWER
-    else flag <- EXACT
-    TT[key] <- (depth, best, flag, bestMove)
-    return best
-\end{pseudocode}
-
-% ---------------------------------------------------------------------
 \subsection{Special cases}
+\label{sec:special}
 Terminal positions are scored exactly, before the depth test. The rules are shared by
 Levels 2, 3 and~4 (\code{game/interface.py}):
 \begin{itemize}
