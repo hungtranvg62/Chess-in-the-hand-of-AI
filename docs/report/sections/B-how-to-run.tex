@@ -26,5 +26,29 @@ python -m benchmark.analyze
 pytest -v
 \end{lstlisting}
 
-\todo{Hưng}{Add the commands for \code{run\_nodes} and \code{run\_puzzles} once they are
-merged, and the \code{--fen} option of the app (issue \#23) for the demo positions.}
+\noindent The experiments of this report (Section~\ref{sec:setup}); each script writes its CSV file
+in \code{results/}, which we renamed to the names used in this report:
+\begin{lstlisting}[language={},literate={},numbers=none,basicstyle=\ttfamily\small]
+# Experiments 1 and 2: positions searched (results/nodes.csv)
+python -m benchmark.run_nodes --workers 6
+
+# Experiment 3: three evaluations with the Level 3 search
+python -m benchmark.run_tournament alphabeta_material alphabeta alphabeta_pesto \
+    --workers 11
+
+# Experiment 4: every level and the random player
+python -m benchmark.run_tournament random_player greedy minimax alphabeta master \
+    --workers 11
+
+# Experiment 5: the 50 WAC puzzles
+python -m benchmark.run_puzzles greedy minimax alphabeta master --workers 6
+
+# Experiment 6: the parts of Level 4, against Level 3 and on the puzzles
+python -m benchmark.run_tournament alphabeta_quiescence alphabeta_pesto master \
+    --vs alphabeta --workers 11
+python -m benchmark.run_puzzles alphabeta alphabeta_quiescence alphabeta_pesto master \
+    --workers 6
+
+# Start the app from a chosen position (demo, Section 9)
+python -m ui.app --fen "6k1/8/4p3/3p4/8/8/8/3Q2K1 w - - 0 1"
+\end{lstlisting}

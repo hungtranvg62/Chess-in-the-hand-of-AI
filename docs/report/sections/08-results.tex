@@ -69,8 +69,17 @@ little at these depths.
 \resulttable{exp3_evaluation}{pairs}
 \resultfig{exp3_evaluation}{elo}{Experiment 3: Elo of each evaluation (same Level 3 search,
 same node budget), with 95\% intervals.}
-\todo{Hưng}{Which evaluation wins, and by how much. Since the search is the same, the
-difference comes only from the evaluation (Section~\ref{sec:heuristic}).}
+With the same Level~3 search and the same node budget, both evaluations with piece-square tables
+clearly beat material alone (Table~\ref{tab:exp3_evaluation:pairs}): the Simplified evaluation
+scored 66\% (29 wins, 8 draws, 13 losses), $+115$ Elo ($+28$ to $+220$), and PeSTO 69\% (31 wins,
+7 draws, 12 losses), $+139$ Elo ($+50$ to $+250$). PeSTO against Simplified scored 59\% (26 wins,
+7 draws, 17 losses), $+63$ Elo ($-26$ to $+162$): the interval contains 0, so 50 games cannot show
+that PeSTO is better. Against the other two evaluations, the Elo is $-127$ for material, $+24$ for
+Simplified and $+100$ for PeSTO (Figure~\ref{fig:exp3_evaluation:elo}). The search is the same
+and the depth reached is almost the same (median 4.41, 4.26 and 4.12), so the difference comes
+from the evaluation: knowing where the pieces stand is worth about 100 Elo at our depth. The
+answer to research question~3: the evaluation gives a clear part of the strength, but less than
+quiescence search (Section~\ref{sec:exp6}).
 
 \FloatBarrier   % keep the tables of the experiment above in its own subsection
 % ---------------------------------------------------------------------
@@ -81,8 +90,24 @@ difference comes only from the evaluation (Section~\ref{sec:heuristic}).}
 \resultfig{exp4_levels}{elo}{Experiment 4: Elo difference of each level, with 95\% intervals.}
 \resultfig{exp4_levels}{depth}{Experiment 4: depth reached per move (median over the games of
 each engine).}
-\todo{Hưng}{Is each level stronger than the one below and than the baselines? Give the Elo
-gaps with their intervals. Link the depth chart to Experiment~2.}
+Every level beat every lower level and the random player (Table~\ref{tab:exp4_levels:pairs}). The
+random player lost all its 200 games, Level~1 lost every game against Levels 2 to~4, and Level~2
+every game against Level~4. Only two pairs were close. Level~3 scored 85\% against Level~2 (42 wins,
+1 draw, 7 losses), $+301$ Elo ($+193$ to $+504$), and Level~4 scored 97\% against Level~3 (48 wins,
+1 draw, 1 loss), $+604$ Elo ($+440$ to $+\infty$). When one side wins every game, the Elo gap is
+infinite, so the table gives the score instead. Against all the other engines
+(Table~\ref{tab:exp4_levels:engines}, Figure~\ref{fig:exp4_levels:elo}), the Elo is $-191$ for
+Level~1 ($-252$ to $-139$), $+26$ for Level~2 ($-22$ to $+75$), $+164$ for Level~3 ($+114$ to
+$+222$) and $+849$ for Level~4 ($+691$ to $+\infty$). The intervals do not overlap, so the answer to
+research question~4 is yes: each level is clearly stronger than the one below and than the
+baselines.
+
+The depth chart (Figure~\ref{fig:exp4_levels:depth}) links this to Experiment~2. Level~2 always
+searches depth~3. With 26\,000 positions, Level~3 reaches a median depth of 4.0, one half-move
+deeper, and in less time (2.76\,s against 4.39\,s per move), thanks to pruning and move ordering
+(Section~\ref{sec:exp2}). Level~4 reaches a median of 3.65, because quiescence search uses part of
+its budget, and is still by far the strongest. The chart shows the median, because one game gives
+a meaningless depth (game 489, Section~\ref{sec:metrics}).
 
 \FloatBarrier   % keep the tables of the experiment above in its own subsection
 % ---------------------------------------------------------------------

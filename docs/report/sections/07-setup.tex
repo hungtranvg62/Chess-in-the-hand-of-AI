@@ -4,9 +4,13 @@
 
 \subsection{Data}
 \label{sec:data}
-\todo{Hưng}{Say first that nothing is trained, so there is no training data. The data are
-the positions the engines are tested on, plus the games they play (simulated data). Fill in
-the number of items after the runs.}
+Nothing is trained in this project, so there is no training data. The data are the positions the
+engines are tested on and the games they play against each other, which are simulated data
+(Table~\ref{tab:data}). The 25 openings are short, well-known lines, checked and named with the
+Lichess list of openings \cite{lichess-openings}. The 50 test positions mix opening, middlegame
+and endgame positions (Section~\ref{sec:exp1}), and the 50 puzzles are the first of ``Win at
+Chess'' \cite{wac,arasan}. The 800 games of Experiments 3, 4 and~6 are saved in \code{results/},
+one line per game in a CSV file and every move in a PGN file.
 
 \begin{table}[ht]
 \centering
@@ -16,29 +20,42 @@ the number of items after the runs.}
 \toprule
 \textbf{Data} & \textbf{What and where from} & \textbf{Size} & \textbf{Used in} \\
 \midrule
-Openings & Short opening lines in SAN, \code{data/openings.txt}; source: \todoinline{Hưng}{name it, e.g.\ \cite{lichess-openings}} & \todoinline{Hưng}{N} lines & Exp.~3, 4, 6 \\
+Openings & Short opening lines in SAN, \code{data/openings.txt}; source: Lichess \cite{lichess-openings} & 25 lines lines & Exp.~3, 4, 6 \\
 Test positions & Positions for counting searched nodes (\code{run\_nodes.py}) & 50 & Exp.~1, 2 \\
 WAC puzzles & ``Win at Chess'' tactical test suite \cite{wac}, first 50 & 50 & Exp.~5, 6 \\
-Simulated games & Games played by the engines, saved as CSV and PGN & \todoinline{Hưng}{N} games & Exp.~3, 4, 6 \\
+Simulated games & Games played by the engines, saved as CSV and PGN & 800 games games & Exp.~3, 4, 6 \\
 \bottomrule
 \end{tabularx}
 \end{table}
 
 \subsection{Why openings, and both colours}
-\todo{Hưng}{Our engines are deterministic: the same position always gives the same move. Without
-openings, a match would repeat the same game. So every pair of engines plays each opening
-twice, once with each colour.}
+Our engines are deterministic: the same position always gives the same move (Level~1 draws its
+random choices from a fixed seed). From the start position, a match between two engines would
+repeat the same game again and again. So every pair of engines plays each of the 25 openings
+twice, once with each colour: 50 games per pair. Playing both colours also cancels the advantage
+an opening may give to one side, and the advantage of moving first.
 
 \subsection{Baselines}
 \label{sec:baselines}
-\todo{Hưng}{We compare only with baselines, as the lecturer allowed: a random player (picks any
-legal move), Level~1 (greedy), and for each level the level just below it. Explain why each
-one is a fair reference.}
+As the lecturer asked, we compare only with baselines, not with outside engines. The
+\textbf{random player} (\code{engine/random\_player.py}) picks any legal move: it is the floor,
+and any engine that searches must beat it, so a loss would point to a bug. \textbf{Level~1}
+(greedy) is the simplest engine that cares about material; it shows what looking further ahead
+adds. For each level, the \textbf{level just below} differs by one technique
+(Table~\ref{tab:levels}), so the gap between them measures that technique; the versions of
+Experiments 3 and~6 go one step further and change one part of Level~3 at a time. The comparison
+is fair because all engines use the same interface, the same openings, both colours, the same
+rules and the same early end.
 
 \subsection{Limits per move}
-\todo{Hưng}{Experiments use a node budget (number of positions searched), not seconds, so that
-results do not depend on the laptop, games can run in parallel, and every game can be replayed.
-The budgets give about 2 seconds per move on the reference laptop.}
+In the experiments each move is limited by a node budget, the number of positions searched, not
+by seconds (Table~\ref{tab:limits}). This has three advantages: the positions searched do not
+depend on the computer, so the results are the same on any laptop; games can run in parallel
+without one game slowing down the search of another; and every game can be replayed exactly. The
+budgets were chosen to give about 2 seconds per move on the reference laptop: in Experiment~4,
+Level~3 took 2.76\,s and Level~4 2.85\,s per move, with 11 games in parallel
+(Table~\ref{tab:exp4_levels:engines}). Level~2 has a fixed depth of~3 instead (4.39\,s per move),
+and the budget of Level~4 includes its quiescence positions (Section~\ref{sec:level4}).
 
 \begin{table}[ht]
 \centering
@@ -58,13 +75,23 @@ Level 4 (master) & 40{,}000 positions (quiescence positions included) \\
 \end{table}
 
 \subsection{Adjudication}
-\todo{Hưng}{To save time a game ends early when the result is clear: a side at least 600
-centipawns of material ahead for 6 half-moves in a row wins; at 160 half-moves, a side at least
-300 centipawns ahead wins, otherwise the game is a draw. Say how many games ended this way.}
+\label{sec:adjudication}
+To save time, a game ends early once the result is clear (\code{benchmark/run\_tournament.py}).
+Material is counted simply here (pawn 100, knight and bishop 300, rook 500, queen 900): a side at
+least 600 centipawns ahead for 6 half-moves in a row wins; at 160 half-moves, a side at least 300
+centipawns ahead wins, and otherwise the game is a draw. Of the 800 games, 668 ended this way:
+632 by the 600-centipawn rule and 36 at 160 half-moves (20 of them draws). The other 132 ended by
+the rules of chess: 115 checkmates, 14 threefold repetitions, 2 by insufficient material and one
+by the 50-move rule.
 
 \subsection{Metrics}
 \label{sec:metrics}
-\todo{Hưng}{Explain each metric in one or two sentences.}
+\code{benchmark/analyze.py} computes every metric from the CSV files. The score and the Elo
+difference measure playing strength: Elo turns a score into a gap in rating that can be compared
+between pairs (a score of 64\% is about $+100$ Elo), and the 95\% interval shows how sure we can be
+with 50 games per pair. The positions searched, the time and $b^*$ measure the cost of a search,
+apart from its strength. The puzzle solve rate measures tactics alone, on fixed positions, and the
+median depth shows how far each engine looks with its budget.
 \begin{itemize}
   \item \textbf{Score} $s$: (wins + half the draws) / games.
   \item \textbf{Elo difference} \cite{elo,cpw-elo}: $\Delta = -400 \log_{10}(1/s - 1)$, with a
