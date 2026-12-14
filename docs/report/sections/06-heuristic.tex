@@ -5,17 +5,22 @@
 \label{sec:heuristic}
 
 \subsection{Role in the search}
-\todo{Hưng}{At the depth limit the search cannot see the end of the game, so it calls an
-evaluation function: a quick estimate of how good the position is (AIMA chapter 5,
-``heuristic evaluation function'' \cite{aima}). It plays the same role as $h(n)$ in A*
-\cite{slides}, but it estimates who is winning, not a cost, so there is no optimality
-guarantee. Scores are in centipawns (100 = one pawn) from White's side; negamax flips the sign
-for Black.}
+At the depth limit the search cannot see the end of the game, so it calls an \emph{evaluation
+function}: a quick estimate of how good the position is, the ``heuristic evaluation function'' of
+AIMA chapter~5 \cite{aima}. It plays the same role as $h(n)$ in A* \cite{slides}: a guess that
+replaces a value we cannot compute. Unlike $h(n)$, it estimates who is winning, not a remaining
+cost, and it has no property like admissibility, so there is no optimality guarantee: with a wrong
+evaluation the search can choose a wrong move. All our evaluations return centipawns (100 = one
+pawn) from White's side; Levels 1, 3 and~4 flip the sign when Black is to move, and Level~2 uses
+the score as it is, with White as MAX.
 
 \subsection{What a good evaluation needs}
-\todo{Hưng}{(1) Fast: it is called at every leaf, so a faster evaluation means more positions
-per second and a deeper search. (2) It should go up when the chance of winning goes up.
-(3) It must be symmetric: swapping the colours must flip the sign.}
+A good evaluation needs three things. (1) It must be \emph{fast}: it is called in every leaf of the
+tree, so a faster evaluation means more positions per second and a deeper search
+(Section~\ref{sec:evalspeed}). (2) It should \emph{go up when the chance of winning goes up}: more
+material and better squares should give a higher score. (3) It must be \emph{symmetric}: swapping
+the colours must flip the sign, or the engine would play differently with White and with Black.
+The checks of Section~\ref{sec:evalchecks} test (2) and~(3).
 
 All three evaluations share one form, $\mathrm{eval}(s) = \sum_{\text{white pieces}} v(p) -
 \sum_{\text{black pieces}} v(p)$, where $v(p)$ is the value of piece $p$ on its square. Because
@@ -122,11 +127,17 @@ function EVALUATE-SIMPLIFIED(board)
 % ---------------------------------------------------------------------
 \subsection{Evaluation 3: PeSTO with a tapered score (Level 4)}
 \label{sec:pesto}
-\todo{Hưng}{Two sets of tables, middlegame and endgame, by Ronald Friederich \cite{cpw-pesto};
-the game phase and the tapered mix \cite{cpw-tapered}; why it is smoother than the yes/no
-endgame switch of the Simplified evaluation. The tables were tuned by their author with
-Texel's method \cite{cpw-texel}; we copied the numbers with a script from the Chess
-Programming Wiki and trained nothing ourselves.}
+PeSTO (``Piece-Square Tables Only'') by Ronald Friederich \cite{cpw-pesto} has two sets of values
+and tables, one for the middlegame and one for the endgame. Both scores are computed and then
+mixed according to the game phase: a \emph{tapered} evaluation \cite{cpw-tapered}. Even the piece
+values change with the phase: a pawn is worth 82 in the middlegame and 94 in the endgame, a
+knight 337 and~281 (table below). This is smoother than the Simplified evaluation, which switches
+its king table all at once, as soon as \code{is\_endgame()} is true: there the score can jump after
+one capture, and the engine may trade pieces only to cause or avoid the switch. With the tapered
+mix each piece that leaves the board moves the weight by a small step. The numbers were tuned by
+their author with Texel's method \cite{cpw-texel}, which fits the evaluation to the results of
+many games. We copied them with a script from the C code on the Chess Programming Wiki (the source
+and date are in \code{engine/evaluation/pesto.py}) and trained nothing ourselves.
 
 \begin{center}
 \begin{tabular}{l c c c c c}
@@ -165,11 +176,20 @@ function EVALUATE-PESTO(board)
 % ---------------------------------------------------------------------
 \subsection{Correctness checks}
 \label{sec:evalchecks}
-\todo{Hưng}{Explain each row of Table~\ref{tab:evalchecks} and the unit tests
-(\code{tests/test\_pesto.py}). Mention the two traps we found and fixed: (1) tables copied
-upside down; (2) Python's \code{//} rounds down, so a position
-and its colour-flipped copy differed by 1 (for example $25 /\!/ 24 = 1$ but
-$-25 /\!/ 24 = -2$); we round toward zero instead.}
+Table~\ref{tab:evalchecks} lists the properties we check. The test files
+\code{test\_evaluation.py} and \code{test\_pesto.py} check them at every pull request. E1: the start position is equal, so both evaluations give~0. E2: a queen up is worth about
+nine pawns. E2b: the same position with the colours swapped gives exactly the opposite score
+(symmetry). E3: a pawn close to promotion is worth more. E4: in the endgame the king should go to
+the centre. E5: in the middlegame it should stay safe on g1. \code{test\_pesto.py} also checks that
+every table has 64 values and recomputes one score by hand (queen and kings only, phase~4).
+
+We found and fixed two traps. (1) \emph{Tables upside down}: the tables of the Chess Programming
+Wiki start with rank~8, while python-chess numbers the squares from a1, so a table read without the
+flip of Section~\ref{sec:simplified} gives, for example, the bonus for advanced pawns to pawns on
+their start rank. A knight table looks almost the same upside down, so the tests use pawns and the
+king, where the error is obvious (E3, E4, E5). (2) \emph{Rounding}: Python's \code{//} rounds down,
+so $25 /\!/ 24 = 1$ but $-25 /\!/ 24 = -2$, and a position and its colour-swapped copy differed by
+one centipawn (E2b failed). We round toward zero instead.
 
 % Measured on main with engine/evaluation/simplified.py and pesto.py (2026-12-12).
 \begin{table}[ht]
@@ -192,16 +212,30 @@ E5 & Middlegame: king on g1 vs on e4 & & g1 higher & In the middlegame the king 
 \end{table}
 
 \subsection{Speed}
-\todo{Hưng}{PeSTO takes about 15\,µs per call when it reads the bitboards (one 64-bit number
-per piece type), and about 41\,µs with a simple loop over the pieces (measured with
-\code{timeit}, 20{,}000 calls on the middlegame test position). Add the time of the
-Simplified and material evaluations, measured the same way.}
+\label{sec:evalspeed}
+The evaluation is called in every leaf, so its speed matters. On the reference laptop, PeSTO takes
+about 15\,\textmu s per call when it reads the bitboards of python-chess (one 64-bit number per
+piece type and colour), and about 41\,\textmu s with a simple loop over \code{board.piece\_map()},
+for the same result (\code{timeit}, 20\,000 calls on the middlegame test position). The material
+and Simplified evaluations still use the simple loop. Measured the same way on another computer,
+they took 2.0 and 2.7 times as long as the bitboard version of PeSTO. So the strongest
+evaluation is also the fastest one, and the other two could get the same speed-up.
 
 \subsection{Effect on play}
-\todo{Hưng}{Link to the results: Experiment~3 (same search, different evaluation,
-Section~\ref{sec:exp3}) and Experiment~6 (which part of Level~4 helps,
-Section~\ref{sec:exp6}).}
+Experiment~3 keeps the search and the node budget of Level~3 and changes only the evaluation
+(Section~\ref{sec:exp3}): the Simplified evaluation scored 66\% against material, PeSTO 69\%
+against material, and PeSTO 59\% against Simplified, which is not significant with 50 games.
+Experiment~6 shows that PeSTO alone adds less than quiescence search (Section~\ref{sec:exp6}):
+against Level~3, Level~3 + PeSTO scored 59\% and Level~3 + quiescence 91\%. The evaluation
+matters, but at our depths the largest gain comes from a search that does not stop in the middle
+of an exchange.
 
 \subsection{Limits}
-\todo{Hưng}{What the evaluations do not see: mobility, pawn structure (doubled, isolated,
-passed pawns), real king safety. Quiet threats just past the depth limit are still missed.}
+Our evaluations only add up the pieces and their squares, one piece at a time. They do not see
+\emph{mobility} (how many moves a piece has), \emph{pawn structure} (doubled, isolated or passed
+pawns), or real \emph{king safety} (attackers near the king, a broken pawn shield). The PeSTO
+tables capture some of this on average, for example a passed pawn near promotion in the endgame,
+but not in a given position. Quiet threats just past the depth limit are still missed, because
+quiescence search only plays captures: a mate threat or a fork made by a quiet move stays behind
+the horizon. In game 489 of Experiment~4, Level~3 missed a mate in three this way
+(Section~\ref{sec:demo}).

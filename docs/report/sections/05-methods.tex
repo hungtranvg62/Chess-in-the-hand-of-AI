@@ -4,9 +4,13 @@
 \section{Methods: the Four AI Levels}
 \label{sec:methods}
 
-\todo{Hưng}{One paragraph and the table below: each level adds one known technique to the
-level before it, so the levels form a ladder. Every level uses the same interface
-(Section~\ref{sec:architecture}) and its own evaluation function (Section~\ref{sec:heuristic}).}
+This section describes the four levels. Each level adds one known technique to the level before
+it (Table~\ref{tab:levels}): Level~2 looks further ahead than Level~1 with minimax, Level~3
+searches the same tree much faster with alpha-beta, move ordering and iterative deepening, and
+Level~4 adds quiescence search and a better evaluation. So the levels form a ladder, and comparing
+two neighbouring levels measures the effect of one technique (Experiments 4 and~6). All levels use
+the same interface (Section~\ref{sec:architecture}); they differ only in their search and in their
+evaluation function (Section~\ref{sec:heuristic}).
 
 \begin{table}[ht]
 \centering
@@ -248,15 +252,36 @@ function ITERATIVE-DEEPENING(board, limits)
 \label{sec:level4}
 
 \subsubsection{The horizon effect}
-\todo{Hưng}{Explain the horizon effect \cite{cpw-qs} with our own example, the position
-\code{6k1/8/4p3/3p4/8/8/8/3Q2K1 w - - 0 1}: at depth 1, Level 3 plays Qxd5 and loses the
-queen to exd5, while Level 4 plays Qd4 (Section~\ref{sec:demo}, case E6). Add a board
-diagram (\code{figures/horizon.png}).}
+A search to a fixed depth cannot see what happens just after its last move: this is the
+\emph{horizon effect} \cite{cpw-qs}. When the depth limit falls in the middle of an exchange, the
+evaluation counts a capture but not the recapture. Figure~\ref{fig:horizon} shows our example
+(demo case E6, Section~\ref{sec:demo}). At depth~1, Level~3 plays Qxd5: after this move the
+evaluation sees White a pawn up, and the reply exd5, which wins the queen, is one half-move
+behind the horizon. At the same depth, Level~4 plays Qd4, because its quiescence search plays the
+captures out and sees exd5. With more time Level~3 searches deeper and avoids this trap too, but
+at every depth some exchange is cut by the horizon, as puzzle WAC.013 shows
+(Section~\ref{sec:exp5}).
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=0.36\linewidth]{figures/horizon.pdf}
+\caption{The horizon effect (case E6), White to move. At depth~1, Level~3 plays Qxd5 and loses
+the queen to exd5; Level~4 plays Qd4.}
+\label{fig:horizon}
+\end{figure}
 
 \subsubsection{Quiescence search}
-\todo{Hưng}{At depth 0, keep searching captures only until the position is quiet
-\cite{beal,cpw-qs}. Stand pat; all escapes when in check; safety stop at 64 plies
-(\code{MAX\_PLY}). Positions searched in quiescence count in the node budget.}
+Quiescence search \cite{beal,cpw-qs} (Algorithm~6) replaces the evaluation at depth~0. It keeps
+searching, but only captures, until the position is quiet, so the score is never taken in the
+middle of an exchange. The side to move does not have to capture: the evaluation of the position
+as it is, the \emph{stand pat} score, is a lower bound, and if it already reaches $\beta$ the
+search stops there. The captures are ordered by MVV-LVA, as in Level~3. A side in check may not
+stand pat, so every legal escape is searched, and a position with none is checkmate. A chain of
+captures always ends because the material runs out; \code{MAX\_PLY} $= 64$ is only a safety
+stop. Positions searched in quiescence count in the node budget, which is why Level~4 gets
+40\,000 positions per move against 26\,000 for Level~3, about the same time
+(Table~\ref{tab:limits}). Level~4 therefore reaches a slightly smaller depth than Level~3
+(median 3.65 against 4.0 in Experiment~4), and is still much stronger (Section~\ref{sec:exp4}).
 
 \begin{pseudocode}{Algorithm 6: Quiescence search (negamax form)}
 function QUIESCENCE(board, alpha, beta, ply)
@@ -284,13 +309,17 @@ Level 4 uses the PeSTO evaluation; it is described in detail in Section~\ref{sec
 % ---------------------------------------------------------------------
 \subsection{Transposition table: planned, not used}
 \label{sec:tt}
-\todo{Hưng}{The proposal planned a transposition table for Level 4 \cite{cpw-tt,zobrist}.
-Our final Level 4 does not use one (\code{engine/tt.py} is empty). Say this clearly and
-explain why: it has the most bug risks (bound flags after a cut-off, mate scores stored at a
-different ply, repeated positions whose score depends on the path), and we preferred a
-correct engine with less time left. Keep Algorithm~7 below to show what it would add, and
-list it as future work (Section~\ref{sec:conclusion}). If it is added later, update
-Table~\ref{tab:levels} and Experiment~6.}
+The proposal planned a transposition table for Level~4 \cite{cpw-tt,zobrist}: a hash table, keyed
+by the Zobrist hash of the position, that stores the score and the best move of each position
+already searched, so a position reached by another move order is not searched twice
+(Algorithm~7). \textbf{Our final Level~4 does not use one}: \code{engine/tt.py} is empty, and
+\code{tt\_hits} is always~0. It is the part with the most risks of bugs: a score stored after a
+cut-off is only a bound and needs the right flag, a mate score depends on the ply where it was
+found, and with repetition the score of a position depends on the path to it, not only on the
+position. With the time left we preferred a correct engine. Experiment~2 suggests that the loss is
+small at our depths: a small table written only for that experiment saved just 7\% of the
+positions at depth~4 (Section~\ref{sec:exp2}). Algorithm~7 shows what it would add; it is the first
+item of our future work (Section~\ref{sec:conclusion}).
 
 \begin{pseudocode}{Algorithm 7: Alpha-beta with a transposition table (planned, not used)}
 function NEGAMAX-TT(board, depth, alpha, beta, ply)
