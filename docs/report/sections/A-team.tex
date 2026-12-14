@@ -1,6 +1,6 @@
 % Owner: Hưng (every member checks their own row)
 \section{Team Roles and Contributions}
-\label{app:team}
+\label{sec:team}
 
 \begin{table}[ht]
 \centering
@@ -10,18 +10,30 @@
 \toprule
 \textbf{Member} & \textbf{Contributions} \\
 \midrule
-Trần Vương Hưng (leader) & Game logic, shared interface, first UI, CI; Level~4 (quiescence
+Trần Vương Hưng & Game logic, shared engine interface, CI; Level~4 (quiescence
 search) and PeSTO evaluation; \code{run\_match}, \code{run\_tournament}, \code{analyze};
-tables, charts, slides, demo; report \\
-Trần Ngọc Tuấn & Level~2 (minimax), Simplified evaluation \\
+tables, charts, demo; report \\
+Trần Ngọc Tuấn & Level~2 (minimax), Simplified evaluation; slides \\
 LEBON-BARRÉ Dominique Hubert Harry & Level~3 (alpha-beta, move ordering, iterative deepening);
-node experiments (Experiments 1, 2, 6) \\
+node experiments (Experiments 1, 2, 6); slides; report \\
 PLICHON Matthias Eskandar Jacques & Level~1 (greedy), material evaluation, openings, puzzles
 (Experiment 5) \\
-BEN SIMON Joseph Yves Yanis & User interface and app integration \\
+BEN SIMON Joseph Yves Yanis & First UI, user interface and app integration; report \\
 \bottomrule
 \end{tabularx}
 \end{table}
 
-\todo{Hưng}{Each member checks their own row before submitting. Add the report sections each
-member wrote, and a link to the repository and its pull requests.}
+\paragraph{How we worked together.}
+% Numbers checked on GitHub on 2026-12-14 (gh pr list / gh issue list, git log of main).
+We worked on GitHub (\url{https://github.com/hungtranvg62/Chess-in-the-hand-of-AI}), with the
+rules written in its \code{CONTRIBUTING.md}. Each task was a GitHub issue, assigned to one member
+and labelled by priority (urgent, normal or later). Each member worked on their own issues, with
+one branch per task, made from \code{main} and named by the kind of work (\code{feature/},
+\code{fix/}, \code{experiment/}, \code{docs/}, \ldots). When the work was ready, its author opened a
+pull request. GitHub Actions runs all our \code{pytest} tests on every pull request and every push
+to \code{main}, and the \code{CODEOWNERS} file asks the owner of each changed file to review it.
+The \code{main} branch is protected: apart from the first commit, which set up the project, every
+change reached it through a pull request whose tests passed. In total, 28 pull requests from all
+five members were merged and 20 of the 22 issues were closed. In four pull requests the review
+asked for changes before the merge, for example tests for Level~2 and a corrected formula for
+$b^*$. This kept \code{main} clean: it only received code that passed all the tests.

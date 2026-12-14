@@ -16,25 +16,22 @@ and~\ref{sec:exp5}). A better evaluation cannot fix a score that is wrong becaus
 pending; quiescence search fixes exactly this. With both parts, Level~4 scored 97\% against
 Level~3.
 
-\subsection{Limitations}
-Python is slow: with about 2 seconds per move, Level~3 reaches a median depth of 4 half-moves, and
-Level~4 a median of 3.65 plus its quiescence search (Experiment~4), far less than strong engines.
-There is no transposition table (Section~\ref{sec:tt}), so a position reached by another move order
-is searched again, and inside the tree the moves are ordered without killer moves or a history
-heuristic. The evaluations see no mobility, no pawn structure and no real king safety
-(Section~\ref{sec:heuristic}). Finally, we compared our levels only with baselines and with each
-other, not with strong outside engines, so our Elo numbers are differences inside our own group:
-they do not say how strong Level~4 is on a human or engine rating list.
+\subsection{Limitations and threats to validity}
+\emph{Search:} Python is slow. With about 2 seconds per move, Level~3 reaches a median depth of
+4 half-moves and Level~4 a median of 3.65 plus its quiescence search (Experiment~4), far less than
+strong engines. Inside the tree there are no killer moves and no history
+heuristic. \emph{Evaluation:} it sees no mobility, no pawn structure and
+no real king safety (Section~\ref{sec:heuristic}). The proposal also planned a hand-made tapered
+evaluation for Experiment~3; we dropped it, because PeSTO is already tapered and tuned.
+\emph{Comparison:} we compared our levels only with baselines and with each other, so our Elo
+numbers are differences inside our own group, not ratings on a human or engine list.
 
-\subsection{Threats to validity}
-\emph{Number of games:} each pair played 50 games, so the Elo intervals are wide (for example
-$-26$ to $+162$ for PeSTO against Simplified), and small differences are not significant; we say so
-where it happens. \emph{Adjudication:} 668 of the 800 games ended early by the material rule
-(Section~\ref{sec:setup}); a side six pawns ahead can still fail to win, so a few results may be
-wrong, but every pair played under the same rule. \emph{Openings:} 25 main-line openings may favour
-one side; playing both colours cancels this inside a pair, but the set is small.
-\emph{Node budgets are not equal time:} Level~4 counts its quiescence positions and gets 40\,000
-positions against 26\,000; the times per move are close (2.85\,s and 2.76\,s) but were measured
-with 11 games in parallel, and Level~2, with a fixed depth, took 4.39\,s. On the other hand, the
-engines are deterministic, so every result can be reproduced exactly: games repeated in
-Experiment~6 were identical to those of Experiments 3 and~4.
+\emph{Number of games:} with 50 games per pair the Elo intervals are wide (for example $-26$ to
+$+162$ for PeSTO against Simplified), so small differences are not significant; we say so where it
+happens. \emph{Adjudication:} 668 of the 800 games ended early by the material rule
+(Section~\ref{sec:adjudication}); a few of these results may be wrong, but every pair played under
+the same rule. \emph{Openings:} playing both colours cancels the advantage of an opening inside a
+pair, but 25 openings is a small set. \emph{Budgets:} node budgets are not equal time: Level~4
+counts its quiescence positions and gets 40\,000 against 26\,000, with close times per move
+(2.85\,s and 2.76\,s). On the other hand, the engines are deterministic, so every result can be
+reproduced exactly: games repeated in Experiment~6 were identical to those of Experiments 3 and~4.

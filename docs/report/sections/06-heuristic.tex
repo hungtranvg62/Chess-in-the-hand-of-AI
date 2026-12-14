@@ -1,6 +1,5 @@
 % Owner: Hưng, with Tuấn (Simplified) and Jacques (material).
-% The lecturer asked for this section to be written in detail.
-% Every number in this file was measured on main (2026-12-12); see the comments.
+% Every number in this file was measured on main (2026-12-12; speed on 2026-12-13); see the comments.
 \section{The Heuristic Evaluation Function}
 \label{sec:heuristic}
 
@@ -34,7 +33,7 @@ The material evaluation only counts the pieces. It uses the classical values in 
 of the Simplified evaluation \cite{cpw-simplified}, shown below: a minor piece is worth about
 three pawns, a rook five and a queen nine. White pieces count as positive and Black pieces as
 negative, so the score is from White's side; Level~1 multiplies it by $-1$ when Black is to
-move (Algorithm~1).
+move.
 
 The king is not counted. Each side always has exactly one king, so a value for the king would
 be added on both sides and cancel out, and the game ends by checkmate before a king can ever
@@ -57,14 +56,6 @@ Value & 100 & 320 & 330 & 500 & 900 & not counted \\
 \end{tabular}
 \end{center}
 
-\begin{pseudocode}{Algorithm 8: Material evaluation}
-function EVALUATE-MATERIAL(board)
-    score <- 0
-    for each piece on the board do
-        if piece is White then score <- score + VALUE[piece.type]
-        else score <- score - VALUE[piece.type]
-    return score                                 // > 0: good for White
-\end{pseudocode}
 
 % ---------------------------------------------------------------------
 \subsection{Evaluation 2: Simplified Evaluation Function (Levels 2 and 3)}
@@ -88,7 +79,7 @@ rook and at most one minor piece (\code{is\_endgame()}).
 
 \begin{figure}[ht]
 \centering
-\includegraphics[width=0.45\linewidth]{figures/knight_pst.pdf}
+\includegraphics[width=0.32\linewidth]{figures/knight_pst.pdf}
 \caption{Knight table of the Simplified evaluation, from White's side (rank~8 on top):
 red is a bonus, blue a penalty.}
 \label{fig:knight-pst}
@@ -108,21 +99,6 @@ change won 66\% of the games with the same search (Experiment~3, Section~\ref{se
  \;-\; \sum_{p \,\in\, \text{black}} \bigl(V(p) + \mathrm{PST}_p[\,\mathrm{sq}(p)\,]\bigr)
 \]
 
-\begin{pseudocode}{Algorithm 9: Simplified evaluation}
-function EVALUATE-SIMPLIFIED(board)
-    endgame <- IS-ENDGAME(board)
-    score <- 0
-    for each (square, piece) on the board do
-        table <- PST[piece.type]             // king: middlegame or endgame table
-        if piece is White then
-            index <- square XOR 56           // tables have rank 8 on top
-        else
-            index <- square
-        value <- VALUE[piece.type] + table[index]
-        if piece is White then score <- score + value
-        else score <- score - value
-    return score
-\end{pseudocode}
 
 % ---------------------------------------------------------------------
 \subsection{Evaluation 3: PeSTO with a tapered score (Level 4)}
@@ -160,7 +136,7 @@ score mixes the middlegame score $\mathit{mg}$ and the endgame score $\mathit{eg
 \]
 rounded toward zero (Section~\ref{sec:evalchecks} explains why).
 
-\begin{pseudocode}{Algorithm 10: Tapered evaluation (PeSTO)}
+\begin{pseudocode}{Algorithm 4: Tapered evaluation (PeSTO)}
 function EVALUATE-PESTO(board)
     mg <- 0 ; eg <- 0 ; phase <- 0
     for each (square, piece) on the board do
@@ -213,29 +189,15 @@ E5 & Middlegame: king on g1 vs on e4 & & g1 higher & In the middlegame the king 
 
 \subsection{Speed}
 \label{sec:evalspeed}
-The evaluation is called in every leaf, so its speed matters. On the reference laptop, PeSTO takes
-about 15\,\textmu s per call when it reads the bitboards of python-chess (one 64-bit number per
-piece type and colour), and about 41\,\textmu s with a simple loop over \code{board.piece\_map()},
-for the same result (\code{timeit}, 20\,000 calls on the middlegame test position). The material
-and Simplified evaluations still use the simple loop. Measured the same way on another computer,
-they took 2.0 and 2.7 times as long as the bitboard version of PeSTO. So the strongest
-evaluation is also the fastest one, and the other two could get the same speed-up.
-
-\subsection{Effect on play}
-Experiment~3 keeps the search and the node budget of Level~3 and changes only the evaluation
-(Section~\ref{sec:exp3}): the Simplified evaluation scored 66\% against material, PeSTO 69\%
-against material, and PeSTO 59\% against Simplified, which is not significant with 50 games.
-Experiment~6 shows that PeSTO alone adds less than quiescence search (Section~\ref{sec:exp6}):
-against Level~3, Level~3 + PeSTO scored 59\% and Level~3 + quiescence 91\%. The evaluation
-matters, but at our depths the largest gain comes from a search that does not stop in the middle
-of an exchange.
-
-\subsection{Limits}
-Our evaluations only add up the pieces and their squares, one piece at a time. They do not see
-\emph{mobility} (how many moves a piece has), \emph{pawn structure} (doubled, isolated or passed
-pawns), or real \emph{king safety} (attackers near the king, a broken pawn shield). The PeSTO
-tables capture some of this on average, for example a passed pawn near promotion in the endgame,
-but not in a given position. Quiet threats just past the depth limit are still missed, because
-quiescence search only plays captures: a mate threat or a fork made by a quiet move stays behind
-the horizon. In game 489 of Experiment~4, Level~3 missed a mate in three this way
-(Section~\ref{sec:demo}).
+% Measured on the reference laptop, main + PRs #51-#53, 2026-12-13: timeit, 20,000 calls,
+% best of 5 runs. Kiwipete FEN:
+% r3k2r/p1ppqpb1/bn2pnp1/3PN3/1p2P3/2N2Q1p/PPPBBPPP/R3K2R w KQkq - 0 1
+% Recheck 2026-12-14 with the laptop busy: 21.5 / 30.0 / 9.1 and 11.8 / 15.9 / 6.2 us (same order).
+The evaluation is called in every leaf, so its speed matters. We timed the three evaluations on
+the reference laptop (\code{timeit}, 20\,000 calls, best of 5 runs). In the busy Kiwipete
+position \cite{cpw-perft}, one call takes 19.1\,\textmu s with material, 23.8\,\textmu s with
+Simplified and 8.6\,\textmu s with PeSTO. In \code{middlegame-01}, one of our test positions,
+it takes 10.5, 14.4 and 5.7\,\textmu s. PeSTO is the fastest although it computes two scores, because it
+reads the bitboards of python-chess (one 64-bit number per piece type and colour), while the
+other two loop over \code{board.piece\_map()}. So the strongest evaluation is also the fastest
+one, and the other two could get the same speed-up.
