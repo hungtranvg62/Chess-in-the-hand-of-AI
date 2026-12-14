@@ -24,7 +24,8 @@ BEN SIMON Joseph Yves Yanis & First UI, user interface and app integration; repo
 \end{table}
 
 \paragraph{How we worked together.}
-% Numbers checked on GitHub on 2026-12-14 (gh pr list / gh issue list, git log of main).
+% Numbers checked on GitHub on 2026-12-14 at 22:50 (gh pr list --state merged: 38;
+% gh issue list --state all: 27, closed: 24). Count again just before submitting.
 We worked on GitHub (\url{https://github.com/hungtranvg62/Chess-in-the-hand-of-AI}), with the
 rules written in its \code{CONTRIBUTING.md}. Each task was a GitHub issue, assigned to one member
 and labelled by priority (urgent, normal or later). Each member worked on their own issues, with
@@ -33,7 +34,7 @@ one branch per task, made from \code{main} and named by the kind of work (\code{
 pull request. GitHub Actions runs all our \code{pytest} tests on every pull request and every push
 to \code{main}, and the \code{CODEOWNERS} file asks the owner of each changed file to review it.
 The \code{main} branch is protected: apart from the first commit, which set up the project, every
-change reached it through a pull request whose tests passed. In total, 28 pull requests from all
-five members were merged and 20 of the 22 issues were closed. In four pull requests the review
+change reached it through a pull request whose tests passed. By 14 December 2026, 38 pull requests
+from all five members were merged and 24 of the 27 issues were closed. In four pull requests the review
 asked for changes before the merge, for example tests for Level~2 and a corrected formula for
 $b^*$. This kept \code{main} clean: it only received code that passed all the tests.

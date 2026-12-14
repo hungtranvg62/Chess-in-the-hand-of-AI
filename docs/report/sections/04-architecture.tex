@@ -18,7 +18,7 @@ Below the interface, each \textbf{level} is one file in \code{engine/} with its 
 \textbf{python-chess} \cite{pychess}, which gives the board, the legal moves and the rules; we did
 not write move generation ourselves. The engines know nothing about the window or the
 experiments, so a level can be tested alone, and the puzzle and node-count scripts call
-\code{search()} directly, without a game.
+\code{search()} directly, without a game. Section~\ref{sec:team} gives the owner of each part.
 
 \begin{figure}[ht]
 \centering
@@ -29,34 +29,6 @@ experiments, so a level can be tested alone, and the puzzle and node-count scrip
 same engine interface.}
 \label{fig:architecture}
 \end{figure}
-
-\subsection{Modules}
-Table~\ref{tab:modules} lists the main modules of the code, what each one does and the member
-who owns it. The engines only depend on the shared interface and on python-chess, and the app and
-the experiment scripts only call the engines through that interface.
-
-\begin{table}[ht]
-\centering
-\caption{Main modules of the code}
-\label{tab:modules}
-\begin{tabularx}{\linewidth}{l X l}
-\toprule
-\textbf{Module} & \textbf{Role} & \textbf{Owner} \\
-\midrule
-\code{game/interface.py} & Shared \code{search()} rules, limits, statistics, mate scores & Hưng \\
-\code{game/game.py} & Game state, undo, draw rules, PGN, games without a screen & Hưng \\
-\code{engine/greedy.py} & Level 1 (Easy) & Jacques \\
-\code{engine/minimax.py} & Level 2 (Medium) & Tuấn \\
-\code{engine/alphabeta.py}, \code{ordering.py} & Level 3 (Hard) & Harry \\
-\code{engine/master.py} & Level 4 (Master) & Hưng \\
-\code{engine/random\_player.py} & Random baseline & Hưng \\
-\code{engine/alphabeta\_*.py}, \code{\_variant.py} & Versions of Level 3 for Experiments 3 and 6 & Hưng \\
-\code{engine/evaluation/} & Material, Simplified, PeSTO evaluation & Jacques, Tuấn, Hưng \\
-\code{ui/} & Pygame user interface & Yanis \\
-\code{benchmark/} & Matches, tournaments, node counts, puzzles, analysis & Hưng, Harry, Jacques \\
-\bottomrule
-\end{tabularx}
-\end{table}
 
 \subsection{Shared engine interface}
 Every engine provides the same function, \code{search()}, with four arguments: the board and three
@@ -80,22 +52,14 @@ mate value $\mathit{MATE} = 100\,000$, make all levels agree on the end of the g
 search (Section~\ref{sec:level3}).
 
 \subsection{Game logic and draw rules}
-The class \code{Game} runs one game on top of a python-chess board \cite{pychess}.
-\code{Game.play()} takes a move as a python-chess \code{Move}, in UCI (\code{e2e4}) or in SAN
-(\code{Nf3}), and refuses it if it is not legal: \code{board.push()} alone does not check this,
-so a wrong move from the app or from a buggy engine would silently corrupt the game. An engine
-never receives the real board: \code{EnginePlayer} gives it a copy. \code{undo()} takes moves back,
-but never before the start position or the opening line, and \code{to\_pgn()} writes the game in
-PGN; every tournament saves its games as PGN next to the CSV file.
-
-python-chess's \code{is\_game\_over()} sees the rules that end a game by themselves: checkmate,
-stalemate, insufficient material, the 75-move rule and fivefold repetition. Threefold repetition
-and the 50-move rule are draws that a player may claim, so \code{Game} checks them itself and
-ends the game when they have really happened: a position for the third time, or 100 half-moves
-without a capture or a pawn move. (\code{is\_game\_over(claim\_draw=True)} would end the game one
-move too early, as soon as a player \emph{could} claim the draw.) Finally, \code{play\_game()}
-plays a whole game between two engines without a screen, with the early end described in
-Section~\ref{sec:setup}, and is used by every tournament.
+The class \code{Game} runs one game on top of a python-chess board \cite{pychess}. It refuses
+illegal moves, because python-chess's \code{board.push()} does not check them; it also gives each
+engine a copy of the board, takes moves back (\code{undo()}) and writes the game in PGN. python-chess's
+\code{is\_game\_over()} sees checkmate, stalemate, insufficient material, the 75-move rule and
+fivefold repetition. Threefold repetition and the 50-move rule are draws that a player may claim,
+so \code{Game} checks them itself and ends the game when they have really happened
+(\code{is\_game\_over(claim\_draw=True)} would end it one move too early). \code{play\_game()}
+plays a whole game between two engines without a screen, for the tournaments.
 
 \subsection{User interface}
 The application is a single Pygame window \cite{pygame} (\code{python -m ui.app}), with the board

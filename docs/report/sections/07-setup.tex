@@ -76,13 +76,10 @@ Level 4 (master) & 40{,}000 positions (quiescence positions included) \\
 
 \subsection{Adjudication}
 \label{sec:adjudication}
-To save time, a game ends early once the result is clear (\code{benchmark/run\_tournament.py}).
-Material is counted simply here (pawn 100, knight and bishop 300, rook 500, queen 900): a side at
-least 600 centipawns ahead for 6 half-moves in a row wins; at 160 half-moves, a side at least 300
-centipawns ahead wins, and otherwise the game is a draw. Of the 800 games, 668 ended this way:
-632 by the 600-centipawn rule and 36 at 160 half-moves (20 of them draws). The other 132 ended by
-the rules of chess: 115 checkmates, 14 threefold repetitions, 2 by insufficient material and one
-by the 50-move rule.
+To save time, a game ends early once the result is clear (\code{benchmark/run\_tournament.py}): a
+side at least 600 centipawns of material ahead for 6 half-moves in a row wins; at 160 half-moves, a
+side at least 300 centipawns ahead wins, and otherwise the game is a draw. Of the 800 games, 668
+ended this way and 132 by the rules of chess (115 of them by checkmate).
 
 \subsection{Metrics}
 \label{sec:metrics}
