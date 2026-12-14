@@ -163,8 +163,16 @@ BEN SIMON Joseph Yves Yanis & 20260090S \\
 % =====================================================================
 \begin{abstract}
 \noindent
-\todo{Hưng}{Write last, after the results: the problem, the four levels, the main results
-(with numbers), and the link to the repository. About 150 words.}
+This report presents \emph{Chess in the Hand of AI}, a chess application where a person plays
+against four AI levels built only with classical adversarial search. Each level adds one known
+technique: Level~1 is greedy, Level~2 uses minimax at depth~3, Level~3 alpha-beta with move ordering
+and iterative deepening, and Level~4 adds quiescence search and the tapered PeSTO evaluation. All
+levels share one engine interface, used by the Pygame application and by our experiment scripts.
+In six experiments, alpha-beta returned the minimax score in all 600 comparisons while searching
+93 times fewer positions at depth~4; every level beat every lower level and a random player in 500
+games, and Level~4 scored 97\% against Level~3; the levels solved 20\%, 54\%, 58\% and 80\% of 50
+tactical puzzles; and most of Level~4's strength came from quiescence search. The code is available
+at \url{https://github.com/hungtranvg62/Chess-in-the-hand-of-AI}.
 \end{abstract}
 
 \vspace{0.5cm}

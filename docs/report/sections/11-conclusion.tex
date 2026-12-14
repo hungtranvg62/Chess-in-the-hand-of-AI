@@ -3,9 +3,29 @@
 \label{sec:conclusion}
 
 \subsection{Conclusion}
-\todo{Hưng}{Answer each research question of Section~\ref{sec:introduction} in one sentence,
-with the main number.}
+We built a chess application with four AI levels that use only classical search, each level
+adding one known technique. Our experiments answer the six research questions:
+\begin{itemize}
+  \item \textbf{RQ1:} yes, alpha-beta returned the minimax score in all 600 comparisons, at depths
+        1 to~4.
+  \item \textbf{RQ2:} at depth~4, alpha-beta searched 28 times fewer positions than minimax and
+        move ordering 3.4 times fewer again (93 times in total, 87 times faster); a small
+        transposition table saved only 7\% more.
+  \item \textbf{RQ3:} with the same search, piece-square tables scored 66--69\% against material
+        alone (about $+115$ to $+139$ Elo); PeSTO against Simplified was not significant.
+  \item \textbf{RQ4:} yes, every level beat every lower level and the random player; the Elo
+        against the other engines is $-191$, $+26$, $+164$ and $+849$ for Levels 1 to~4.
+  \item \textbf{RQ5:} yes, the levels solved 20\%, 54\%, 58\% and 80\% of the 50 puzzles; the gap
+        between Levels 2 and~3 is within the noise.
+  \item \textbf{RQ6:} quiescence search: alone it scored 91\% against Level~3 and solved 76\% of
+        the puzzles, while PeSTO alone scored 59\%, which is not significant.
+\end{itemize}
 
 \subsection{Future work}
-\todo{Hưng}{A transposition table (Section~\ref{sec:tt}); killer moves and the history heuristic
-\cite{schaeffer}; a richer evaluation; a faster language for the search.}
+First, a transposition table for Level~4 (Algorithm~7), with tests for the bound flags, the mate
+scores and repetitions (Section~\ref{sec:tt}). Second, better move ordering inside the tree: killer
+moves and the history heuristic \cite{schaeffer}, and the best move stored in the transposition
+table. Third, a richer evaluation with mobility, pawn structure and king safety, checked with the
+tests of Section~\ref{sec:evalchecks} and measured with Experiment~3. Finally, a faster language
+for the search: with the same algorithms, an engine in a compiled language would search many more
+positions per second, and so deeper, in the same time.
