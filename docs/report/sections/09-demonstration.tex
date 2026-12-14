@@ -1,38 +1,96 @@
-% Owner: Hưng. The demonstration itself is the screen recording; this section shows the app.
-\section{Application}
+% Owner: Hưng. The demonstration itself is the screen recording; this section gives its link and
+% the four case studies it shows. Numbers in Table tab:cases: from the recording of the video
+% (demo-video-2026-12-14/v2/events.json and v2/wac6/events.json, 1 s per engine move in the app).
+% Boards: figures/make_cases.py.
+\section{Application and Case Studies}
 \label{sec:demo}
 
-Figure~\ref{fig:demo-app} shows the three main moments of the application described in
-Section~\ref{sec:architecture}. At the start (a), the \emph{White} and \emph{Black} buttons choose
-who plays each side: \emph{Human} or one of the four levels. During a game (b), here Level 4
-against Level 3, the status line shows which engine is thinking, the panel shows the depth, the
-number of positions searched and the score of the last move, and the bar on the left follows the
-evaluation. At the end (c), a result screen gives the winner and the reason; a click on the board
-hides it to look at the final position. A video recorded from the application (2~min~54~s) shows it in use:
-\url{https://drive.google.com/file/d/1z-5NIXbe1ct3ghMEDfMgh5ZvJdbxZ_G8/view}.
-It plays five cases: a pawn that costs Level~1 its queen, the puzzles WAC.001 and WAC.013
-(Figure~\ref{fig:wac013}), game~489 of Experiment~4, where Level~4 finds the mate that Level~3
-missed, and a full game that Level~4 wins against Level~3.
+The application of Section~\ref{sec:architecture} (Figure~\ref{fig:ui}) lets a person play against
+any level, or watch two levels play. A video recorded from the application (3~min~31~s) shows it
+in use: \url{https://drive.google.com/file/d/1o3ynv9x4L82luYMjsHe1hr20pRSKoQeU/view}. It plays six
+cases: the four case studies below; puzzle WAC.001, where Level~1 grabs a knight while Level~4
+finds the mate in two (Qg6); and a full game that Level~4 wins against Level~3. Every engine move
+in the video is searched live in the application, with 1~s per move.
+
+\subsection{Case studies}
+\label{sec:cases}
+Each case is a position where a level finds the right move and the level below it does not
+(Figure~\ref{fig:cases}, Table~\ref{tab:cases}). Together they show what each technique of
+Section~\ref{sec:methods} adds, on concrete positions. The numbers come from the recording of the
+video, so they can differ a little from the experiments, which use node budgets instead of time.
 
 \begin{figure}[ht]
 \centering
-\begin{minipage}{0.49\linewidth}\centering
-\IfFileExists{figures/ui_menu.png}{\includegraphics[width=\linewidth]{figures/ui_menu.png}}{%
-\missing{figures/ui_menu.png}{screenshot of the start screen}}\\[2pt]
-\small (a) Start: choosing the players
+\begin{minipage}[t]{0.24\linewidth}\centering
+\includegraphics[width=\linewidth]{figures/case_trap.png}\\[2pt]
+\small (a) Poisoned pawn
 \end{minipage}\hfill
-\begin{minipage}{0.49\linewidth}\centering
-\IfFileExists{figures/ui_game.png}{\includegraphics[width=\linewidth]{figures/ui_game.png}}{%
-\missing{figures/ui_game.png}{screenshot of a game in progress}}\\[2pt]
-\small (b) Level 4 against Level 3
-\end{minipage}\\[8pt]
-\begin{minipage}{0.49\linewidth}\centering
-\IfFileExists{figures/ui_end.png}{\includegraphics[width=\linewidth]{figures/ui_end.png}}{%
-\missing{figures/ui_end.png}{screenshot of the end of a game}}\\[2pt]
-\small (c) End of the game
+\begin{minipage}[t]{0.24\linewidth}\centering
+\includegraphics[width=\linewidth]{figures/case_wac006.png}\\[2pt]
+\small (b) WAC.006
+\end{minipage}\hfill
+\begin{minipage}[t]{0.24\linewidth}\centering
+\includegraphics[width=\linewidth]{figures/case_wac013.png}\\[2pt]
+\small (c) WAC.013
+\end{minipage}\hfill
+\begin{minipage}[t]{0.24\linewidth}\centering
+\includegraphics[width=\linewidth]{figures/case_game489.png}\\[2pt]
+\small (d) Game 489
 \end{minipage}
-\caption{The application during the demo: (a) the start screen, where the \emph{White} and
-\emph{Black} buttons choose a human or a level; (b) a game between two engines, with the
-evaluation bar and the search panel; (c) the end of the game, with the result screen.}
-\label{fig:demo-app}
+\caption{The four case studies, White to move. Green: the move of the stronger level; red: the
+move of the weaker level.}
+\label{fig:cases}
 \end{figure}
+
+\begin{table}[ht]
+\centering
+\caption{The case studies as recorded in the video (1~s per move). Score in pawns from White's
+side, as shown by the application; +M2 is a mate in two more moves.}
+\label{tab:cases}
+\begin{tabular}{l l l r r r r l}
+\toprule
+\textbf{Case} & \textbf{Level} & \textbf{Move} & \textbf{Score} & \textbf{Depth} & \textbf{Positions} & \textbf{Time} & \textbf{Right?} \\
+\midrule
+(a) Poisoned pawn & 1 & Qxd5 & $+8.0$ & 1 & 21 & $<0.01$\,s & no \\
+                  & 4 & Qd4 & $+8.0$ & 4 & 36\,864 & 1.01\,s & yes \\
+\midrule
+(b) WAC.006 & 2 & Rb8+ & $+4.0$ & 3 & 2\,039 & 0.07\,s & no \\
+            & 3 & Rb7 & $+4.0$ & 6 & 16\,645 & 0.83\,s & yes \\
+\midrule
+(c) WAC.013 & 3 & Qg1 & $-3.8$ & 4 & 18\,586 & 0.86\,s & no \\
+            & 4 & Qxf8+ & $+1.6$ & 4 & 30\,720 & 1.00\,s & yes \\
+\midrule
+(d) Game 489 & 3 & Be4+ & $0.0$ & 4 & 20\,480 & 1.03\,s & no \\
+             & 4 & Bg6+ & +M2 & 3 & 2\,790 & 0.10\,s & yes \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{(a) Looking at the reply: Level 1 against Level 4.} Level~1 looks one half-move ahead
+(Section~\ref{sec:level1}). Qxd5 wins a pawn ($+8.0$), but Level~1 never looks at the reply exd5,
+which takes its queen; after it, its own score is $-1.0$. Level~4 sees the reply and plays Qd4.
+Any search that assumes the best reply, from minimax (Level~2) on, avoids this trap.
+
+\paragraph{(b) Searching deeper in the same time: Level 2 against Level 3.} The black pawn on a7
+attacks the rook on b6, and the white king attacks the rook on g5. Level~2 searches exactly three
+half-moves: it sees Rb8+ Rg8 Rxg8+ and counts a rook won ($+4.0$), but the recapture Kxg8 is one
+half-move beyond its depth. After the reply Rg8 its score falls to $+0.1$: the black rook has
+escaped from the king, and the advantage is gone. Thanks to alpha-beta pruning and move ordering
+(Section~\ref{sec:level3}), Level~3 reaches depth~6 within the same second and plays the quiet move
+Rb7, the solution: its rook is safe and the black rook is still attacked. In the video, Black
+answers Rb5 and Level~3 takes the rook (Rxb5).
+
+\paragraph{(c) Captures after the horizon: Level 3 against Level 4.} The puzzle of
+Section~\ref{sec:exp5}, explained there: the win, Qxf8+ Kxf8 Nd7+ Ke7 Nxe5, is five half-moves deep.
+Level~3 stops at depth~4 inside the exchange and plays Qg1; Level~4's quiescence search follows the
+captures and sees Nxe5 win the queen back.
+
+\paragraph{(d) A mate behind the horizon: Level 3 against Level 4.} The position comes from game~489
+of Experiment~4, which Level~3 drew by repeated checks. White mates in three (Bg6+ Kg8 Qh7+ Kf8
+Qxf7\#), five half-moves deep. At depth~4, Level~3 sees only the draw (Be4+, score~0). Level~4
+finds the mate at depth~3 in 0.1~s, because its quiescence search tries every escape from check
+(Kf8) and every capture (Qxf7\#). The application then shows it as $+$M2 (Figure~\ref{fig:ui-check}).
+
+So the cases repeat, move by move, what the experiments measure: looking at the reply (a), a
+deeper search in the same time (b, Experiment~2) and quiescence search (c and~d, Experiment~6) are
+what make each level stronger than the one below.

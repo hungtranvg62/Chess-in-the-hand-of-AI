@@ -47,8 +47,7 @@ and these subtrees get bigger with depth.
 \paragraph{Move ordering.} MVV-LVA divides the number of positions by 3.4 again: 5\,408 at
 depth~4, 1.1\% of minimax, or 93 times fewer. Over the 50 positions, ordered alpha-beta searched
 between 10 and 845 times fewer positions than minimax (median 79). The time follows the
-positions: at depth~4 the mean time is 59.3\,s for minimax, 2.86\,s for alpha-beta and 0.68\,s with
-ordering, so ordered alpha-beta is 87 times faster than minimax.
+positions: ordered alpha-beta is 87 times faster than minimax at depth~4 (Section~\ref{sec:timecost}).
 
 \paragraph{Effective branching factor and theory.} At depth~1, $b^*$ is the number of legal
 moves: 27.6 on average in our 50 positions, fewer than the usual 35 \cite{cpw-branching},
@@ -96,7 +95,10 @@ every game against Level~4. Only two pairs were close. Level~3 scored 85\% again
 infinite, so the table gives the score instead. Against all the other engines
 (Figure~\ref{fig:exp4_levels:elo}), the Elo is $-191$ for
 Level~1 ($-252$ to $-139$), $+26$ for Level~2 ($-22$ to $+75$), $+164$ for Level~3 ($+114$ to
-$+222$) and $+849$ for Level~4 ($+691$ to $+\infty$). The intervals do not overlap, so the answer to
+$+222$) and $+849$ for Level~4 ($+691$ to $+\infty$). Each number compares one level with the mix
+of opponents it met, and each level meets a different mix, since it never plays itself; so these
+are not ratings and should not be subtracted: Level~4 against Level~3 directly is $+604$, not
+$849 - 164 = 685$. The intervals do not overlap, so the answer to
 research question~4 is yes: each level is clearly stronger than the one below and than the
 baselines.
 
@@ -125,15 +127,7 @@ caveat: with only 50 puzzles, the 95\% intervals of Level~2 (40--67\%) and Level
 overlap a lot, so this gap is not significant. The jump to Level~4 is clearer (67--89\%). Every
 puzzle solved by Level~3 is also solved by Level~4, which solves 11 more.
 
-\begin{figure}[ht]
-\centering
-\includegraphics[width=0.34\linewidth]{figures/wac013.pdf}
-\caption{Puzzle WAC.013, White to move. The solution is Qxf8+ Kxf8 Nd7+, a fork of the king
-and the queen on e5.}
-\label{fig:wac013}
-\end{figure}
-
-Puzzle WAC.013 (Figure~\ref{fig:wac013}) shows the main difference. With the same node
+Puzzle WAC.013 (Figure~\ref{fig:cases}(c), Section~\ref{sec:cases}) shows the main difference. With the same node
 budgets as in the tournaments, Level~3 plays Qg1 (score $-380$), while Level~4 plays Qxf8+,
 with the line Qxf8+ Kxf8 Nd7+ Ke7 Nxe5 (score $+163$). White gives the queen for a rook, and
 gets it back because the knight check on d7 also attacks the black queen on e5. Level~3 reaches
@@ -174,3 +168,45 @@ in tactical positions, and a better evaluation cannot fix a score that is wrong 
 capture is still pending. The gain does not come from a deeper search: Level~4 reaches a
 slightly lower median depth than Level~3 (3.78 against 4.29), because many of its positions are
 spent in quiescence (research question~6).
+
+\FloatBarrier   % keep the tables of the experiment above in its own subsection
+% ---------------------------------------------------------------------
+% Times: results/analysis/exp12_nodes/exp2_nodes.csv (mean time, 50 positions, reference laptop).
+% Same numbers as slide 11 (Harry, PR #62).
+\subsection{Time cost of the algorithms}
+\label{sec:timecost}
+In theory, minimax visits $O(b^d)$ positions, and alpha-beta with the best move order about
+$O(b^{d/2})$ \cite{knuth} (Section~\ref{sec:background}): each extra half-move multiplies the cost
+by about $b$ for minimax, and by about $\sqrt{b}$ for alpha-beta. Table~\ref{tab:timecost} shows
+that our times follow this. Minimax gets about 30 times slower with each half-move, close to its
+$b^* = 27.2$. Ordered alpha-beta, the search of Level~3, gets only 5 to 9 times slower
+($b^* = 8.5$ at depth~4; perfect ordering would give $\sqrt{27.6} \approx 5.3$). At depth~4 this
+is 59.3\,s against 0.68\,s per position, 87 times faster for the same score (Experiment~1).
+
+\begin{table}[ht]
+\centering
+\caption{Mean time to search one of the 50 test positions to a fixed depth (seconds, reference
+laptop, Experiment~2), and how much slower each search gets from depth~3 to depth~4.}
+\label{tab:timecost}
+\begin{tabular}{l r r r}
+\toprule
+\textbf{Depth} & \textbf{Minimax (Level 2)} & \textbf{Alpha-beta} & \textbf{+ move ordering (Level 3)} \\
+\midrule
+1 & 0.002 & 0.002 & 0.002 \\
+2 & 0.065 & 0.021 & 0.014 \\
+3 & 1.98 & 0.304 & 0.127 \\
+4 & 59.3 & 2.86 & 0.679 \\
+\midrule
+Depth 3 $\rightarrow$ 4 & $\times 30$ & $\times 9.4$ & $\times 5.3$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+In games the levels get a budget instead of a fixed depth (Table~\ref{tab:levels-compared}).
+Level~1 needs almost no time, and Level~2 takes 4.39\,s per move for its fixed depth of~3. Level~3
+reaches depth~4 in only 2.76\,s, because pruning and ordering let it search fewer positions (23\,423
+per move against 39\,874). Level~4 searches more positions than Level~3 (35\,663) in about the same
+time (2.85\,s). We did not measure why, but its evaluation is faster (8.6 against 23.8\,\textmu s
+per call, Section~\ref{sec:evalspeed}) and its quiescence positions only try captures. So, as in
+Experiment~2, the time follows the number of positions searched, and pruning with good move
+ordering is what makes a deeper search affordable.

@@ -33,16 +33,51 @@ The experiments of Section~\ref{sec:results} answer six research questions:
 \end{itemize}
 
 \subsection{Contributions and outline}
-We built the game logic on top of python-chess, with draw rules and undo
-(Section~\ref{sec:architecture}); four engines that share one interface (Section~\ref{sec:methods});
-three evaluation functions, material, Simplified and PeSTO (Section~\ref{sec:heuristic}); benchmark
-tools for tournaments, puzzles and node counts, with a script that makes every table and chart of
-this report (Section~\ref{sec:setup}); and a Pygame application (Section~\ref{sec:architecture}).
+\label{sec:contributions}
+None of the algorithms we use is new: minimax, alpha-beta, move ordering, iterative deepening,
+quiescence search and the three evaluations are all known (Section~\ref{sec:background}). What this
+project adds is a controlled comparison of what each of them brings. Table~\ref{tab:contrib}
+compares it with existing work.
+
+\begin{table}[ht]
+\centering
+\caption{What existing work gives, and what this project adds}
+\label{tab:contrib}
+\begin{tabularx}{\linewidth}{>{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}X}
+\toprule
+\textbf{Existing work} & \textbf{What we add} \\
+\midrule
+Minimax with an evaluation function \cite{shannon}; alpha-beta and its best case,
+$O(b^{d/2})$ positions \cite{knuth} &
+Measured on our engines and 50 positions: the same score as minimax in 400 of 400 comparisons,
+87 times faster at depth~4, $b^*$ from 27.2 down to 8.5 (Experiments 1 and~2) \\
+Strong engines such as Stockfish \cite{stockfish} combine many techniques, and AlphaZero learns
+its evaluation \cite{alphazero}: the gain of each technique is hidden &
+A ladder of four levels, one technique per step, with the same interface and the same openings,
+so the gain of each step is measured (Experiment~4) \\
+Schaeffer measured search enhancements by the size of the search tree \cite{schaeffer} &
+We also measure playing strength: quiescence search alone scores 91\% against Level~3, PeSTO
+alone 59\%, both together 97\% (Experiment~6) \\
+PeSTO tables, published as C code by their author \cite{cpw-pesto} &
+A Python version that reads the bitboards of python-chess: it has the most tables, yet it is our
+fastest evaluation (8.6\,\textmu s per call, against 19.1 and 23.8; Section~\ref{sec:evalspeed}) \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\noindent The test bench is fair and repeatable: node budgets instead of time, a fixed random
+seed, and every opening played with both colours, so a rerun gives exactly the same games
+(Section~\ref{sec:setup}). To run it, we built the game logic on top of python-chess, with draw
+rules and undo (Section~\ref{sec:architecture}); four engines that share one interface
+(Section~\ref{sec:methods}); three evaluation functions (Section~\ref{sec:heuristic}); tools for
+tournaments, puzzles and node counts, with a script that makes every table and chart of this
+report (Section~\ref{sec:setup}); and a Pygame application with a demo video
+(Section~\ref{sec:demo}).
 
 Section~\ref{sec:problem} states the problem and formulates chess as a game-search problem.
 Section~\ref{sec:background} explains minimax, alpha-beta and the effective branching factor, and
 related work. Section~\ref{sec:architecture} describes the architecture of the code,
 Section~\ref{sec:methods} the four levels and Section~\ref{sec:heuristic} the evaluation functions.
 Section~\ref{sec:setup} gives the data and the setup of the experiments, and
-Section~\ref{sec:results} their results. Section~\ref{sec:demo} presents the application,
-and Section~\ref{sec:conclusion} concludes, with the limits of our work and future work. Section~\ref{sec:team} gives the role of each member.
+Section~\ref{sec:results} their results. Section~\ref{sec:demo} presents the application and
+four case studies, and Section~\ref{sec:conclusion} concludes, with the limits of our work and future work. Section~\ref{sec:team} gives the role of each member.

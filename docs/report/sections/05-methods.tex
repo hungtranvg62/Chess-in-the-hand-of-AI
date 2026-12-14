@@ -85,15 +85,12 @@ negated, with the window negated and swapped:
 \[
   \text{score} = -\,\textsc{Search}(\text{child},\ \text{depth}-1,\ -\beta,\ -\alpha).
 \]
-This is the same algorithm, because chess is zero-sum: a position worth $v$ for one side is
-worth $-v$ for the other, and $\max(a, b) = -\min(-a, -b)$. The two branches of Algorithm~1
+This is the same algorithm (Section~\ref{sec:background}): the two branches of Algorithm~1
 become one, and so do the two cut-off tests (\code{alpha >= beta}). At depth~0 the Simplified
 evaluation, which is from White's point of view, is negated when Black is to move. The root
 (\code{\_search\_root}) is the same loop, but it also keeps the best move, not only the score.
-
-Since a cut-off only skips moves that cannot change the result
-(Section~\ref{sec:background}), the score at the root is exactly the minimax score at the same
-depth. Experiment~1 (Section~\ref{sec:exp1}) checks this on 50 positions at depths 1 to~4.
+The root score is exactly the minimax score at the same depth; Experiment~1
+(Section~\ref{sec:exp1}) checks this on 50 positions at depths 1 to~4.
 
 \begin{pseudocode}{Algorithm 1: Alpha-beta pruning (Level 3)}
 function ALPHA-BETA(board, depth, alpha, beta, maximizing, ply)
@@ -192,21 +189,14 @@ function ITERATIVE-DEEPENING(board, limits)
 \subsubsection{The horizon effect}
 A search to a fixed depth cannot see what happens just after its last move: this is the
 \emph{horizon effect} \cite{cpw-qs}. When the depth limit falls in the middle of an exchange, the
-evaluation counts a capture but not the recapture. Figure~\ref{fig:horizon} shows an example.
+evaluation counts a capture but not the recapture. The poisoned pawn of
+Figure~\ref{fig:cases}(a) (Section~\ref{sec:cases}) is an example.
 At depth~1, Level~3 plays Qxd5: after this move the
 evaluation sees White a pawn up, and the reply exd5, which wins the queen, is one half-move
 behind the horizon. At the same depth, Level~4 plays Qd4, because its quiescence search plays the
 captures out and sees exd5. With more time Level~3 searches deeper and avoids this trap too, but
 at every depth some exchange is cut by the horizon, as puzzle WAC.013 shows
 (Section~\ref{sec:exp5}).
-
-\begin{figure}[ht]
-\centering
-\includegraphics[width=0.36\linewidth]{figures/horizon.pdf}
-\caption{The horizon effect (case E6), White to move. At depth~1, Level~3 plays Qxd5 and loses
-the queen to exd5; Level~4 plays Qd4.}
-\label{fig:horizon}
-\end{figure}
 
 \subsubsection{Quiescence search}
 Quiescence search \cite{beal,cpw-qs} (Algorithm~3) replaces the evaluation at depth~0. It keeps
@@ -247,22 +237,46 @@ Level 4 uses the PeSTO evaluation; it is described in detail in Section~\ref{sec
 % ---------------------------------------------------------------------
 \subsection{Special cases}
 \label{sec:special}
-Terminal positions are scored exactly, before the depth test. The rules are shared by
-Levels 2, 3 and~4 (\code{game/interface.py}):
-\begin{itemize}
-  \item \textbf{Checkmate:} the side to move is mated and scores $-(\mathit{MATE} - \mathit{ply})$,
-        where $\mathit{MATE} = 100\,000$ and $\mathit{ply}$ is the distance from the root. A
-        shorter mate has a larger value, so the engine plays the fastest mate and, when it is
-        lost, the longest defence.
-  \item \textbf{Draws:} stalemate, insufficient material, the 75-move rule and fivefold
-        repetition score~0.
-  \item \textbf{Repetition inside the search:} a position that already appeared, in the game
-        or in the current line, counts as a draw (\code{board.is\_repetition(2)}). This is
-        not done at the root, which must still return a move. Without this rule the engine
-        could repeat moves in a won position, or miss that the opponent can force a draw by
-        repetition. python-chess's \code{is\_game\_over()} only sees fivefold repetition, and
-        \code{can\_claim\_draw()} is too slow to call in every position.
-  \item \textbf{Mate found:} when the root score is a mate score
-        ($|\text{score}| \geq \mathit{MATE} - 100$), iterative deepening stops: a deeper
-        search cannot find a better result.
-\end{itemize}
+Terminal positions are scored exactly, before the depth test, with rules shared by Levels 2, 3
+and~4 (\code{game/interface.py}). A side that is mated scores $-(\mathit{MATE} - \mathit{ply})$,
+with $\mathit{MATE} = 100\,000$ and $\mathit{ply}$ the distance from the root, so the engine plays
+the fastest mate and, when lost, the longest defence; iterative deepening stops once the root
+score is a mate. Stalemate, insufficient material, the 75-move rule and fivefold repetition
+score~0. Inside the search (not at the root), a position that already appeared in the game or in
+the current line also counts as a draw (\code{board.is\_repetition(2)}): python-chess's
+\code{is\_game\_over()} only sees fivefold repetition, and \code{can\_claim\_draw()} is too slow to
+call in every position.
+
+% ---------------------------------------------------------------------
+% Numbers: Experiment 4 (results/analysis/exp4_levels/engines.csv, median depth, positions and
+% time per move) and Experiment 5 (puzzles). Same table as slide 10 (Harry, PR #63).
+\subsection{The four levels side by side}
+\label{sec:levels-compared}
+Table~\ref{tab:levels-compared} puts the four levels next to each other, with the numbers measured
+in Experiments 4 and~5. Each step adds one technique and makes the engine clearly stronger. Two
+results stand out. Level~3 is stronger than Level~2 and also faster (2.76\,s against 4.39\,s per
+move), because pruning lets it search deeper with fewer positions. And Level~4 reaches a slightly
+smaller median depth than Level~3, because part of its budget goes to quiescence search, yet it
+is by far the strongest.
+
+\begin{table}[ht]
+\centering
+\caption{The four levels side by side. Median depth, and mean positions and time per move, over
+the games of Experiment~4 (11 games in parallel); Elo against all the other engines (Experiment~4);
+WAC puzzles solved (Experiment~5).}
+\label{tab:levels-compared}
+\begin{tabularx}{\linewidth}{l *{4}{>{\raggedright\arraybackslash}X}}
+\toprule
+ & \textbf{Level 1 (Easy)} & \textbf{Level 2 (Medium)} & \textbf{Level 3 (Hard)} & \textbf{Level 4 (Master)} \\
+\midrule
+What it adds & looks one half-move ahead & looks 3 ahead, assumes the best reply & prunes useless branches, so it goes deeper & follows captures, better evaluation \\
+Evaluation & material & Simplified & Simplified & PeSTO \\
+Limit per move & one half-move & depth 3 & 26\,000 positions & 40\,000 positions \\
+Median depth & 1 & 3 & 4.0 & 3.65 + captures \\
+Positions per move & 27 & 39\,874 & 23\,423 & 35\,663 \\
+Time per move & $\approx 0$\,s & 4.39\,s & 2.76\,s & 2.85\,s \\
+Elo against the rest & $-191$ & $+26$ & $+164$ & $+849$ \\
+WAC puzzles solved & 20\% & 54\% & 58\% & 80\% \\
+\bottomrule
+\end{tabularx}
+\end{table}
